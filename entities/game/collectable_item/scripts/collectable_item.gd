@@ -29,11 +29,14 @@ func show_item(item: CollectableItem) -> void:
 	_add_representation()
 
 func _add_representation() -> void:
+	offset = Vector3.ZERO
 	if item_data == null:
 		item_representation = null
 	if item_data != null and item_data.representation != null:
 		item_representation = item_data.representation
 	super()
+	if item_data != null and item_data.view_offset != null:
+		offset = item_data.view_offset
 
 func _additional_validation() -> bool:
 	if item_data == null:

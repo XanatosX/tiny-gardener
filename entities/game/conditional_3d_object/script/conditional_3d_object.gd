@@ -1,10 +1,14 @@
 @tool
 class_name Conditional3DObject extends DynamicItemNodeTool
 
+@export_tool_button("Update representation") var update: Callable = _update_representation
 @export var visibility_condition: VisibleCondition = null
 @export var item_data: CollectableItem = null:
 	set(value):
 		item_data = value
+		_update_representation()
+
+func _update_representation() -> void:
 		if item_data != null and item_data.representation != null:
 			item_representation = item_data.representation
 

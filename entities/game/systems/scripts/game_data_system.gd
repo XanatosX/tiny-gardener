@@ -42,8 +42,11 @@ func add_multiple_items(data: Dictionary[Item, int]) -> void:
 func _console_add_money(amount: float) -> void:
 	change_money(amount)
 
-func add_item(type: Item, amount: int) -> void:
+func add_item_without_notification(type: Item, amount: int) -> void:
 	game_data.add_item(type, amount)
+
+func add_item(type: Item, amount: int) -> void:
+	add_item_without_notification(type, amount)
 	item_amount_changed.emit(type, amount)
 	items_updated.emit()
 

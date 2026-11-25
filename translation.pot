@@ -492,6 +492,18 @@ msgstr ""
 msgid "WATER_HANDBOOK_TEXT"
 msgstr ""
 
+#: assets/resources/translations/items/building_block_minja_description.tres
+msgid "COLLECTABLE_BUILDING_BLOCK_MINJA_DESCRIPTION"
+msgstr ""
+
+#: assets/resources/translations/items/building_block_minja_description_long.tres
+msgid "COLLECTABLE_BUILDING_BLOCK_MINJA_DESCRIPTION_LONG"
+msgstr ""
+
+#: assets/resources/translations/items/building_block_minja_name.tres
+msgid "COLLECTABLE_BUILDING_BLOCK_MINJA_NAME"
+msgstr ""
+
 #: assets/resources/translations/items/fertilizer_description.tres
 msgid "FERTILIZER_DESCRIPTION"
 msgstr ""
@@ -522,6 +534,18 @@ msgstr ""
 
 #: assets/resources/translations/items/old_water_can_name.tres
 msgid "OLD_WATER_CAN_NAME"
+msgstr ""
+
+#: assets/resources/translations/items/the_enchanted_animal_forest_book_description.tres
+msgid "COLLECTABLE_THE_ENCHANTED_ANIMAL_FOREST_BOOK_DESCRIPTION"
+msgstr ""
+
+#: assets/resources/translations/items/the_enchanted_animal_forest_book_long_description.tres
+msgid "COLLECTABLE_THE_ENCHANTED_ANIMAL_FOREST_BOOK_LONG_DESCRIPTION"
+msgstr ""
+
+#: assets/resources/translations/items/the_enchanted_animal_forest_book_name.tres
+msgid "COLLECTABLE_THE_ENCHANTED_ANIMAL_FOREST_BOOK_NAME"
 msgstr ""
 
 #: assets/resources/translations/plants/corn_description.tres

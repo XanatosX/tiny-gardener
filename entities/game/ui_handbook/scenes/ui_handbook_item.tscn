@@ -25,42 +25,47 @@ theme_override_constants/margin_bottom = 10
 script = ExtResource("1_vwrke")
 metadata/_custom_type_script = "uid://omscyrlpj45l"
 
-[node name="Content" type="VBoxContainer" parent="." unique_id=1651331813]
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=496953708]
 layout_mode = 2
 
-[node name="Header" type="HBoxContainer" parent="Content" unique_id=675231585]
+[node name="Content" type="VBoxContainer" parent="ScrollContainer" unique_id=1651331813]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Header" type="HBoxContainer" parent="ScrollContainer/Content" unique_id=675231585]
 layout_mode = 2
 size_flags_horizontal = 4
 offset_transform_enabled = true
 offset_transform_position = Vector2(-32, 0)
 
-[node name="Icon" type="TextureRect" parent="Content/Header" unique_id=1830994692]
+[node name="Icon" type="TextureRect" parent="ScrollContainer/Content/Header" unique_id=1830994692]
 custom_minimum_size = Vector2(64, 64)
 custom_maximum_size = Vector2(64, 64)
 layout_mode = 2
 
-[node name="Headline" type="Label" parent="Content/Header" unique_id=1783952951]
+[node name="Headline" type="Label" parent="ScrollContainer/Content/Header" unique_id=1783952951]
 layout_mode = 2
 theme_override_font_sizes/font_size = 33
 text = "HEADLINE"
 horizontal_alignment = 1
 
-[node name="ItemData" type="MarginContainer" parent="Content" unique_id=850743893]
+[node name="ItemData" type="MarginContainer" parent="ScrollContainer/Content" unique_id=850743893]
 layout_mode = 2
 script = ExtResource("2_vwrke")
 metadata/_custom_type_script = "uid://csap4svapkaq8"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Content/ItemData" unique_id=1943793541]
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/Content/ItemData" unique_id=1943793541]
 layout_mode = 2
 
-[node name="Icon" type="TextureRect" parent="Content/ItemData/VBoxContainer" unique_id=1001928352]
+[node name="Icon" type="TextureRect" parent="ScrollContainer/Content/ItemData/VBoxContainer" unique_id=1001928352]
 custom_minimum_size = Vector2(256, 256)
 custom_maximum_size = Vector2(256, 256)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("3_5cbpi")
 
-[node name="Quality" type="TextureRect" parent="Content/ItemData/VBoxContainer/Icon" unique_id=305796681]
+[node name="Quality" type="TextureRect" parent="ScrollContainer/Content/ItemData/VBoxContainer/Icon" unique_id=305796681]
 custom_minimum_size = Vector2(64, 64)
 custom_maximum_size = Vector2(64, 64)
 layout_mode = 0
@@ -74,7 +79,7 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(80, 80)
 texture = ExtResource("5_b4p2a")
 
-[node name="HandbookTextTemplateRichText" type="RichTextLabel" parent="Content/ItemData/VBoxContainer" unique_id=1504846697]
+[node name="HandbookTextTemplateRichText" type="RichTextLabel" parent="ScrollContainer/Content/ItemData/VBoxContainer" unique_id=1504846697]
 layout_mode = 2
 bbcode_enabled = true
 text = "ITEM_DESCRIPTION"
@@ -84,10 +89,10 @@ script = ExtResource("4_b4p2a")
 preprocessors = Array[ExtResource("5_5unn8")]([SubResource("Resource_2bncq")])
 metadata/_custom_type_script = "uid://c2td75vpy2wo0"
 
-[connection signal="data_changed" from="." to="Content/ItemData" method="set_data"]
-[connection signal="set_icon" from="." to="Content/Header/Icon" method="set_texture"]
-[connection signal="update_headline" from="." to="Content/Header/Headline" method="set_text"]
-[connection signal="set_description" from="Content/ItemData" to="Content/ItemData/VBoxContainer/HandbookTextTemplateRichText" method="set_text"]
-[connection signal="set_icon" from="Content/ItemData" to="Content/ItemData/VBoxContainer/Icon" method="set_texture"]
-[connection signal="set_quality_icon" from="Content/ItemData" to="Content/ItemData/VBoxContainer/Icon/Quality" method="set_texture"]
-[connection signal="open_handbook_entry" from="Content/ItemData/VBoxContainer/HandbookTextTemplateRichText" to="." method="request_handbook_entry"]
+[connection signal="data_changed" from="." to="ScrollContainer/Content/ItemData" method="set_data"]
+[connection signal="set_icon" from="." to="ScrollContainer/Content/Header/Icon" method="set_texture"]
+[connection signal="update_headline" from="." to="ScrollContainer/Content/Header/Headline" method="set_text"]
+[connection signal="set_description" from="ScrollContainer/Content/ItemData" to="ScrollContainer/Content/ItemData/VBoxContainer/HandbookTextTemplateRichText" method="set_text"]
+[connection signal="set_icon" from="ScrollContainer/Content/ItemData" to="ScrollContainer/Content/ItemData/VBoxContainer/Icon" method="set_texture"]
+[connection signal="set_quality_icon" from="ScrollContainer/Content/ItemData" to="ScrollContainer/Content/ItemData/VBoxContainer/Icon/Quality" method="set_texture"]
+[connection signal="open_handbook_entry" from="ScrollContainer/Content/ItemData/VBoxContainer/HandbookTextTemplateRichText" to="." method="request_handbook_entry"]

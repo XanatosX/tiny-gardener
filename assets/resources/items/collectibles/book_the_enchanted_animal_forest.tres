@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CollectableItem" format=3 uid="uid://cg8uxmcnkuvr0"]
+
+[ext_resource type="Texture2D" uid="uid://b7c7w61xinf2p" path="res://assets/atlas/quality/poor_quality_icon.tres" id="1_tvylp"]
+[ext_resource type="Resource" uid="uid://ig48bf4ppqv1" path="res://assets/resources/translations/poor_quality_name.tres" id="2_tt28h"]
+[ext_resource type="Texture2D" uid="uid://0g7l66uffglq" path="res://assets/atlas/quality/premium_quality_icon.tres" id="3_yn7to"]
+[ext_resource type="Resource" uid="uid://bolfj0e2f4jq7" path="res://assets/resources/translations/premium_quality_name.tres" id="4_bcivj"]
+[ext_resource type="Texture2D" uid="uid://belsym78tksjc" path="res://assets/atlas/quality/standard_quality_icon.tres" id="5_ntmy4"]
+[ext_resource type="Resource" uid="uid://bfi6nkjxdyjsn" path="res://assets/resources/translations/standard_quality_name.tres" id="6_ltsaw"]
+[ext_resource type="Resource" uid="uid://3dg0js1eml3l" path="res://assets/resources/translations/items/the_enchanted_animal_forest_book_description.tres" id="7_32sn6"]
+[ext_resource type="Resource" uid="uid://b7roexy3askdq" path="res://assets/resources/translations/items/the_enchanted_animal_forest_book_name.tres" id="8_ty4nf"]
+[ext_resource type="Texture2D" uid="uid://dqk0687elrfou" path="res://assets/textures/xanatos/book.png" id="9_tvylp"]
+[ext_resource type="Resource" uid="uid://b4mlj8fxhxoq0" path="res://assets/resources/translations/items/the_enchanted_animal_forest_book_long_description.tres" id="10_hvpn1"]
+[ext_resource type="PackedScene" uid="uid://n6cx7wp07j0m" path="res://assets/objects/book_the_enchanted_forest/book_enchanted_forest.gltf" id="11_2nsq6"]
+[ext_resource type="Script" uid="uid://w26t22jsran3" path="res://entities/shared/custom_resources/item/collectable_item.gd" id="12_lgmhm"]
+
+[resource]
+script = ExtResource("12_lgmhm")
+representation = ExtResource("11_2nsq6")
+display_name = ExtResource("8_ty4nf")
+description = ExtResource("7_32sn6")
+long_description = ExtResource("10_hvpn1")
+icon = ExtResource("9_tvylp")
+can_buy = false
+can_sell = false
+metadata/_custom_type_script = "uid://w26t22jsran3"

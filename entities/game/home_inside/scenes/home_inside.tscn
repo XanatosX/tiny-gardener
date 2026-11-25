@@ -34,6 +34,11 @@
 [ext_resource type="PackedScene" uid="uid://d28k7d7wtooie" path="res://assets/objects/okto/okto.gltf" id="31_daap7"]
 [ext_resource type="PackedScene" uid="uid://b058fq7gnb4ga" path="res://entities/game/collectable_item/scenes/CollectableDisplay.tscn" id="32_e0wpq"]
 [ext_resource type="Resource" uid="uid://candq50561oh3" path="res://assets/resources/items/collectibles/Okto.tres" id="34_7scxs"]
+[ext_resource type="Resource" uid="uid://ct3y7p32e0b10" path="res://assets/resources/items/collectibles/building_block_minja.tres" id="35_jsjmd"]
+[ext_resource type="PackedScene" uid="uid://bocnjfek2p12g" path="res://assets/objects/building_block_minja/building_block_minja.gltf" id="36_7scxs"]
+[ext_resource type="Script" uid="uid://wvp4yicr5p4y" path="res://entities/shared/custom_resources/visible_condition/always_visible.gd" id="37_l4rsb"]
+[ext_resource type="Resource" uid="uid://cg8uxmcnkuvr0" path="res://assets/resources/items/collectibles/book_the_enchanted_animal_forest.tres" id="38_hipen"]
+[ext_resource type="PackedScene" uid="uid://n6cx7wp07j0m" path="res://assets/objects/book_the_enchanted_forest/book_enchanted_forest.gltf" id="43_74wsc"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_8rpam"]
 size = Vector3(0.2, 0.4, 3)
@@ -98,6 +103,10 @@ shader_parameter/normalmap_b_strength = 0.275
 shader_parameter/movement_direction = Vector2(0.1, 0.1)
 shader_parameter/movement_stength = 0.214000010165
 shader_parameter/uv_scale = 1.0
+
+[sub_resource type="Resource" id="Resource_bgvep"]
+script = ExtResource("37_l4rsb")
+metadata/_custom_type_script = "uid://wvp4yicr5p4y"
 
 [node name="HomeInside" type="Node3D" unique_id=1571608070]
 
@@ -377,12 +386,29 @@ surface_material_override/0 = SubResource("ShaderMaterial_c5ng2")
 
 [node name="Collectables" type="Node3D" parent="." unique_id=693870252]
 
-[node name="CollectableDisplay" parent="Collectables" unique_id=1005655428 instance=ExtResource("32_e0wpq")]
+[node name="Okto" parent="Collectables" unique_id=1005655428 instance=ExtResource("32_e0wpq")]
 transform = Transform3D(0.48215303, 0, 0.876087, 0, 1, 0, -0.876087, 0, 0.48215303, -0.8128459, 0.15504047, 1.3534489)
 item_data = ExtResource("34_7scxs")
 item_representation = ExtResource("31_daap7")
 
-[node name="ItemRepresentation" parent="Collectables/CollectableDisplay" unique_id=1110508991 instance=ExtResource("31_daap7")]
+[node name="ItemRepresentation" parent="Collectables/Okto" unique_id=1110508991 instance=ExtResource("31_daap7")]
+metadata/Generated = true
+
+[node name="Ninja" parent="Collectables" unique_id=2004724954 instance=ExtResource("32_e0wpq")]
+transform = Transform3D(0.77778846, 0, 0.62852615, 0, 1, 0, -0.62852615, 0, 0.77778846, 1.8401823, 0.15645547, 1.2171886)
+item_data = ExtResource("35_jsjmd")
+item_representation = ExtResource("36_7scxs")
+
+[node name="ItemRepresentation" type="Node3D" parent="Collectables/Ninja" unique_id=689438294 instance=ExtResource("36_7scxs")]
+metadata/Generated = true
+
+[node name="EnchantedForest" parent="Collectables" unique_id=111535556 instance=ExtResource("32_e0wpq")]
+transform = Transform3D(-0.92098904, 0.38958856, -8.051542e-08, 0.38958856, 0.92098904, 3.4058914e-08, 8.742278e-08, 0, -1, 1.9763488, 0.20201078, -1.4547701)
+visibility_condition = SubResource("Resource_bgvep")
+item_data = ExtResource("38_hipen")
+item_representation = ExtResource("43_74wsc")
+
+[node name="ItemRepresentation" parent="Collectables/EnchantedForest" unique_id=916923499 instance=ExtResource("43_74wsc")]
 metadata/Generated = true
 
 [connection signal="trigger" from="Situations/MissingWaterCanAreaEnterSituationTrigger/InventoryUpdatedTrigger" to="Situations/MissingWaterCanAreaEnterSituationTrigger" method="trigger_situation"]

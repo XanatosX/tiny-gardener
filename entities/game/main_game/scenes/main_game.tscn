@@ -63,6 +63,8 @@
 [ext_resource type="Resource" uid="uid://candq50561oh3" path="res://assets/resources/items/collectibles/Okto.tres" id="53_d0hkx"]
 [ext_resource type="PackedScene" uid="uid://d28k7d7wtooie" path="res://assets/objects/okto/okto.gltf" id="54_df8hl"]
 [ext_resource type="PackedScene" uid="uid://c1a3h45lamfvb" path="res://assets/objects/streets/city_street_europe/city_street_europe.gltf" id="54_q5avt"]
+[ext_resource type="Resource" uid="uid://ct3y7p32e0b10" path="res://assets/resources/items/collectibles/building_block_minja.tres" id="59_b5d3y"]
+[ext_resource type="PackedScene" uid="uid://bocnjfek2p12g" path="res://assets/objects/building_block_minja/building_block_minja.gltf" id="60_prtox"]
 [ext_resource type="PackedScene" uid="uid://eiyoe0oh5g5w" path="res://entities/game/ui_3d_object_inspect/scenes/UI3DObjectInspectScreen.tscn" id="62_4a1as"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_8rpam"]
@@ -1012,13 +1014,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1131024, 0, -8.377876)
 
 [node name="Collectible" type="Node" parent="PixellatedLevelContainer/SubViewport/World" unique_id=546135287]
 
-[node name="CollectableItem" parent="PixellatedLevelContainer/SubViewport/World/Collectible" unique_id=325718297 instance=ExtResource("52_df8hl")]
+[node name="Okto" parent="PixellatedLevelContainer/SubViewport/World/Collectible" unique_id=325718297 instance=ExtResource("52_df8hl")]
 transform = Transform3D(-0.87172496, 0, 0.48999554, 0, 1, 0, -0.48999554, 0, -0.87172496, -1.7309058, 0.1873411, -9.369974)
 item_data = ExtResource("53_d0hkx")
 item_representation = ExtResource("54_df8hl")
 
-[node name="@Node3D@22845" parent="PixellatedLevelContainer/SubViewport/World/Collectible/CollectableItem" unique_id=1110508991 instance=ExtResource("54_df8hl")]
+[node name="@Node3D@22845" parent="PixellatedLevelContainer/SubViewport/World/Collectible/Okto" unique_id=1110508991 instance=ExtResource("54_df8hl")]
 metadata/Generated = true
+
+[node name="BuildingBlockNinja" parent="PixellatedLevelContainer/SubViewport/World/Collectible" unique_id=1329766892 instance=ExtResource("52_df8hl")]
+transform = Transform3D(0.41486332, -0.29628477, 0.8602928, 0.22363894, 0.94969684, 0.21922903, -0.8819716, 0.10144489, 0.46025524, 2.9870849, -0.0040053725, -9.358984)
+item_data = ExtResource("59_b5d3y")
+item_representation = ExtResource("60_prtox")
+
+[node name="ItemRepresentation" parent="PixellatedLevelContainer/SubViewport/World/Collectible/BuildingBlockNinja" unique_id=1096245601 instance=ExtResource("60_prtox")]
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1754586139]
 

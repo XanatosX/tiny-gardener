@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bsuqqae8j4hsk"]
+
+[ext_resource type="Script" uid="uid://koykwrgjwx1i" path="res://entities/shared/special_objects/condition_controlled_lights/condition_controlled_omni_light.gd" id="1_mh7ia"]
+[ext_resource type="Resource" uid="uid://d3ehj8go1sp6o" path="res://assets/resources/light_conditions/only_night.tres" id="2_bguwq"]
+[ext_resource type="PackedScene" uid="uid://dch2ltuqv4iu7" path="res://assets/objects/night_stand_lamp/table_lamp.gltf" id="3_u8vvs"]
+[ext_resource type="Material" uid="uid://bkharad7du0uf" path="res://assets/materials/gray_metal.tres" id="4_bguwq"]
+[ext_resource type="Material" uid="uid://d3l284w1v5so0" path="res://assets/objects/night_stand_lamp/night_stand_material_1.tres" id="4_u8vvs"]
+
+[node name="NightStandLamp" type="Node3D" unique_id=2043352096]
+
+[node name="NightLightOut" type="OmniLight3D" parent="." unique_id=1437180699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.123961166, 0)
+light_color = Color(0.702874, 0.55627537, 0.13905394, 1)
+light_energy = 0.322
+shadow_enabled = true
+omni_range = 0.53010595
+omni_shadow_mode = 0
+script = ExtResource("1_mh7ia")
+light_condition = ExtResource("2_bguwq")
+metadata/_custom_type_script = "uid://koykwrgjwx1i"
+
+[node name="blockbench_export" parent="." unique_id=358099605 instance=ExtResource("3_u8vvs")]
+
+[node name="torus" parent="blockbench_export/lamp/lampshade" parent_id_path=PackedInt32Array(358099605, 437468609) index="0" unique_id=873121543]
+surface_material_override/0 = ExtResource("4_u8vvs")
+
+[node name="LightBulbHolder" parent="blockbench_export/lamp" parent_id_path=PackedInt32Array(358099605, 642435978) index="2" unique_id=605235301]
+surface_material_override/0 = ExtResource("4_bguwq")
+
+[editable path="blockbench_export"]

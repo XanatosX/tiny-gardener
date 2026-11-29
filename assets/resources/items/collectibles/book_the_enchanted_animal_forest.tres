@@ -16,6 +16,7 @@
 [resource]
 script = ExtResource("12_lgmhm")
 representation = ExtResource("11_2nsq6")
+view_offset = Vector3(0, -0.012, 0)
 display_name = ExtResource("8_ty4nf")
 description = ExtResource("7_32sn6")
 long_description = ExtResource("10_hvpn1")

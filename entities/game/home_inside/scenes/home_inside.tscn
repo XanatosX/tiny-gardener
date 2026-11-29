@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bsn832bctv7eu" path="res://assets/objects/nightstand/scenes/nightstand.tscn" id="3_4key6"]
 [ext_resource type="PackedScene" uid="uid://ctoifvq747g4y" path="res://assets/objects/bed/bed.gltf" id="3_gkfgb"]
 [ext_resource type="PackedScene" uid="uid://bcr07j0nab515" path="res://assets/objects/glass/glass.gltf" id="3_mlqlh"]
+[ext_resource type="PackedScene" uid="uid://cp3mv5h2xsf0l" path="res://assets/objects/mug/mug.gltf" id="4_g07sy"]
 [ext_resource type="PackedScene" uid="uid://cswt5jtfknkh" path="res://assets/objects/room_devider/scenes/high_devider.tscn" id="4_s671j"]
 [ext_resource type="Script" uid="uid://koykwrgjwx1i" path="res://entities/shared/special_objects/condition_controlled_lights/condition_controlled_omni_light.gd" id="6_bifp6"]
 [ext_resource type="Resource" uid="uid://qd15q45qhxpn" path="res://assets/resources/translations/door_farm.tres" id="7_fqa7a"]
@@ -13,6 +14,7 @@
 [ext_resource type="Resource" uid="uid://d3ehj8go1sp6o" path="res://assets/resources/light_conditions/only_night.tres" id="8_o7el5"]
 [ext_resource type="PackedScene" uid="uid://4o20qp4xy3iu" path="res://entities/game/display_plant_pot/scenes/display_plant_pot.tscn" id="9_108mt"]
 [ext_resource type="Texture2D" uid="uid://bvyt3hvfhxvcn" path="res://assets/atlas/actions/farm_icon.tres" id="9_eoy26"]
+[ext_resource type="PackedScene" uid="uid://bsuqqae8j4hsk" path="res://entities/game/night_stand_lamp/scene/night_stand_lamp.tscn" id="9_ogihm"]
 [ext_resource type="PackedScene" uid="uid://di70prv3onnf2" path="res://assets/objects/desk/scenes/large_desk.tscn" id="10_kfafr"]
 [ext_resource type="Resource" uid="uid://byh7k8wqcimfe" path="res://assets/resources/display_plants/rose_display_plant.tres" id="10_q38k3"]
 [ext_resource type="PackedScene" uid="uid://bfqql00v26xjj" path="res://assets/objects/plate/plate.gltf" id="11_kfafr"]
@@ -138,6 +140,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.89443386, 0.165625, -0.1852
 [node name="Glass2" parent="Interior/DinningTable" unique_id=3853657 instance=ExtResource("3_mlqlh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.80428666, 0.165625, -0.12815043)
 
+[node name="Mug" parent="Interior/DinningTable" unique_id=624749310 instance=ExtResource("4_g07sy")]
+transform = Transform3D(0.91211146, 0, -0.40994233, 0, 1, 0, 0.40994233, 0, 0.91211146, 0.6064835, 0.15628958, 0.03599598)
+
 [node name="Bed" parent="Interior" unique_id=1183934106 instance=ExtResource("3_gkfgb")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.2709298, 0, 1.1027161)
 
@@ -188,6 +193,7 @@ metadata/_custom_type_script = "uid://koykwrgjwx1i"
 
 [node name="NightLight" type="OmniLight3D" parent="Interior/Lights" unique_id=223571010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73530865, 0.2581227, 1.386248)
+visible = false
 light_color = Color(0.702874, 0.55627537, 0.13905394, 1)
 light_energy = 0.322
 shadow_enabled = true
@@ -195,6 +201,9 @@ omni_range = 0.53010595
 script = ExtResource("6_bifp6")
 light_condition = ExtResource("8_o7el5")
 metadata/_custom_type_script = "uid://koykwrgjwx1i"
+
+[node name="NightStandLamp" parent="Interior/Lights" unique_id=2043352096 instance=ExtResource("9_ogihm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7619023, 0.15674691, 1.3838185)
 
 [node name="Plants" type="Node3D" parent="Interior" unique_id=52894599]
 
@@ -399,16 +408,18 @@ transform = Transform3D(0.77778846, 0, 0.62852615, 0, 1, 0, -0.62852615, 0, 0.77
 item_data = ExtResource("35_jsjmd")
 item_representation = ExtResource("36_7scxs")
 
-[node name="ItemRepresentation" type="Node3D" parent="Collectables/Ninja" unique_id=689438294 instance=ExtResource("36_7scxs")]
+[node name="ItemRepresentation" parent="Collectables/Ninja" unique_id=689438294 instance=ExtResource("36_7scxs")]
 metadata/Generated = true
 
 [node name="EnchantedForest" parent="Collectables" unique_id=111535556 instance=ExtResource("32_e0wpq")]
-transform = Transform3D(-0.92098904, 0.38958856, -8.051542e-08, 0.38958856, 0.92098904, 3.4058914e-08, 8.742278e-08, 0, -1, 1.9763488, 0.20201078, -1.4547701)
+transform = Transform3D(-0.92098904, 0.38958856, -8.051542e-08, 0.38958856, 0.92098904, 3.4058914e-08, 8.742278e-08, 0, -1, 1.9624196, 0.20201078, -1.4547701)
 visibility_condition = SubResource("Resource_bgvep")
 item_data = ExtResource("38_hipen")
 item_representation = ExtResource("43_74wsc")
 
 [node name="ItemRepresentation" parent="Collectables/EnchantedForest" unique_id=916923499 instance=ExtResource("43_74wsc")]
-metadata/Generated = true
 
 [connection signal="trigger" from="Situations/MissingWaterCanAreaEnterSituationTrigger/InventoryUpdatedTrigger" to="Situations/MissingWaterCanAreaEnterSituationTrigger" method="trigger_situation"]
+
+[editable path="Interior/Lights/NightStandLamp"]
+[editable path="Interior/Lights/NightStandLamp/blockbench_export"]

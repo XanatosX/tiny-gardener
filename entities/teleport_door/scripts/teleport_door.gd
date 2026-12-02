@@ -43,8 +43,8 @@ func _ready() -> void:
 	assert(_teleport_system != null, "Missing teleport systems node")
 	assert(_search_area != null, "Missing search area")
 	assert(_exit != null, "Missing exit point")
-	assert(target_name != null, "Missing location translation")
-	assert(location_name != null, "Missing target translation")
+	#assert(target_name != null, "Missing location translation")
+	#assert(location_name != null, "Missing target translation")
 
 	if hide_on_game_start:
 		visible = false

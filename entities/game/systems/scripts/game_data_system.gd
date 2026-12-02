@@ -44,11 +44,11 @@ func _console_add_money(amount: float) -> void:
 
 func add_item_without_notification(type: Item, amount: int) -> void:
 	game_data.add_item(type, amount)
+	items_updated.emit()
 
 func add_item(type: Item, amount: int) -> void:
 	add_item_without_notification(type, amount)
 	item_amount_changed.emit(type, amount)
-	items_updated.emit()
 
 func use_item(type: Item, amount: int = 1) -> bool:
 	if get_item_count(type) <= 0:

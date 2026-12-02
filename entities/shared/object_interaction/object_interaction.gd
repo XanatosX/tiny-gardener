@@ -4,10 +4,16 @@ signal update_available_actions()
 
 @export var controlled_entity: Node3D
 @export var interaction_area: Area3D
-## If set to tue this will copy all the actions, this is needed if actions are used on other places as well.
-## This does prevent the action settings to be identically
-@export var deep_copy_actions: bool = false
-@export var actions: Array[Action] = []
+
+@export_group("Component based action update")
+## Those are components getting watched by this interaction. Those will force trigger a 
+## state change and reevaluate the actions available
+@export var watched_components: Array[ChangeableComponent] = []
+## If this is set to true, each change in the watched components are reflected.
+## if kept on false only once per frame a update is performed regardless how many.
+## Where requested in that single frame.
+@export var live_update: bool = false
+
 
 @onready var systems: Systems = $"/root/MainGame/%Systems"
 
@@ -17,23 +23,42 @@ var _interaction_system: InteractionSystem:
 			_interaction_system = systems.get_system("InteractionSystem")
 		return _interaction_system
 
+var _actions: Array[AvailableAction] = []
+
+var _state_update_requested: bool = false
+
 func _ready() -> void:
 	assert(controlled_entity != null, "Missing controlled entity")
 	assert(interaction_area != null, "Missing interaction area")
 	assert(systems != null, "Missing systems node")
 
-	if deep_copy_actions:
-		var deep_copied: Array[Action] = []
-		for action: Action in actions:
-			deep_copied.append(action.duplicate_deep())
-		actions = deep_copied
-
-
 	if controlled_entity is DynamicActionObject:
 		controlled_entity.object_action_update.connect(_trigger_action_update)
 
+	for component: ChangeableComponent in watched_components:
+		component.state_changed.connect(_schedule_state_update)
+
 	interaction_area.body_entered.connect(_on_body_enter)
 	interaction_area.body_exited.connect(_on_body_leave)
+	_load_actions()
+
+func _schedule_state_update() -> void:
+	if live_update:
+		_trigger_action_update()
+		return
+	if _state_update_requested:
+		return
+	_state_update_requested = true
+	call_deferred("_perform_state_update")
+
+func _perform_state_update() -> void:
+	_state_update_requested = false
+	_trigger_action_update()
+#
+func _load_actions() -> void:
+	for child: Node in get_children():
+		if child is ActionHandler:
+			_actions.append(AvailableAction.new(child.action, child))
 
 func _trigger_action_update() -> void:
 	update_available_actions.emit()
@@ -50,39 +75,24 @@ func _on_body_leave(body: Node3D) -> void:
 
 func get_valid_actions() -> Array[Action]:
 	var valid_actions: Array[Action] = []
-	for action: Action in get_actions():
-		if action.controlled_node_has_valid_state(controlled_entity, systems):
-			valid_actions.append(action)
+	for action: AvailableAction in _actions:
+		if not action.is_available():
+			continue
+		valid_actions.append(action.action)
 	return valid_actions
 
-func get_actions() -> Array[Action]:
-	return actions
+func has_action(action: Action) -> bool:
+	return get_valid_actions().find_custom(func (stored: Action) -> bool: return stored.is_identically(action)) != -1
 
-func execute_action(type: Action.Type, item: Item) -> bool:
-	var valid_action: Action = null
-	for action: Action in actions:
-		if action.type == type:
-			valid_action = action
-			break
+func execute_action(action: Action, item: Item) -> bool:
+	var valid_action: ActionHandler = null
+	for available_action: AvailableAction in _actions:
+		if not available_action.action.is_identically(action):
+			continue
+		valid_action = available_action.handler
 
 	if valid_action == null:
 		return false
-	if not valid_action.can_execute(controlled_entity, item, systems):
+	if not valid_action.can_execute(item):
 		return false
-	return valid_action.execute(controlled_entity, item, systems)
-
-func update_action_icons(method: Callable) -> void:
-	for action: Action in actions:
-		var icon: Texture2D = method.call(action.type)
-		if icon != null:
-			action.icon = icon
-
-## Callable will take a "TextTranslation" as argument and must return a String
-func update_actions_name_transform_methods(method: Callable) -> void:
-	for action: Action in actions:
-		action.set_name_transform_method(method)
-
-## Callable will take a "TextTranslation" as argument and must return a String
-func update_actions_description_transform_methods(method: Callable) -> void:
-	for action: Action in actions:
-		action.set_name_transform_method(method)
+	return valid_action.execute(item)

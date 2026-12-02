@@ -32,14 +32,11 @@
 [ext_resource type="Script" uid="uid://f44ryj70dh4l" path="res://entities/game/systems/scripts/situation_manager.gd" id="21_s3rff"]
 [ext_resource type="Script" uid="uid://b2m0riohmnsed" path="res://entities/game/systems/scripts/dialog_system.gd" id="23_oo75s"]
 [ext_resource type="Script" uid="uid://d4frpaer68gh1" path="res://entities/game/systems/scripts/handbook_system.gd" id="23_p0u3h"]
-[ext_resource type="Resource" uid="uid://qd15q45qhxpn" path="res://assets/resources/translations/door_farm.tres" id="23_tt2c0"]
-[ext_resource type="Resource" uid="uid://b066oswljguvn" path="res://assets/resources/translations/door_house.tres" id="24_o2wdg"]
 [ext_resource type="Script" uid="uid://b8t08wgj6s754" path="res://entities/game/systems/scripts/inspect_system.gd" id="25_4crfq"]
 [ext_resource type="PackedScene" uid="uid://6q34li27de3v" path="res://entities/game/teleport_transition_ui/scene/teleport_transition_ui.tscn" id="25_04il6"]
 [ext_resource type="Script" uid="uid://dlu0cqjuvjg3r" path="res://entities/game/pixellated_container/scripts/pixellated_container.gd" id="25_8i55x"]
 [ext_resource type="Script" uid="uid://x3v0qf3nnr33" path="res://entities/game/systems/scripts/upgrade_system.gd" id="26_ued1p"]
 [ext_resource type="PackedScene" uid="uid://bbo7phjy2tcuc" path="res://assets/objects/streets/city_street_europe_flat_walkway/city_street_europe_flat_walkway.gltf" id="28_e73wn"]
-[ext_resource type="Texture2D" uid="uid://rt7cy5pojcua" path="res://assets/atlas/actions/house_icon.tres" id="28_s3rff"]
 [ext_resource type="Script" uid="uid://2udybjys5ehv" path="res://entities/game/street_lantern/scripts/lantern_generator.gd" id="30_ky8g2"]
 [ext_resource type="PackedScene" uid="uid://btvwb20g08py5" path="res://entities/game/street_lantern/scenes/street_double_lantern.tscn" id="31_lxnwm"]
 [ext_resource type="PackedScene" uid="uid://dctqy6sds8cd5" path="res://assets/objects/streets/city_street_speed_sign/european_speed_sign.gltf" id="32_d0hkx"]
@@ -51,8 +48,11 @@
 [ext_resource type="PackedScene" uid="uid://c3vjp0ydwcrmq" path="res://assets/objects/streets/city_streets_europe_parking/city_street_europe_parking.gltf" id="37_e73wn"]
 [ext_resource type="Resource" uid="uid://4rb5u6rjk7ld" path="res://assets/resources/situations/add_water_can_situation.tres" id="37_lfjt5"]
 [ext_resource type="PackedScene" uid="uid://cn1lp2skygk21" path="res://assets/objects/well/scenes/well.tscn" id="38_fseqt"]
+[ext_resource type="Resource" uid="uid://di3ph4rxrvbme" path="res://assets/resources/teleport/house_inside.tres" id="38_irs62"]
+[ext_resource type="Resource" uid="uid://cvndwc12axu5d" path="res://assets/resources/actions/teleport_inside_farm_action.tres" id="38_l1j8u"]
 [ext_resource type="Resource" uid="uid://c0tmxnn2msk8p" path="res://assets/resources/items/upgrades/initial_pot_upgrade.tres" id="38_rx2cq"]
 [ext_resource type="Script" uid="uid://d2rrpegk5lyxu" path="res://entities/game/situation_trigger/scripts/situation_container.gd" id="39_5157w"]
+[ext_resource type="Resource" uid="uid://64xr8tsxuky8" path="res://assets/resources/teleport/farm_house_front.tres" id="39_l1j8u"]
 [ext_resource type="Script" uid="uid://btx3f3hgnwkrg" path="res://entities/game/situation_trigger/scripts/validation/situation_has_item_validation.gd" id="39_ww47l"]
 [ext_resource type="PackedScene" uid="uid://bat42k2pv6cja" path="res://entities/game/ui_handbook/scenes/ui_handbook.tscn" id="40_fseqt"]
 [ext_resource type="Resource" uid="uid://d2rnjqv0r7a5w" path="res://assets/resources/situations/game_end_situation.tres" id="40_ykw26"]
@@ -967,12 +967,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.523195)
 
 [node name="TeleportDoor" parent="PixellatedLevelContainer/SubViewport/World/House" unique_id=1735594085 instance=ExtResource("21_04il6")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.07910615, 0, 0.31195164)
-hide_on_game_start = true
-location = 2
-target = 1
-target_name = ExtResource("24_o2wdg")
-location_name = ExtResource("23_tt2c0")
-go_to_icon_overwrite = ExtResource("28_s3rff")
+action = ExtResource("38_l1j8u")
+location = ExtResource("39_l1j8u")
+target = ExtResource("38_irs62")
+
+[node name="TeleportTargetComponent" parent="PixellatedLevelContainer/SubViewport/World/House/TeleportDoor" index="5" unique_id=777924609]
+location = ExtResource("38_irs62")
+
+[node name="TeleportLocationComponent" parent="PixellatedLevelContainer/SubViewport/World/House/TeleportDoor" index="6" unique_id=1403420612]
+location = ExtResource("39_l1j8u")
 
 [node name="House" parent="PixellatedLevelContainer/SubViewport/World/House" unique_id=1922901317 instance=ExtResource("34_s20tn")]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0.27965814, 0, -0.07947922)
@@ -1019,15 +1022,18 @@ transform = Transform3D(-0.87172496, 0, 0.48999554, 0, 1, 0, -0.48999554, 0, -0.
 item_data = ExtResource("53_d0hkx")
 item_representation = ExtResource("54_df8hl")
 
-[node name="@Node3D@22845" parent="PixellatedLevelContainer/SubViewport/World/Collectible/Okto" unique_id=1110508991 instance=ExtResource("54_df8hl")]
+[node name="ItemRepresentation" parent="PixellatedLevelContainer/SubViewport/World/Collectible/Okto" unique_id=1110508991 instance=ExtResource("54_df8hl")]
 metadata/Generated = true
 
 [node name="BuildingBlockNinja" parent="PixellatedLevelContainer/SubViewport/World/Collectible" unique_id=1329766892 instance=ExtResource("52_df8hl")]
 transform = Transform3D(0.41486332, -0.29628477, 0.8602928, 0.22363894, 0.94969684, 0.21922903, -0.8819716, 0.10144489, 0.46025524, 2.9870849, -0.0040053725, -9.358984)
 item_data = ExtResource("59_b5d3y")
 item_representation = ExtResource("60_prtox")
+offset = Vector3(0, 0.006, 0)
 
-[node name="ItemRepresentation" parent="PixellatedLevelContainer/SubViewport/World/Collectible/BuildingBlockNinja" unique_id=1096245601 instance=ExtResource("60_prtox")]
+[node name="ItemRepresentation" parent="PixellatedLevelContainer/SubViewport/World/Collectible/BuildingBlockNinja" unique_id=2116877956 instance=ExtResource("60_prtox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+metadata/Generated = true
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1754586139]
 
@@ -1109,4 +1115,5 @@ metadata/_custom_type_script = "uid://cmvgl4aykqqgr"
 [connection signal="hidden" from="Menus/Ui3dObjectInspectScreen" to="PixellatedLevelContainer/SubViewport/World/Player" method="enable_movement"]
 [connection signal="inspect_requested" from="Menus/Ui3dObjectInspectScreen" to="PixellatedLevelContainer/SubViewport/World/Player" method="disable_movement"]
 
+[editable path="PixellatedLevelContainer/SubViewport/World/House/TeleportDoor"]
 [editable path="PixellatedLevelContainer/SubViewport/World/HomeInside"]

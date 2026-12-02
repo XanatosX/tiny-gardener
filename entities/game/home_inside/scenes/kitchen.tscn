@@ -8,7 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://cci6kaqinero6" path="res://assets/objects/kitchen_counter/scenes/kitchen_counter_open_top.tscn" id="6_fha77"]
 [ext_resource type="Script" uid="uid://dkpt3k8dkvmj3" path="res://entities/shared/object_interaction/object_interaction.gd" id="7_k7ete"]
 [ext_resource type="Script" uid="uid://dgo34mflxca2j" path="res://entities/shared/object_interaction/action.gd" id="8_wd4ly"]
-[ext_resource type="Resource" uid="uid://cn4mft05wtmhs" path="res://assets/resources/actions/fill_can_action.tres" id="9_bqu8k"]
+[ext_resource type="Resource" uid="uid://cn4mft05wtmhs" path="res://assets/resources/actions/fill_water_can_action.tres" id="9_bqu8k"]
+[ext_resource type="Script" uid="uid://d13tgg8l2be4j" path="res://entities/shared/object_interaction/action_handler/fill_water_can_action.gd" id="10_hb8gc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8rpam"]
 size = Vector3(0.34649658, 1, 0.67163086)
@@ -55,6 +56,11 @@ controlled_entity = NodePath("..")
 interaction_area = NodePath("../Area3D")
 actions = Array[ExtResource("8_wd4ly")]([ExtResource("9_bqu8k")])
 metadata/_custom_type_script = "uid://dkpt3k8dkvmj3"
+
+[node name="FillWaterCanActionHandler" type="Node" parent="ObjectInteraction" unique_id=473360656]
+script = ExtResource("10_hb8gc")
+action = ExtResource("9_bqu8k")
+metadata/_custom_type_script = "uid://d13tgg8l2be4j"
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1897667517]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6588977, 0, 0.31010324)

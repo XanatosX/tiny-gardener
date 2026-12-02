@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Action" format=3 uid="uid://cvndwc12axu5d"]
+
+[ext_resource type="Resource" uid="uid://doxcb0l8fk0a2" path="res://assets/resources/translations/teleport/house_inside_description.tres" id="1_4w22y"]
+[ext_resource type="Resource" uid="uid://cv1jr6u1eh8rg" path="res://assets/resources/translations/teleport/house_inside_name.tres" id="2_kddr6"]
+[ext_resource type="Texture2D" uid="uid://rt7cy5pojcua" path="res://assets/atlas/actions/house_icon.tres" id="3_0rh7y"]
+[ext_resource type="Script" uid="uid://dgo34mflxca2j" path="res://entities/shared/object_interaction/action.gd" id="3_kddr6"]
+
+[resource]
+script = ExtResource("3_kddr6")
+action_name = ExtResource("2_kddr6")
+action_description = ExtResource("1_4w22y")
+icon = ExtResource("3_0rh7y")
+allows_text_transform = true
+metadata/_custom_type_script = "uid://dgo34mflxca2j"

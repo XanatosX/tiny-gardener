@@ -33,9 +33,9 @@ func _ready() -> void:
 		await _systems.ready
 	_spawn_pots()
 	Console.register_command(Command.create("unlock_pot")
-	                                .calling_method(_console_unlock_pot)
+									.calling_method(_console_unlock_pot)
 									.with_argument(CommandArgument.create("amount")
-									                              .of_type(CommandArgument.Type.INT)
+																  .of_type(CommandArgument.Type.INT)
 																  .with_description("Number of pots to unlock")
 																  .with_default_value("1")
 																  .with_predefined_value(1)
@@ -64,6 +64,7 @@ func _spawn_pots() -> void:
 	for x: int in rows:
 		for y: int in columns:
 			var pot_visuals: PotVisuals = _create_new_pot()
+			pot_visuals.initialize(id)
 			_growth_system.register_pot(id, pot_visuals.pot)
 			_nutrition_system.register_pot(pot_visuals.pot)
 			pot_visuals.position = Vector3(x * separation_in_meter, 0, y * separation_in_meter) - offset
@@ -86,6 +87,7 @@ func game_loaded(save: SaveGame) -> void:
 			var save_pot: PotSave = save.player_ports.get(index)
 			relevant_pot.restore(save_pot)
 			relevant_pot.toggle_active_state(true)
+			_pot_collection[index].toggle_active_state(true)
 			_growth_system.replace_pot(index, relevant_pot.pot)
 			_current_pot_index += 1
 

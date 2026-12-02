@@ -7,6 +7,7 @@ signal tick()
 var _tick_timer: float = 0.0
 
 func _init() -> void:
+	super()
 	Console.register_command(Command.create("set_tick_rate")
 									.calling_method(_set_tick_rate)
 									.with_argument(CommandArgument.create("rate")

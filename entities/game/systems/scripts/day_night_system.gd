@@ -28,9 +28,9 @@ var _midday_tick: int = 0
 var _sunset_tick: int = 0
 var _midnight_tick: int = 0
 
-func _ready() -> void:
+func  _ready() -> void:
 	super()
-	var game_ready_system: GameReadySystem = _systems.get_system("GameReadySystem")
+	var game_ready_system: GameReadySystem = get_systems().get_system("GameReadySystem")
 	if not game_ready_system.game_is_ready():
 		await game_ready_system.game_ready
 	_set_initial_time()

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Action" format=3 uid="uid://cfptopeiq1vh6"]
+
+[ext_resource type="Resource" uid="uid://b4iq7s2a1yamf" path="res://assets/resources/translations/teleport_to_farm_description.tres" id="1_pcbt4"]
+[ext_resource type="Script" uid="uid://dgo34mflxca2j" path="res://entities/shared/object_interaction/action.gd" id="1_vik07"]
+[ext_resource type="Resource" uid="uid://b0r7fi7xtr277" path="res://assets/resources/translations/teleport_to_farm.tres" id="2_k1v20"]
+[ext_resource type="Texture2D" uid="uid://bvyt3hvfhxvcn" path="res://assets/atlas/actions/farm_icon.tres" id="3_cotnr"]
+
+[resource]
+script = ExtResource("1_vik07")
+action_name = ExtResource("2_k1v20")
+action_description = ExtResource("1_pcbt4")
+icon = ExtResource("3_cotnr")
+metadata/_custom_type_script = "uid://dgo34mflxca2j"

@@ -1,7 +1,7 @@
 class_name GameUI extends Control
 
-signal _show_pot_data(pot: PotVisuals)
-signal trigger_action(type: Action.Type, item: Item)
+signal _show_pot_data(pot_component: PotComponent)
+signal trigger_action(action: Action, item: Item)
 signal _hide_pot_data()
 signal money_changed(amount: float)
 signal delta_money_changed(amount: float)
@@ -14,14 +14,14 @@ signal dialog_end()
 signal game_saving()
 signal saving_done()
 
-func show_pot_data(pot: PotVisuals) -> void:
-	_show_pot_data.emit(pot)
+func show_pot_data(pot_component: PotComponent) -> void:
+	_show_pot_data.emit(pot_component)
 
 func hide_pot_data() -> void:
 	_hide_pot_data.emit()
 
-func forward_trigger_action(type: Action.Type, item: Item) -> void:
-	trigger_action.emit(type, item)
+func forward_trigger_action(action: Action, item: Item) -> void:
+	trigger_action.emit(action, item)
 
 func update_money(amount: float) -> void:
 	money_changed.emit(amount)

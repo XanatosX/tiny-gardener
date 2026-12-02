@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Action" format=3 uid="uid://c8fdw34f7013b"]
+
+[ext_resource type="Resource" uid="uid://4uf23m8ipu6b" path="res://assets/resources/translations/actions/harvest_action_description.tres" id="1_81u74"]
+[ext_resource type="Resource" uid="uid://dpi76t7pmk8j6" path="res://assets/resources/translations/actions/harvest_action_name.tres" id="2_n21x3"]
+[ext_resource type="Texture2D" uid="uid://8b21ucdoj8ct" path="res://assets/atlas/actions/havest_action.tres" id="3_2c3g5"]
+[ext_resource type="Script" uid="uid://dgo34mflxca2j" path="res://entities/shared/object_interaction/action.gd" id="4_n4qj0"]
+
+[resource]
+script = ExtResource("4_n4qj0")
+action_name = ExtResource("2_n21x3")
+action_description = ExtResource("1_81u74")
+icon = ExtResource("3_2c3g5")
+metadata/_custom_type_script = "uid://dgo34mflxca2j"

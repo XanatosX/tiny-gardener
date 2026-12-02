@@ -4,11 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://dtux8ewqhs2ct" path="res://entities/game/home_inside/scenes/door.tscn" id="1_u0buf"]
 [ext_resource type="Script" uid="uid://dkpt3k8dkvmj3" path="res://entities/shared/object_interaction/object_interaction.gd" id="2_01itp"]
 [ext_resource type="Script" uid="uid://b6heusyhdg1l0" path="res://entities/teleport_door/scenes/auto_hide_object.gd" id="3_tidwt"]
-[ext_resource type="Script" uid="uid://dgo34mflxca2j" path="res://entities/shared/object_interaction/action.gd" id="4_0khlq"]
-[ext_resource type="Resource" uid="uid://b4iq7s2a1yamf" path="res://assets/resources/translations/teleport_to_farm_description.tres" id="5_2txjg"]
-[ext_resource type="Resource" uid="uid://b0r7fi7xtr277" path="res://assets/resources/translations/teleport_to_farm.tres" id="5_aol3s"]
-[ext_resource type="Script" uid="uid://cah0jb3r5a706" path="res://entities/shared/object_interaction/actions/signal_trigger_action.gd" id="6_2txjg"]
-[ext_resource type="Texture2D" uid="uid://xb46smqbvrwq" path="res://assets/atlas/drops/corn_item.tres" id="7_2txjg"]
+[ext_resource type="Script" uid="uid://cywbwung0jr5r" path="res://entities/shared/object_interaction/action_handler/teleport_action_handler.gd" id="10_7cxnh"]
+[ext_resource type="Resource" uid="uid://c7io1a6s8lkag" path="res://assets/resources/actions/teleport_action.tres" id="11_neu6y"]
+[ext_resource type="Script" uid="uid://ck1fr6y1d5u5c" path="res://entities/shared/components/teleport_target_component.gd" id="12_ejve8"]
+[ext_resource type="Script" uid="uid://c7gnf1r0e75o4" path="res://entities/shared/components/teleport_location_component.gd" id="13_tgoku"]
+[ext_resource type="Script" uid="uid://dtqw37jgky1jh" path="res://entities/teleport_door/scripts/teleporter.gd" id="15_owmvt"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8rpam"]
 size = Vector3(0.7, 1, 0.6003418)
@@ -17,15 +17,14 @@ size = Vector3(0.7, 1, 0.6003418)
 radius = 0.1
 height = 0.5
 
-[sub_resource type="Resource" id="Resource_o56ni"]
-script = ExtResource("6_2txjg")
-action_name = ExtResource("5_aol3s")
-action_description = ExtResource("5_2txjg")
-icon = ExtResource("7_2txjg")
-allows_text_transform = true
-metadata/_custom_type_script = "uid://cah0jb3r5a706"
+[node name="Teleporter" type="Node3D" unique_id=1445977193 node_paths=PackedStringArray("target_component", "location_component", "action_handler")]
+script = ExtResource("15_owmvt")
+target_component = NodePath("TeleportTargetComponent")
+location_component = NodePath("TeleportLocationComponent")
+action_handler = NodePath("ObjectInteraction/TeleportActionHandler")
+metadata/_custom_type_script = "uid://dtqw37jgky1jh"
 
-[node name="TeleportDoor" type="Node3D" unique_id=1735594085]
+[node name="TeleportDoor" type="Node3D" parent="." unique_id=1735594085]
 script = ExtResource("1_o56ni")
 metadata/_custom_type_script = "uid://bavqt2gw8gfc8"
 
@@ -50,10 +49,23 @@ script = ExtResource("3_tidwt")
 script = ExtResource("2_01itp")
 controlled_entity = NodePath("..")
 interaction_area = NodePath("../SearchArea")
-deep_copy_actions = true
-actions = Array[ExtResource("4_0khlq")]([SubResource("Resource_o56ni")])
 metadata/_custom_type_script = "uid://dkpt3k8dkvmj3"
 
-[connection signal="set_transform_description_method" from="." to="ObjectInteraction" method="update_actions_description_transform_methods"]
-[connection signal="set_transform_name_method" from="." to="ObjectInteraction" method="update_actions_name_transform_methods"]
-[connection signal="set_update_action_icon_method" from="." to="ObjectInteraction" method="update_action_icons"]
+[node name="TeleportActionHandler" type="Node" parent="ObjectInteraction" unique_id=1989868582 node_paths=PackedStringArray("target_location")]
+script = ExtResource("10_7cxnh")
+target_location = NodePath("../../TeleportTargetComponent")
+action = ExtResource("11_neu6y")
+metadata/_custom_type_script = "uid://cywbwung0jr5r"
+
+[node name="TeleportTargetComponent" type="Node" parent="." unique_id=777924609]
+script = ExtResource("12_ejve8")
+metadata/_custom_type_script = "uid://ck1fr6y1d5u5c"
+
+[node name="TeleportLocationComponent" type="Node" parent="." unique_id=1403420612 node_paths=PackedStringArray("teleport_target_location_node")]
+script = ExtResource("13_tgoku")
+teleport_target_location_node = NodePath("../Exit")
+metadata/_custom_type_script = "uid://c7gnf1r0e75o4"
+
+[connection signal="set_transform_description_method" from="TeleportDoor" to="ObjectInteraction" method="update_actions_description_transform_methods"]
+[connection signal="set_transform_name_method" from="TeleportDoor" to="ObjectInteraction" method="update_actions_name_transform_methods"]
+[connection signal="set_update_action_icon_method" from="TeleportDoor" to="ObjectInteraction" method="update_action_icons"]

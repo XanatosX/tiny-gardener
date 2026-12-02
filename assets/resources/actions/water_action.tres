@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CollectCollectableAction" format=3 uid="uid://mfkxuoodib0u"]
+
+[ext_resource type="Resource" uid="uid://1qm0v3wm6mww" path="res://assets/resources/translations/actions/water_action_description.tres" id="1_hxbww"]
+[ext_resource type="Resource" uid="uid://bkxn3jl1mt6ew" path="res://assets/resources/translations/actions/water_action_name.tres" id="2_kfcbk"]
+[ext_resource type="Texture2D" uid="uid://juflmcuu8ha6" path="res://assets/atlas/actions/water_action.tres" id="3_dde21"]
+[ext_resource type="Script" uid="uid://dfnnhrd8rwd4a" path="res://entities/shared/object_interaction/actions/collect_collectable_action.gd" id="4_0hdlr"]
+
+[resource]
+script = ExtResource("4_0hdlr")
+order_number = 100
+action_name = ExtResource("2_kfcbk")
+action_description = ExtResource("1_hxbww")
+icon = ExtResource("3_dde21")
+metadata/_custom_type_script = "uid://dfnnhrd8rwd4a"

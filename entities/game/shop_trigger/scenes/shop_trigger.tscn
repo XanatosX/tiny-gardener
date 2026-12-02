@@ -3,25 +3,15 @@
 [ext_resource type="Script" uid="uid://dkpt3k8dkvmj3" path="res://entities/shared/object_interaction/object_interaction.gd" id="1_7wsfo"]
 [ext_resource type="Script" uid="uid://blhollt6byxtt" path="res://entities/shared/special_objects/signal_trigger.gd" id="1_gx36r"]
 [ext_resource type="PackedScene" uid="uid://d0ptludcs66nb" path="res://assets/objects/desk/desk.gltf" id="2_2r7nv"]
-[ext_resource type="Script" uid="uid://dgo34mflxca2j" path="res://entities/shared/object_interaction/action.gd" id="3_0x7h8"]
 [ext_resource type="PackedScene" uid="uid://cxs85olycbdxf" path="res://assets/objects/notebook/notebook.gltf" id="3_dk4av"]
-[ext_resource type="Resource" uid="uid://ci4e1l5wsnrhx" path="res://assets/resources/translations/actions/shop_trigger_action_description.tres" id="4_vcgc8"]
-[ext_resource type="Script" uid="uid://cah0jb3r5a706" path="res://entities/shared/object_interaction/actions/signal_trigger_action.gd" id="4_xxvnf"]
-[ext_resource type="Resource" uid="uid://clfgr8pcw2dcn" path="res://assets/resources/translations/actions/shop_trigger_action.tres" id="5_5xsir"]
-[ext_resource type="Texture2D" uid="uid://cgtk8u88smcey" path="res://assets/atlas/icons/shop_action.tres" id="6_5xsir"]
 [ext_resource type="Script" uid="uid://8636433qp20w" path="res://entities/shared/special_objects/device_state.gd" id="10_dk4av"]
+[ext_resource type="Script" uid="uid://d23u0gky6dewp" path="res://entities/shared/object_interaction/action_handler/trigger_action_handler.gd" id="10_o4ae8"]
+[ext_resource type="Resource" uid="uid://f814a548lv6u" path="res://assets/resources/actions/shop_action.tres" id="11_2ii3l"]
 [ext_resource type="Script" uid="uid://dyfcg0hydxsh7" path="res://entities/shared/special_objects/state_watcher/area_state_watcher.gd" id="11_74wtk"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://cab8rrxn5idq2" path="res://assets/objects/notebook/open_close_tree.tres" id="12_3ch61"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8rpam"]
 size = Vector3(1.25, 1.0820313, 1)
-
-[sub_resource type="Resource" id="Resource_8rpam"]
-script = ExtResource("4_xxvnf")
-action_name = ExtResource("5_5xsir")
-action_description = ExtResource("4_vcgc8")
-icon = ExtResource("6_5xsir")
-metadata/_custom_type_script = "uid://cah0jb3r5a706"
 
 [node name="ShopTrigger" type="Node3D" unique_id=1987431433]
 script = ExtResource("1_gx36r")
@@ -46,8 +36,12 @@ shape = SubResource("BoxShape3D_8rpam")
 script = ExtResource("1_7wsfo")
 controlled_entity = NodePath("..")
 interaction_area = NodePath("../Area3D")
-actions = Array[ExtResource("3_0x7h8")]([SubResource("Resource_8rpam")])
 metadata/_custom_type_script = "uid://dkpt3k8dkvmj3"
+
+[node name="TriggerActionHandler" type="Node" parent="ObjectInteraction" unique_id=1380082927]
+script = ExtResource("10_o4ae8")
+action = ExtResource("11_2ii3l")
+metadata/_custom_type_script = "uid://d23u0gky6dewp"
 
 [node name="Animation" type="Node" parent="." unique_id=2131029146]
 
@@ -68,5 +62,6 @@ anim_player = NodePath("../../Visuals/Notebook/AnimationPlayer")
 
 [connection signal="body_entered" from="Area3D" to="Animation/AreaStateWatcher" method="body_entered"]
 [connection signal="body_exited" from="Area3D" to="Animation/AreaStateWatcher" method="body_left"]
+[connection signal="triggered" from="ObjectInteraction/TriggerActionHandler" to="." method="trigger"]
 
 [editable path="Visuals/Notebook"]

@@ -7,7 +7,6 @@ signal update_quality(texture: Texture)
 @export var action_name: TextTranslation
 @export var action_description: TextTranslation
 @export var action_icon: Texture
-@export var action: Action.Type
 @export var item: Item
 
 @export var sub_actions: Array[UIActionTemplate]
@@ -17,6 +16,7 @@ var _sub_action_index: int = 0
 var _sub_action_mode: bool = false
 var _sub_action_support: bool = false
 
+var _action: WeakRef
 var _display_name: String
 var _description: String
 
@@ -31,12 +31,14 @@ func _ready() -> void:
 	offset_transform_enabled = true
 
 func setup(setup_action: Action) -> void:
+	if setup_action == null:
+		return
 	_display_name = setup_action.get_display_name()
 	_description = setup_action.get_description()
 	action_name = setup_action.action_name
 	action_description = setup_action.action_description
 	action_icon = setup_action.icon
-	action = setup_action.type
+	_action = weakref(setup_action)
 
 	init()
 
@@ -54,6 +56,18 @@ func init() -> void:
 		update_quality.emit(item.get_quality_icon())
 	texture = action_icon
 	disable_sub_action_mode()
+
+func is_valid() -> bool:
+	return _action == null or _action.get_ref() != null
+
+func is_action(action: Action) -> bool:
+	if not is_valid():
+		return false
+	var internal_action: Action = _action.get_ref() as Action
+	return internal_action.is_identically(action)
+
+func get_action() -> Action:
+	return _action.get_ref()
 
 func change_active(new_state: bool) -> void:
 	var tween: Tween = create_tween()

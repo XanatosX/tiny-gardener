@@ -7,6 +7,7 @@ signal tick()
 var _tick_timer: float = 0.0
 
 func _init() -> void:
+	super()
 	Console.register_command(Command.create("set_tick_rate")
 									.calling_method(_set_tick_rate)
 									.with_argument(CommandArgument.create("rate")
@@ -23,6 +24,13 @@ func _init() -> void:
 									.documentation()
 									.with_description("Get the current tick rate")
 									.finalize())
+
+func _ready() -> void:	
+	super()
+	if not _systems.is_node_ready():
+		await _systems.ready
+	await get_systems().wait_for_system_ready_up("SaveGameSystem")
+	signal_initialize_finish()
 
 func _process(delta: float) -> void:
 	_tick_timer += delta

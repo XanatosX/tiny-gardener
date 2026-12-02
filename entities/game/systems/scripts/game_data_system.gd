@@ -3,6 +3,7 @@ class_name GameDataSystem extends System
 signal items_updated()
 
 signal item_amount_changed(item: Item, amount: int)
+signal item_added_to_inventory(item: Item, amount: int)
 signal money_changed(amount: float)
 signal money_delta_change(amount: float)
 
@@ -19,6 +20,7 @@ func _ready() -> void:
 	game_data = GameData.new()
 	tree_exited.connect(_unregister_commands)
 	_register_commands()
+	signal_initialize_finish()
 
 func _register_commands() -> void:
 	Console.register_command(Command.create("give_money")
@@ -42,13 +44,14 @@ func add_multiple_items(data: Dictionary[Item, int]) -> void:
 func _console_add_money(amount: float) -> void:
 	change_money(amount)
 
-func add_item_without_notification(type: Item, amount: int) -> void:
-	game_data.add_item(type, amount)
+func add_item_without_notification(item: Item, amount: int) -> void:
+	game_data.add_item(item, amount)
+	item_added_to_inventory.emit(item, amount)
+	items_updated.emit()
 
 func add_item(type: Item, amount: int) -> void:
 	add_item_without_notification(type, amount)
 	item_amount_changed.emit(type, amount)
-	items_updated.emit()
 
 func use_item(type: Item, amount: int = 1) -> bool:
 	if get_item_count(type) <= 0:
@@ -107,19 +110,12 @@ func change_money(change_amount: float) -> bool:
 
 func game_loaded(save: SaveGame) -> void:
 	game_data = save.game_data
-	game_data.rebuild_known_database()
 	for item: Item in game_data.get_items():
-		if item is UpgradeItem:
-			item.init(_systems)
-			_run_upgrade_on_load(item)
+		item_added_to_inventory.emit(item, game_data.get_item_amount(item))
+	game_data.rebuild_known_database()
 	money_changed.emit(game_data.money)
+	items_updated.emit()
 
 func item_is_known(item: Item) -> bool:
 	return game_data.item_is_known(item)
 
-func _run_upgrade_on_load(upgrade: UpgradeItem) -> void:
-	if not upgrade.execute_on_load:
-		return
-	assert(upgrade.is_valid(), "Upgrade %s not valid after loading!" % upgrade.get_display_name())
-	for execution: int in game_data.get_item_amount(upgrade):
-		upgrade.activate()

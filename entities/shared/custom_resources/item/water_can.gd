@@ -1,6 +1,6 @@
 class_name WaterCan extends Item
 
-@export var water_level: float = 0
+@export var water_level: float = 40
 @export var max_storable_water: float = 200
 
 func is_identically(item: Item) -> bool:

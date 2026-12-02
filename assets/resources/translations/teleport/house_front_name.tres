@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="TextTranslation" format=3 uid="uid://d1r4nqmvos0mu"]
+
+[ext_resource type="Script" uid="uid://bfvieosuddh6k" path="res://addons/resource_translation_plugin/resources/translation_resource.gd" id="1_i8ast"]
+
+[resource]
+script = ExtResource("1_i8ast")
+key = "FARM_HOUSE_FRONT_NAME"
+metadata/_custom_type_script = "uid://bfvieosuddh6k"

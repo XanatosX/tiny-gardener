@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Action" format=3 uid="uid://bkdkeeg00584n"]
+
+[ext_resource type="Resource" uid="uid://dqfi62nol1i2q" path="res://assets/resources/translations/actions/inspect_action_description.tres" id="1_ec37j"]
+[ext_resource type="Script" uid="uid://dgo34mflxca2j" path="res://entities/shared/object_interaction/action.gd" id="1_srtbe"]
+[ext_resource type="Resource" uid="uid://c81wev8ij3sku" path="res://assets/resources/translations/actions/inspect_action_name.tres" id="2_ircae"]
+[ext_resource type="Texture2D" uid="uid://c8g1mu2oa1vxd" path="res://assets/atlas/actions/inspect_action_icon.tres" id="3_x88ib"]
+
+[resource]
+script = ExtResource("1_srtbe")
+action_name = ExtResource("2_ircae")
+action_description = ExtResource("1_ec37j")
+icon = ExtResource("3_x88ib")
+metadata/_custom_type_script = "uid://dgo34mflxca2j"

@@ -30,9 +30,8 @@ var _midnight_tick: int = 0
 
 func _ready() -> void:
 	super()
-	var game_ready_system: GameReadySystem = _systems.get_system("GameReadySystem")
-	if not game_ready_system.game_is_ready():
-		await game_ready_system.game_ready
+	
+	signal_initialize_finish()
 	_set_initial_time()
 	
 	_on_tick()
@@ -81,10 +80,6 @@ func _define_current_state() -> void:
 func _change_day_time(day_time: DayTime) -> void:
 	if day_time == _current_time_phase:
 		return
-	print(
-        "Tick=", _current_day_tick,
-        "  Phase=", DayTime.keys()[day_time]
-    )
 	_current_time_phase = day_time
 	match day_time:
 		DayTime.SUNRISE: 
@@ -111,3 +106,6 @@ func game_loaded(save_game: SaveGame) -> void:
 		return
 	_current_day_tick = save_game.day_time_tick
 	_loaded_day_tick = save_game.day_time_tick
+	
+	_on_tick()
+	_current_day_tick -= 1

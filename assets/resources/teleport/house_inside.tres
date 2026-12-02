@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TeleportLocation" format=3 uid="uid://di3ph4rxrvbme"]
+
+[ext_resource type="Resource" uid="uid://b066oswljguvn" path="res://assets/resources/translations/door_house.tres" id="1_6w3lr"]
+[ext_resource type="Script" uid="uid://wasjverqpwi0" path="res://entities/shared/custom_resources/teleport/teleport_location.gd" id="1_ilaqv"]
+[ext_resource type="Texture2D" uid="uid://rt7cy5pojcua" path="res://assets/atlas/actions/house_icon.tres" id="2_y00c0"]
+
+[resource]
+script = ExtResource("1_ilaqv")
+key = "FARM_HOUSE_INSIDE"
+teleport_icon = ExtResource("2_y00c0")
+name = ExtResource("1_6w3lr")
+metadata/_custom_type_script = "uid://wasjverqpwi0"

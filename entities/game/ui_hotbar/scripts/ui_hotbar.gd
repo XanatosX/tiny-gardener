@@ -1,6 +1,6 @@
 class_name UIHotbar extends Control
 
-signal trigger_action(type: Action.Type, item: Item)
+signal trigger_action(action: Action, item: Item)
 
 @export var debug_plant: PlantData = null
 @export var actions_node: Node = null
@@ -28,13 +28,13 @@ func _ready() -> void:
 	_actions[_action_index].change_active(true)
 	available_actions_changed([])
 
-func available_actions_changed(actions: Array[Action.Type]) -> void:
+func available_actions_changed(actions: Array[Action]) -> void:
 	var any_active: bool = false
 	for action_template: UIActionTemplate in _actions:
 		var active: bool = false
 		if action_template.has_sub_action_support():
 			action_template.disable_sub_action_mode()
-		if actions.has(action_template.action):
+		if actions.has(action_template.get_action()):
 			active = true
 			any_active = true
 		
@@ -51,21 +51,41 @@ func available_actions_changed(actions: Array[Action.Type]) -> void:
 	visible = true
 	_actions[_action_index].change_active(true)
 
+func _validate_actions_identically(actions: Array[Action]) -> bool:
+	var _relevant_hotbar_actions: Array[Action] = []
+	for hotbar_action: UIActionTemplate in _actions:
+		if hotbar_action == null:
+			push_warning("There is a dead action in the hotbar pool, this should not be the case")
+			continue
+		if hotbar_action.is_available:
+			_relevant_hotbar_actions.append(hotbar_action.get_action())
+			if actions.is_empty():
+				return false
+		
+		if _relevant_hotbar_actions.size() > actions.size():
+			return false
+	
+	
+	for action: Action in actions:
+		if _relevant_hotbar_actions.find_custom(func(hotbar_action: Action) -> bool: return hotbar_action.is_identically(action)) == -1:
+			return false
+	return true
+
 func actions_changed(actions: Array[Action]) -> void:
 	get_child(0).visible = actions.size() > 0
-	var types: Array[Action.Type] = []
+	if _validate_actions_identically(actions):
+		return
 	var missing_actions: Array[Action] = []
 	for action: Action in actions:
-		var result: int = _actions.find_custom(func(c_action: UIActionTemplate) -> bool: return c_action.action == action.type)
+		var result: int = _actions.find_custom(func(c_action: UIActionTemplate) -> bool: return c_action.is_action(action))
 		if result == -1:
 			missing_actions.append(action)
-		types.append(action.type)
 
 	_add_missing_ui_buttons(missing_actions)
 	_update_ui_buttons(actions)
 	if missing_actions.size() > 0:
 		_order_ui_buttons()
-	available_actions_changed(types)
+	available_actions_changed(actions)
 
 func _add_missing_ui_buttons(missing: Array[Action]) -> void:
 	for action: Action in missing:
@@ -84,21 +104,28 @@ func _update_ui_buttons(actions: Array[Action]) -> void:
 	for action: Action in actions:
 		if not action.updatable:
 			continue
-		var template: UIActionTemplate = _find_matching_action(action.type)
+		var template: UIActionTemplate = _find_matching_action(action)
 		if template == null:
 			continue
 		template.setup(action)
 
-func _find_matching_action(type: Action.Type) -> UIActionTemplate:
+func _find_matching_action(action: Action) -> UIActionTemplate:
 	for template: UIActionTemplate in _actions:
-		if template.action == type:
+		if not template.is_valid():
+			template.queue_free()
+			continue
+		if template.is_action(action):
 			return template
 	return null
 
 func _order_ui_buttons() -> void:
 	for child: Node in actions_node.get_children():
 		if child is UIActionTemplate:
-			var index: int = child.action
+			var action: Action = child.get_action()
+			if action == null:
+				child.queue_free()
+				continue
+			var index: int = action.order_number
 			## @TODO fix issue with move child, sometimes the index is larger than
 			## The number of available positions, this need to be fixed!
 			actions_node.move_child(child, index)
@@ -183,5 +210,6 @@ func _enter_sub_action_or_trigger(action: UIActionTemplate) -> void:
 			action.disable_sub_action_mode()
 		return
 	
-	trigger_action.emit(action.action, action.get_action_item())
+	## Handle item by sub action!
+	trigger_action.emit(action.get_action(), action.get_action_item())# action.get_action_item())
 	action.rebuild_sub_actions()

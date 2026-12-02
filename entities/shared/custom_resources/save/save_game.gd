@@ -11,7 +11,6 @@ const save_path_debug: String = "user://save.tres"
 
 @export var game_data: GameData
 @export var sequences: Sequences
-@export var player_ports: Dictionary[int, PotSave]
 @export var player_position: Vector3
 
 func _init() -> void:
@@ -35,10 +34,8 @@ static func clear() -> void:
 	if FileAccess.file_exists(SaveGame.get_save_path()):
 		DirAccess.remove_absolute(SaveGame.get_save_path())
 
-func save(current_game_data: GameData, pots: Dictionary[int, Pot], player: PlayerController) -> bool:
+func save(current_game_data: GameData, player: PlayerController) -> bool:
 	last_save_date_unix_time = Time.get_unix_time_from_system()
 	game_data = current_game_data
-	for index: int in pots.keys():
-		player_ports.set(index, pots.get(index).get_saveable_pot())
 	player_position = player.global_position
 	return ResourceSaver.save(self, SaveGame.get_save_path()) == Error.OK

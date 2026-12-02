@@ -12,12 +12,12 @@
 [ext_resource type="Script" uid="uid://dw8uv3t0dtref" path="res://entities/shared/custom_resources/item/upgrade_item.gd" id="8_4el0d"]
 [ext_resource type="Resource" uid="uid://dcko0jya1rkjx" path="res://assets/resources/translations/upgrades/auto_pot_care_upgrade_name.tres" id="8_jf4se"]
 [ext_resource type="Texture2D" uid="uid://eto2xo3yp72o" path="res://assets/atlas/upgrades/auto_pot_care_robot_icon.tres" id="9_ifot4"]
-[ext_resource type="Script" uid="uid://ddbwayxgyxmvv" path="res://entities/shared/custom_resources/upgrades/upgrade_action.gd" id="9_lvrbo"]
 [ext_resource type="Resource" uid="uid://dcs1urs64t5l5" path="res://assets/resources/items/upgrades/watering_system_upgrade.tres" id="9_vk6wa"]
 [ext_resource type="Resource" uid="uid://ugt0qc8rj0me" path="res://assets/resources/translations/upgrades/auto_pot_care_upgrade_long_description.tres" id="10_dtfjj"]
 [ext_resource type="Resource" uid="uid://ctauo632388rq" path="res://assets/resources/items/upgrades/rich_soil_upgrade.tres" id="10_if8v4"]
-[ext_resource type="Script" uid="uid://dm7e7eubg10o2" path="res://entities/shared/custom_resources/upgrades/nutrition_system.gd" id="13_4e7pu"]
-[ext_resource type="Script" uid="uid://djnoqw8df4xg4" path="res://entities/shared/custom_resources/upgrades/watering_system.gd" id="14_hxvj3"]
+[ext_resource type="Resource" uid="uid://12m07gmmnyul" path="res://assets/resources/upgrade/actions/auto_pot_nutrition_action.tres" id="17_ifot4"]
+[ext_resource type="Resource" uid="uid://b0dmd38pr8j4c" path="res://assets/resources/upgrade/actions/auto_pot_water_action.tres" id="18_jf4se"]
+[ext_resource type="Script" uid="uid://8ofmhstsv2nx" path="res://entities/shared/custom_resources/upgrades/actions/upgrade_action.gd" id="19_jf4se"]
 
 [sub_resource type="Resource" id="Resource_ifot4"]
 script = ExtResource("7_hxvj3")
@@ -37,23 +37,13 @@ upgrade = ExtResource("10_if8v4")
 amount = 5
 metadata/_custom_type_script = "uid://bskh2rbl5p38q"
 
-[sub_resource type="Resource" id="Resource_4e7pu"]
-script = ExtResource("13_4e7pu")
-is_auto_nutrition = true
-metadata/_custom_type_script = "uid://dm7e7eubg10o2"
-
-[sub_resource type="Resource" id="Resource_hxvj3"]
-script = ExtResource("14_hxvj3")
-watering_amount = 0.1
-metadata/_custom_type_script = "uid://djnoqw8df4xg4"
-
 [resource]
 script = ExtResource("8_4el0d")
 requirements = Array[ExtResource("7_hxvj3")]([SubResource("Resource_ifot4"), SubResource("Resource_hkx7g"), SubResource("Resource_vk6wa")])
-upgrade_actions = Array[ExtResource("9_lvrbo")]([SubResource("Resource_4e7pu"), SubResource("Resource_hxvj3")])
 price_modifier_per_level = 0.2
 has_max_amount = true
 maximal_buyable_amount = 10
+upgrade_behavior = Array[ExtResource("19_jf4se")]([ExtResource("17_ifot4"), ExtResource("18_jf4se")])
 display_name = ExtResource("8_jf4se")
 description = ExtResource("7_ifot4")
 long_description = ExtResource("10_dtfjj")

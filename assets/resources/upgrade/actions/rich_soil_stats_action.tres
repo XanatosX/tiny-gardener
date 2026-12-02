@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeAction" format=3 uid="uid://dkcu7hkdtii0n"]
+
+[ext_resource type="Resource" uid="uid://bnqh502thqffi" path="res://assets/resources/upgrade/category/nutrition_stat_modification_category.tres" id="1_ktmu3"]
+[ext_resource type="Script" uid="uid://db4a3ftmcpvnv" path="res://entities/shared/custom_resources/upgrades/effect/add_stat_effect.gd" id="2_gogv4"]
+[ext_resource type="Script" uid="uid://8ofmhstsv2nx" path="res://entities/shared/custom_resources/upgrades/actions/upgrade_action.gd" id="3_qybtl"]
+
+[sub_resource type="Resource" id="Resource_crh21"]
+script = ExtResource("2_gogv4")
+amount = 0.01
+metadata/_custom_type_script = "uid://db4a3ftmcpvnv"
+
+[resource]
+script = ExtResource("3_qybtl")
+category = ExtResource("1_ktmu3")
+effect = SubResource("Resource_crh21")
+metadata/_custom_type_script = "uid://8ofmhstsv2nx"

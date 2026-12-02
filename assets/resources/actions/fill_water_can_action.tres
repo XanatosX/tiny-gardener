@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Action" format=3 uid="uid://cn4mft05wtmhs"]
+
+[ext_resource type="Resource" uid="uid://dax2hor2pynnm" path="res://assets/resources/translations/actions/fill_water_can_description.tres" id="1_q1thc"]
+[ext_resource type="Resource" uid="uid://be14s6ajor5tl" path="res://assets/resources/translations/actions/fill_water_can_name.tres" id="2_senxh"]
+[ext_resource type="Texture2D" uid="uid://juflmcuu8ha6" path="res://assets/atlas/actions/water_action.tres" id="3_dprsc"]
+[ext_resource type="Script" uid="uid://dgo34mflxca2j" path="res://entities/shared/object_interaction/action.gd" id="4_cqy3v"]
+
+[resource]
+script = ExtResource("4_cqy3v")
+action_name = ExtResource("2_senxh")
+action_description = ExtResource("1_q1thc")
+icon = ExtResource("3_dprsc")
+metadata/_custom_type_script = "uid://dgo34mflxca2j"

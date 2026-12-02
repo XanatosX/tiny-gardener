@@ -8,15 +8,15 @@
 [ext_resource type="PackedScene" uid="uid://bcr07j0nab515" path="res://assets/objects/glass/glass.gltf" id="3_mlqlh"]
 [ext_resource type="PackedScene" uid="uid://cswt5jtfknkh" path="res://assets/objects/room_devider/scenes/high_devider.tscn" id="4_s671j"]
 [ext_resource type="Script" uid="uid://koykwrgjwx1i" path="res://entities/shared/special_objects/condition_controlled_lights/condition_controlled_omni_light.gd" id="6_bifp6"]
-[ext_resource type="Resource" uid="uid://qd15q45qhxpn" path="res://assets/resources/translations/door_farm.tres" id="7_fqa7a"]
-[ext_resource type="Resource" uid="uid://b066oswljguvn" path="res://assets/resources/translations/door_house.tres" id="8_eoy26"]
 [ext_resource type="Resource" uid="uid://d3ehj8go1sp6o" path="res://assets/resources/light_conditions/only_night.tres" id="8_o7el5"]
 [ext_resource type="PackedScene" uid="uid://4o20qp4xy3iu" path="res://entities/game/display_plant_pot/scenes/display_plant_pot.tscn" id="9_108mt"]
-[ext_resource type="Texture2D" uid="uid://bvyt3hvfhxvcn" path="res://assets/atlas/actions/farm_icon.tres" id="9_eoy26"]
 [ext_resource type="PackedScene" uid="uid://di70prv3onnf2" path="res://assets/objects/desk/scenes/large_desk.tscn" id="10_kfafr"]
 [ext_resource type="Resource" uid="uid://byh7k8wqcimfe" path="res://assets/resources/display_plants/rose_display_plant.tres" id="10_q38k3"]
 [ext_resource type="PackedScene" uid="uid://bfqql00v26xjj" path="res://assets/objects/plate/plate.gltf" id="11_kfafr"]
+[ext_resource type="Resource" uid="uid://cfptopeiq1vh6" path="res://assets/resources/actions/teleport_farm_action.tres" id="13_hipen"]
+[ext_resource type="Resource" uid="uid://di3ph4rxrvbme" path="res://assets/resources/teleport/house_inside.tres" id="13_lj1ul"]
 [ext_resource type="PackedScene" uid="uid://cc0v2qp0gqmxj" path="res://entities/game/situation_trigger/scenes/area_situation_trigger.tscn" id="13_wtwwe"]
+[ext_resource type="Resource" uid="uid://64xr8tsxuky8" path="res://assets/resources/teleport/farm_house_front.tres" id="14_hipen"]
 [ext_resource type="Resource" uid="uid://ij14rx80sfbc" path="res://assets/resources/situations/intro_situation.tres" id="14_hjc8v"]
 [ext_resource type="Resource" uid="uid://b8t003enx7vgn" path="res://assets/resources/situations/missing_plant_pot_situation.tres" id="15_hjc8v"]
 [ext_resource type="Resource" uid="uid://c0tmxnn2msk8p" path="res://assets/resources/items/upgrades/initial_pot_upgrade.tres" id="16_07rb5"]
@@ -272,11 +272,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1860477, 0, 0.6276175)
 
 [node name="TeleportDoor" parent="." unique_id=1607386139 instance=ExtResource("2_rvyij")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.6006664)
-location = 1
-target = 2
-target_name = ExtResource("7_fqa7a")
-location_name = ExtResource("8_eoy26")
-go_to_icon_overwrite = ExtResource("9_eoy26")
+action = ExtResource("13_hipen")
+location = ExtResource("13_lj1ul")
+target = ExtResource("14_hipen")
 
 [node name="LargeDesk" parent="." unique_id=105718745 instance=ExtResource("10_kfafr")]
 transform = Transform3D(0.8018024, 0, 0.59758925, 0, 1, 0, -0.59758925, 0, 0.8018024, 0.585, 0, -0.304)
@@ -399,7 +397,7 @@ transform = Transform3D(0.77778846, 0, 0.62852615, 0, 1, 0, -0.62852615, 0, 0.77
 item_data = ExtResource("35_jsjmd")
 item_representation = ExtResource("36_7scxs")
 
-[node name="ItemRepresentation" type="Node3D" parent="Collectables/Ninja" unique_id=689438294 instance=ExtResource("36_7scxs")]
+[node name="ItemRepresentation" parent="Collectables/Ninja" unique_id=689438294 instance=ExtResource("36_7scxs")]
 metadata/Generated = true
 
 [node name="EnchantedForest" parent="Collectables" unique_id=111535556 instance=ExtResource("32_e0wpq")]

@@ -3,23 +3,25 @@
 [ext_resource type="Script" uid="uid://dkpt3k8dkvmj3" path="res://entities/shared/object_interaction/object_interaction.gd" id="1_7cjol"]
 [ext_resource type="Script" uid="uid://bog1jrrd3a4ee" path="res://entities/game/collectable_item/scripts/collectable_item.gd" id="1_xdjmv"]
 [ext_resource type="Script" uid="uid://dgo34mflxca2j" path="res://entities/shared/object_interaction/action.gd" id="3_n5wc6"]
+[ext_resource type="Script" uid="uid://dn32vt4emdf4g" path="res://entities/shared/object_interaction/action_handler/collect_item_handler.gd" id="4_25xkk"]
 [ext_resource type="Resource" uid="uid://dhibsg6l2xg8u" path="res://assets/resources/translations/actions/collect_collectable_description.tres" id="4_q4ryi"]
+[ext_resource type="Script" uid="uid://da76j7qijr1af" path="res://entities/shared/components/collectable_item_component.gd" id="5_gxqvl"]
 [ext_resource type="Resource" uid="uid://bl0ax2oxe8ust" path="res://assets/resources/translations/actions/collect_collectable.tres" id="5_t2pep"]
 [ext_resource type="Texture2D" uid="uid://cy1ntxgunxn5n" path="res://assets/atlas/actions/grab_action.tres" id="6_n5wc6"]
-[ext_resource type="Script" uid="uid://dfnnhrd8rwd4a" path="res://entities/shared/object_interaction/actions/collect_collectable_action.gd" id="7_wwixw"]
 
-[sub_resource type="Resource" id="Resource_8rpam"]
-script = ExtResource("7_wwixw")
+[sub_resource type="Resource" id="Resource_gxqvl"]
+script = ExtResource("3_n5wc6")
 action_name = ExtResource("5_t2pep")
 action_description = ExtResource("4_q4ryi")
 icon = ExtResource("6_n5wc6")
-metadata/_custom_type_script = "uid://dfnnhrd8rwd4a"
+metadata/_custom_type_script = "uid://dgo34mflxca2j"
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_8rpam"]
 radius = 0.22000968
 
-[node name="CollectableItem" type="Node3D" unique_id=325718297]
+[node name="CollectableItem" type="Node3D" unique_id=325718297 node_paths=PackedStringArray("collectable_item_component")]
 script = ExtResource("1_xdjmv")
+collectable_item_component = NodePath("CollectableItemComponent")
 metadata/_custom_type_script = "uid://bog1jrrd3a4ee"
 
 [node name="ObjectInteraction" type="Node" parent="." unique_id=629169941 node_paths=PackedStringArray("controlled_entity", "interaction_area")]
@@ -27,10 +29,21 @@ script = ExtResource("1_7cjol")
 controlled_entity = NodePath("..")
 interaction_area = NodePath("../Area3D")
 deep_copy_actions = true
-actions = Array[ExtResource("3_n5wc6")]([SubResource("Resource_8rpam")])
 metadata/_custom_type_script = "uid://dkpt3k8dkvmj3"
+
+[node name="CollectItemHandler" type="Node" parent="ObjectInteraction" unique_id=1904395908 node_paths=PackedStringArray("collect_component")]
+script = ExtResource("4_25xkk")
+collect_component = NodePath("../../CollectableItemComponent")
+action = SubResource("Resource_gxqvl")
+metadata/_custom_type_script = "uid://dn32vt4emdf4g"
 
 [node name="Area3D" type="Area3D" parent="." unique_id=342593923]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=781985270]
 shape = SubResource("SphereShape3D_8rpam")
+
+[node name="CollectableItemComponent" type="Node" parent="." unique_id=875139033]
+script = ExtResource("5_gxqvl")
+metadata/_custom_type_script = "uid://da76j7qijr1af"
+
+[connection signal="collected" from="ObjectInteraction/CollectItemHandler" to="." method="queue_free"]

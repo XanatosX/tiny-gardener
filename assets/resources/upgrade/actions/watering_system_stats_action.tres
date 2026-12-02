@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeAction" format=3 uid="uid://c7v736fw6eqgi"]
+
+[ext_resource type="Resource" uid="uid://gbrsdj00i4td" path="res://assets/resources/upgrade/category/water_stat_modification_category.tres" id="1_ha82h"]
+[ext_resource type="Script" uid="uid://db4a3ftmcpvnv" path="res://entities/shared/custom_resources/upgrades/effect/add_stat_effect.gd" id="2_1ih0x"]
+[ext_resource type="Script" uid="uid://8ofmhstsv2nx" path="res://entities/shared/custom_resources/upgrades/actions/upgrade_action.gd" id="3_meuc2"]
+
+[sub_resource type="Resource" id="Resource_opoek"]
+script = ExtResource("2_1ih0x")
+amount = -0.05
+metadata/_custom_type_script = "uid://db4a3ftmcpvnv"
+
+[resource]
+script = ExtResource("3_meuc2")
+category = ExtResource("1_ha82h")
+effect = SubResource("Resource_opoek")
+metadata/_custom_type_script = "uid://8ofmhstsv2nx"

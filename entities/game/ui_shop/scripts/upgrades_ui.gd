@@ -8,11 +8,27 @@ signal active(state: bool)
 @onready var _game_systems: Systems = $"/root/MainGame/%Systems"
 
 var _my_id: int = 0
+var valid_items: Array[int]
 
 func _ready() -> void:
+	await _game_systems.wait_for_system_ready_up("PotManagerSystem")
+	await _game_systems.wait_for_system_ready_up("UpgradeSystem")
+	await _game_systems.wait_for_system_ready_up("GameDataSystem")
+	await _game_systems.wait_for_system_ready_up("SaveGameSystem")
+
+	var upgrade_system: UpgradeSystem = _game_systems.get_system("UpgradeSystem")
+	upgrade_system.shop_items_changed.connect(shop_items_changed)
+
+	var save_game_system: SaveGameSystem = _game_systems.get_system("SaveGameSystem")
+	await save_game_system.loaded
+
 	_send_upgrade_list()
 	var index: int = get_parent().get_children().find(self)
 	_my_id = index
+
+func shop_items_changed(items: Array[UpgradeItem]) -> void:
+	for item: UpgradeItem in items:
+		valid_items.append(item.get_instance_id())
 
 func rebuild() -> void:
 	_send_upgrade_list()
@@ -21,10 +37,8 @@ func _send_upgrade_list() -> void:
 	clear_items.emit()
 	var items: Array[Item] = []
 	for item: Item in ItemService.get_all_items():
-		if item is UpgradeItem:
-			item.init(_game_systems)
-			if item.is_valid():
-				items.append(item)
+		if valid_items.has(item.get_instance_id()):
+			items.append(item)
 	add_items.emit(items)
 
 func item_clicked(item: Item) -> void:

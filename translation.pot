@@ -256,6 +256,10 @@ msgstr ""
 msgid "SHOP_TRIGGER_ACTION_DESCRIPTION"
 msgstr ""
 
+#: assets/resources/translations/actions/undefined.tres
+msgid "UNDEFINED_ACTION"
+msgstr ""
+
 #: assets/resources/translations/actions/water_action_description.tres
 msgid "WATER_ACTION_DESCRIPTION"
 msgstr ""
@@ -594,6 +598,22 @@ msgstr ""
 
 #: assets/resources/translations/settings/vsync/vsync_mailbox.tres
 msgid "V_SYNC_MAILBOX_NAME"
+msgstr ""
+
+#: assets/resources/translations/teleport/house_front_description.tres
+msgid "FARM_HOUSE_FRONT_DESCRIPTION"
+msgstr ""
+
+#: assets/resources/translations/teleport/house_front_name.tres
+msgid "FARM_HOUSE_FRONT_NAME"
+msgstr ""
+
+#: assets/resources/translations/teleport/house_inside_description.tres
+msgid "HOUSE_INSIDE_TELEPORT_DESCRIPTION"
+msgstr ""
+
+#: assets/resources/translations/teleport/house_inside_name.tres
+msgid "HOUSE_INSIDE_TELEPORT_NAME"
 msgstr ""
 
 #: assets/resources/translations/upgrades/auto_pot_care_upgrade_description.tres

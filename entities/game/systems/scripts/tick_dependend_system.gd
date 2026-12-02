@@ -2,17 +2,11 @@
 
 var auto_disconnect_after_tick_system_found: bool = true
 
-func _ready() -> void:
-	super()
-	_connect_systems()
+var _inject_tick_system: TickSystem
 
-func _connect_systems() -> void:
-	var tick_system: System = get_systems().get_system("TickSystem")
-	if tick_system == null or tick_system is not TickSystem:
-		print_debug("Late register")
-		get_systems().system_registered.connect(_system_registered)
-		return
-	_connect_tick_system(tick_system as TickSystem)
+func injection_completed() -> void:
+	_connect_tick_system(_inject_tick_system)
+	signal_initialize_finish()
 
 func _system_registered(_system_name: String, system: System) -> void:
 	if system is TickSystem:

@@ -4,6 +4,8 @@ class_name GameData extends Resource
 @export var money: float = 0
 @export var items: Dictionary[Item, int] = {}
 @export var known_items: Array[Item]
+@export var component_states: Dictionary[StringName, Dictionary]
+@export var item_states: Dictionary[StringName, Dictionary]
 
 func add_item(new_item: Item, amount: int) -> void:
 	assert(new_item != null, "Item should never be null")

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="UpgradeCategory" format=3 uid="uid://bnevgqlnh5ymo"]
+
+[ext_resource type="Script" uid="uid://dqp8bos8dcfew" path="res://entities/shared/custom_resources/upgrades/category/upgrade_category.gd" id="1_rh41u"]
+
+[resource]
+script = ExtResource("1_rh41u")
+metadata/_custom_type_script = "uid://dqp8bos8dcfew"

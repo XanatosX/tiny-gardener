@@ -279,6 +279,10 @@ msgstr "Shop"
 msgid "SHOP_TRIGGER_ACTION_DESCRIPTION"
 msgstr "Open the shop to sell some plants"
 
+#: assets/resources/translations/actions/undefined.tres
+msgid "UNDEFINED_ACTION"
+msgstr "UNDEFINED"
+
 #: assets/resources/translations/actions/water_action_description.tres
 msgid "WATER_ACTION_DESCRIPTION"
 msgstr "Water the plants otherwise they will die"
@@ -781,6 +785,22 @@ msgstr "Enabled"
 #: assets/resources/translations/settings/vsync/vsync_mailbox.tres
 msgid "V_SYNC_MAILBOX_NAME"
 msgstr "Mailbox"
+
+#: assets/resources/translations/teleport/house_front_description.tres
+msgid "FARM_HOUSE_FRONT_DESCRIPTION"
+msgstr "A door leading to the farm, get through there, its beautiful."
+
+#: assets/resources/translations/teleport/house_front_name.tres
+msgid "FARM_HOUSE_FRONT_NAME"
+msgstr "To Farm"
+
+#: assets/resources/translations/teleport/house_inside_description.tres
+msgid "HOUSE_INSIDE_TELEPORT_DESCRIPTION"
+msgstr "My home, it's so cozy, I should go inside"
+
+#: assets/resources/translations/teleport/house_inside_name.tres
+msgid "HOUSE_INSIDE_TELEPORT_NAME"
+msgstr "Go home"
 
 #: assets/resources/translations/upgrades/auto_pot_care_upgrade_description.tres
 msgid "AUTO_POT_CARE_UPGRADE_DESCRIPTION"

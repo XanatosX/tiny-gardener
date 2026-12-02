@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Action" format=3 uid="uid://qpro4vmudgns"]
+
+[ext_resource type="Resource" uid="uid://uftkeb1p5aki" path="res://assets/resources/translations/actions/fertilize_action_description.tres" id="1_tgwnk"]
+[ext_resource type="Script" uid="uid://buib21gtueln4" path="res://entities/game/ui_hotbar/scripts/action_generators/fertilizer_action_generator.gd" id="2_jh3x3"]
+[ext_resource type="Resource" uid="uid://jnk3r4cu05el" path="res://assets/resources/translations/actions/fertilize_action_name.tres" id="3_yohom"]
+[ext_resource type="Texture2D" uid="uid://bs6vacc4q11bs" path="res://assets/atlas/actions/fertilize_action.tres" id="4_xf08u"]
+[ext_resource type="Script" uid="uid://dgo34mflxca2j" path="res://entities/shared/object_interaction/action.gd" id="5_lobl4"]
+
+[sub_resource type="Resource" id="Resource_30bna"]
+script = ExtResource("2_jh3x3")
+metadata/_custom_type_script = "uid://buib21gtueln4"
+
+[resource]
+script = ExtResource("5_lobl4")
+order_number = 200
+action_name = ExtResource("3_yohom")
+action_description = ExtResource("1_tgwnk")
+icon = ExtResource("4_xf08u")
+action_generator = SubResource("Resource_30bna")
+metadata/_custom_type_script = "uid://dgo34mflxca2j"

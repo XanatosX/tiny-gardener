@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TeleportLocation" format=3 uid="uid://64xr8tsxuky8"]
+
+[ext_resource type="Script" uid="uid://wasjverqpwi0" path="res://entities/shared/custom_resources/teleport/teleport_location.gd" id="1_gr4r3"]
+[ext_resource type="Resource" uid="uid://bpu5cphjww51y" path="res://assets/resources/translations/teleport/house_front_description.tres" id="1_wolmr"]
+[ext_resource type="Resource" uid="uid://d1r4nqmvos0mu" path="res://assets/resources/translations/teleport/house_front_name.tres" id="2_wolmr"]
+[ext_resource type="Texture2D" uid="uid://bvyt3hvfhxvcn" path="res://assets/atlas/actions/farm_icon.tres" id="4_wolmr"]
+
+[resource]
+script = ExtResource("1_gr4r3")
+key = "FARM_HOUSE_FRONT"
+teleport_icon = ExtResource("4_wolmr")
+name = ExtResource("2_wolmr")
+description = ExtResource("1_wolmr")
+metadata/_custom_type_script = "uid://wasjverqpwi0"

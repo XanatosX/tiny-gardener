@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="UpgradeAction" format=3 uid="uid://dyxwtsgw7h3xf"]
+
+[ext_resource type="Resource" uid="uid://dxc154gupi1ho" path="res://assets/resources/upgrade/category/unlock_pot_category.tres" id="1_tntwe"]
+[ext_resource type="Script" uid="uid://8ofmhstsv2nx" path="res://entities/shared/custom_resources/upgrades/actions/upgrade_action.gd" id="2_j1luh"]
+
+[resource]
+script = ExtResource("2_j1luh")
+category = ExtResource("1_tntwe")
+metadata/_custom_type_script = "uid://8ofmhstsv2nx"

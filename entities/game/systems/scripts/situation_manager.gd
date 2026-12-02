@@ -24,6 +24,10 @@ var _available_situations: Array[Situation] = []:
 
 var _loaded: bool = false
 
+func _ready() -> void:
+	super()
+	signal_initialize_finish()
+
 func _load_situations() -> Array[Situation]:
 	var situations: Array[Situation] = []
 	for file: String in DirAccess.get_files_at(SITUATION_ROOT):

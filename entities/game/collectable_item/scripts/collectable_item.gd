@@ -2,6 +2,7 @@
 class_name CollectableItemTool extends DynamicItemNodeTool 
 
 @export_tool_button("Update from resource") var update_action: Callable = _add_representation
+@export var collectable_item_component: CollectableItemComponent
 @export var make_initial_item_data_check: bool = true
 @export var item_data: CollectableItem = null:
 	set(value):
@@ -12,7 +13,6 @@ class_name CollectableItemTool extends DynamicItemNodeTool
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
-
 	if systems == null:
 		push_error("Missing system")
 		return
@@ -20,15 +20,20 @@ func _ready() -> void:
 	if game_data_system == null:
 		push_error("Missing game data system!")
 		return
+	if collectable_item_component != null:
+		collectable_item_component.item_to_collect = item_data
 	if make_initial_item_data_check and game_data_system.has_item(item_data):
 		visible = false
 		queue_free()
+	
 
-func show_item(item: CollectableItem) -> void:
-	item_data = item
-	_add_representation()
+#func show_item(item: CollectableItem) -> void:
+	#item_data = item
+	#_add_representation()
 
 func _add_representation() -> void:
+	assert(collectable_item_component != null, "Missing collectable item component")
+	collectable_item_component.item_to_collect = item_data
 	offset = Vector3.ZERO
 	if item_data == null:
 		item_representation = null

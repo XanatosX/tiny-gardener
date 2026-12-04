@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="WindowLightConfiguration" format=3 uid="uid://cjwlsji4swh"]
+
+[ext_resource type="Script" uid="uid://2ypq2hngbafe" path="res://entities/shared/custom_resources/window_lights/window_light_configuration.gd" id="1_qkn5m"]
+
+[resource]
+script = ExtResource("1_qkn5m")
+energy_modifier = 0.5
+metadata/_custom_type_script = "uid://2ypq2hngbafe"

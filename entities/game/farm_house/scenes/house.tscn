@@ -3,8 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://v7fxsjugagva" path="res://assets/objects/simple_farm_house/simple_farm_house.gltf" id="1_eqjm4"]
 [ext_resource type="PackedScene" uid="uid://cncidps3mj2jb" path="res://entities/game/farm_house/scenes/window_light.tscn" id="1_ujx62"]
 [ext_resource type="Material" uid="uid://b0wamu0lf5qoy" path="res://assets/objects/simple_farm_house/material_0_reflective.tres" id="2_4h12r"]
-[ext_resource type="Script" uid="uid://8636433qp20w" path="res://entities/shared/special_objects/device_state.gd" id="2_qmwuk"]
-[ext_resource type="Script" uid="uid://dyfcg0hydxsh7" path="res://entities/shared/special_objects/state_watcher/area_state_watcher.gd" id="3_4h12r"]
+[ext_resource type="Script" uid="uid://nuuq4lspq2bb" path="res://entities/shared/components/player_proximity_component.gd" id="4_rxi0t"]
+[ext_resource type="Script" uid="uid://cypjbj46dbky5" path="res://entities/shared/components/state_toggle_component.gd" id="5_tjwpt"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_8rpam"]
 radius = 0.6908748
@@ -19,17 +19,19 @@ animation = &"door_open"
 animation = &"idle"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4h12r"]
+xfade_time = 0.5
 advance_mode = 2
-advance_expression = "!open"
+advance_expression = "!enabled"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rxi0t"]
+xfade_time = 0.5
 advance_mode = 2
-advance_expression = "open"
+advance_expression = "enabled"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tjwpt"]
 reset = false
 advance_mode = 2
-advance_expression = "open"
+advance_expression = "enabled"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ujx62"]
 advance_mode = 2
@@ -100,26 +102,21 @@ collision_layer = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07187408, 0, 0.2786253)
 shape = SubResource("SphereShape3D_8rpam")
 
-[node name="Animation" type="Node" parent="." unique_id=108739256]
+[node name="PlayerProximityComponent" type="Node" parent="." unique_id=1806963147 node_paths=PackedStringArray("watched_area")]
+script = ExtResource("4_rxi0t")
+watched_area = NodePath("../Area3D")
+metadata/_custom_type_script = "uid://nuuq4lspq2bb"
 
-[node name="AreaStateWatcher" type="Node" parent="Animation" unique_id=398573101]
-script = ExtResource("3_4h12r")
-metadata/_custom_type_script = "uid://dyfcg0hydxsh7"
+[node name="StateToggleComponent" type="Node" parent="PlayerProximityComponent" unique_id=1538926902]
+script = ExtResource("5_tjwpt")
+metadata/_custom_type_script = "uid://cypjbj46dbky5"
 
-[node name="DeviceState" type="Node" parent="Animation" unique_id=945372445]
-unique_name_in_owner = true
-script = ExtResource("2_qmwuk")
-metadata/_custom_type_script = "uid://8636433qp20w"
-
-[node name="AnimationTree" type="AnimationTree" parent="Animation" unique_id=606726670]
-root_node = NodePath("../../house_asset")
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=606726670]
+root_node = NodePath("../house_asset")
 tree_root = SubResource("AnimationNodeStateMachine_crh21")
-advance_expression_base_node = NodePath("../DeviceState")
-anim_player = NodePath("../../house_asset/AnimationPlayer")
+advance_expression_base_node = NodePath("../PlayerProximityComponent/StateToggleComponent")
+anim_player = NodePath("../house_asset/AnimationPlayer")
 
-[connection signal="body_entered" from="Area3D" to="Animation/AreaStateWatcher" method="body_entered"]
-[connection signal="body_exited" from="Area3D" to="Animation/AreaStateWatcher" method="body_left"]
-[connection signal="child_entered_tree" from="Area3D" to="Animation/AreaStateWatcher" method="body_entered"]
-[connection signal="child_exiting_tree" from="Area3D" to="Animation/AreaStateWatcher" method="body_left"]
+[connection signal="player_state_changed" from="PlayerProximityComponent" to="PlayerProximityComponent/StateToggleComponent" method="set_state"]
 
 [editable path="house_asset"]

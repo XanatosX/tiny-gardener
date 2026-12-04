@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SurfaceProfile" format=3 uid="uid://c3wu2c70a8yoa"]
+
+[ext_resource type="Script" uid="uid://cqvvrgv1ee7rn" path="res://entities/shared/custom_resources/surface_profile/surface_profile.gd" id="1_p75yx"]
+[ext_resource type="AudioStream" uid="uid://cu4euva5c1fic" path="res://assets/audio/effects/kenney_nl/footstep_wood_000.ogg" id="2_6x3tq"]
+[ext_resource type="AudioStream" uid="uid://b3f0dpefiig07" path="res://assets/audio/effects/kenney_nl/footstep_wood_001.ogg" id="3_66mir"]
+[ext_resource type="AudioStream" uid="uid://cqg2g7jmq5n22" path="res://assets/audio/effects/kenney_nl/footstep_wood_002.ogg" id="4_awg1e"]
+[ext_resource type="AudioStream" uid="uid://d2oxrl5kcwrmo" path="res://assets/audio/effects/kenney_nl/footstep_wood_003.ogg" id="5_71pca"]
+[ext_resource type="AudioStream" uid="uid://repwp2ta6kit" path="res://assets/audio/effects/kenney_nl/footstep_wood_004.ogg" id="6_2ci88"]
+
+[resource]
+script = ExtResource("1_p75yx")
+sounds = Array[AudioStream]([ExtResource("2_6x3tq"), ExtResource("3_66mir"), ExtResource("4_awg1e"), ExtResource("5_71pca"), ExtResource("6_2ci88")])
+metadata/_custom_type_script = "uid://cqvvrgv1ee7rn"

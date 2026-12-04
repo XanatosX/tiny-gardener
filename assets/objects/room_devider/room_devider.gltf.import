@@ -48,98 +48,11 @@ _subresources={
 }
 },
 "nodes": {
-"PATH:devider/row/cube1/down": {
-"generate/physics": true
-},
-"PATH:devider/row/cube1/left": {
-"generate/physics": true
-},
-"PATH:devider/row/cube1/right": {
-"generate/physics": true
-},
-"PATH:devider/row/cube1/top": {
-"generate/physics": true
-},
-"PATH:devider/row/cube2/down2": {
-"generate/physics": true
-},
-"PATH:devider/row/cube2/left2": {
-"generate/physics": true
-},
-"PATH:devider/row/cube2/top2": {
-"generate/physics": true
-},
-"PATH:devider/row/cube3/down3": {
-"generate/physics": true
-},
-"PATH:devider/row/cube3/left3": {
-"generate/physics": true
-},
-"PATH:devider/row/cube3/top3": {
-"generate/physics": true
-},
-"PATH:devider/row/cube4/down4": {
-"generate/physics": true
-},
-"PATH:devider/row/cube4/left4": {
-"generate/physics": true
-},
-"PATH:devider/row/cube4/top4": {
-"generate/physics": true
-},
-"PATH:devider/row2/cube5/left5": {
-"generate/physics": true
-},
-"PATH:devider/row2/cube5/right2": {
-"generate/physics": true
-},
-"PATH:devider/row2/cube5/top5": {
-"generate/physics": true
-},
-"PATH:devider/row2/cube6/left6": {
-"generate/physics": true
-},
-"PATH:devider/row2/cube6/top6": {
-"generate/physics": true
-},
-"PATH:devider/row2/cube7/left7": {
-"generate/physics": true
-},
-"PATH:devider/row2/cube7/top7": {
-"generate/physics": true
-},
-"PATH:devider/row2/cube8/left8": {
-"generate/physics": true
-},
-"PATH:devider/row2/cube8/top8": {
-"generate/physics": true
-},
-"PATH:devider/row3/cube10/left10": {
-"generate/physics": true
-},
-"PATH:devider/row3/cube10/top10": {
-"generate/physics": true
-},
-"PATH:devider/row3/cube11/left11": {
-"generate/physics": true
-},
-"PATH:devider/row3/cube11/top11": {
-"generate/physics": true
-},
-"PATH:devider/row3/cube12/left12": {
-"generate/physics": true
-},
-"PATH:devider/row3/cube12/top12": {
-"generate/physics": true
-},
-"PATH:devider/row3/cube9/left9": {
-"generate/physics": true
-},
-"PATH:devider/row3/cube9/right3": {
-"generate/physics": true
-},
-"PATH:devider/row3/cube9/top9": {
-"generate/physics": true
+"PATH:devider/mesh": {
+"generate/physics": true,
+"physics/shape_type": 3,
+"primitive/position": Vector3(-0.125, 0.34, 0),
+"primitive/size": Vector3(0.275, 0.2, 0.06)
 }
 }
 }

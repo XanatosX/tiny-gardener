@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cf5p6sedyl6yq"]
+
+[ext_resource type="PackedScene" uid="uid://dpwul462hcl3j" path="res://assets/objects/washing_basin/washing_basin.gltf" id="1_obp7x"]
+[ext_resource type="Material" uid="uid://7n1x7t0efq5i" path="res://assets/resources/materials/mirror.tres" id="2_b542p"]
+[ext_resource type="Script" uid="uid://dkpt3k8dkvmj3" path="res://entities/shared/object_interaction/object_interaction.gd" id="3_8c1ox"]
+[ext_resource type="Script" uid="uid://d13tgg8l2be4j" path="res://entities/shared/object_interaction/action_handler/fill_water_can_action.gd" id="4_xtwf7"]
+[ext_resource type="Resource" uid="uid://cn4mft05wtmhs" path="res://assets/resources/actions/fill_water_can_action.tres" id="5_xtwf7"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8rpam"]
+size = Vector2(0.25, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8rpam"]
+size = Vector3(0.48825073, 1, 0.4156494)
+
+[node name="WashingBasin" type="Node3D" unique_id=1323333095]
+
+[node name="blockbench_export" parent="." unique_id=669558848 instance=ExtResource("1_obp7x")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1981469773]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.07157174, 0.36131224, 0)
+mesh = SubResource("PlaneMesh_8rpam")
+surface_material_override/0 = ExtResource("2_b542p")
+
+[node name="ObjectInteraction" type="Node" parent="." unique_id=1119331314 node_paths=PackedStringArray("controlled_entity", "interaction_area")]
+script = ExtResource("3_8c1ox")
+controlled_entity = NodePath("..")
+interaction_area = NodePath("../Area3D")
+metadata/_custom_type_script = "uid://dkpt3k8dkvmj3"
+
+[node name="FillWaterCanActionHandler" type="Node" parent="ObjectInteraction" unique_id=1992104127]
+script = ExtResource("4_xtwf7")
+action = ExtResource("5_xtwf7")
+metadata/_custom_type_script = "uid://d13tgg8l2be4j"
+
+[node name="Area3D" type="Area3D" parent="." unique_id=36644324]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1618036462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1660614, 0.109191895, 0.0012817383)
+shape = SubResource("BoxShape3D_8rpam")

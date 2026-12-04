@@ -83,10 +83,20 @@ func get_valid_actions() -> Array[Action]:
 
 func action_freeing(node: Node) -> void:
 	if node is ActionHandler:
-		if _actions.has(node.action):
-			_actions.erase(node.action)
+		_clear_action(node.action, node)
 	if node.tree_exiting.is_connected(action_freeing):
 		node.tree_exiting.disconnect(action_freeing)
+
+func _clear_action(action: Action, handler: ActionHandler) -> void:
+	if action == null:
+		return
+	var action_to_erase: AvailableAction = null
+	for store_action: AvailableAction in _actions:
+		if store_action.action.is_identically(action) and store_action.handler == handler:
+			action_to_erase = store_action
+	
+	if action_to_erase != null:
+		_actions.erase(action_to_erase)
 
 func has_action(action: Action) -> bool:
 	return get_valid_actions().find_custom(func (stored: Action) -> bool: return stored.is_identically(action)) != -1

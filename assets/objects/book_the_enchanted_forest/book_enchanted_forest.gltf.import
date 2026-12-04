@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://n6cx7wp07j0m"
+uid="uid://buxmbs370uhrc"
 path="res://.godot/imported/book_enchanted_forest.gltf-81378cadc7ac060aec1cd07a76822ee0.scn"
 
 [deps]
@@ -42,4 +42,4 @@ materials/extract_path=""
 _subresources={}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
-gltf/texture_map_mode=1
+gltf/texture_map_mode=0

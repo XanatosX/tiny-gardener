@@ -96,6 +96,9 @@ render_target_update_mode = 4
 
 [node name="DisplayWorld" parent="MarginContainer/FrostedGlassControlPanel/VBoxContainer/SubViewportContainer/SubView" unique_id=2120032362 instance=ExtResource("5_hismr")]
 
+[node name="ItemScreen" parent="MarginContainer/FrostedGlassControlPanel/VBoxContainer/SubViewportContainer/SubView/DisplayWorld/ObjectArea" parent_id_path=PackedInt32Array(2120032362, 414388696) index="0" unique_id=1746310153]
+item_representation = null
+
 [connection signal="change_handbook_link" from="." to="MarginContainer/FrostedGlassControlPanel/VBoxContainer/Title/OpenHandbookEntry" method="set_identifier"]
 [connection signal="change_item_name" from="." to="MarginContainer/FrostedGlassControlPanel/VBoxContainer/Label" method="set_text"]
 [connection signal="hidden" from="." to="MarginContainer/FrostedGlassControlPanel/VBoxContainer/SubViewportContainer" method="disabled"]

@@ -8,5 +8,4 @@
 script = ExtResource("4_ly1yd")
 action_name = ExtResource("2_t6djt")
 action_description = ExtResource("1_b1kkf")
-allows_text_transform = true
 metadata/_custom_type_script = "uid://dgo34mflxca2j"

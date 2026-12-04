@@ -26,10 +26,9 @@ func _ready() -> void:
 		visible = false
 		queue_free()
 	
-
-#func show_item(item: CollectableItem) -> void:
-	#item_data = item
-	#_add_representation()
+func show_item(item: CollectableItem) -> void:
+	item_data = item
+	_add_representation()
 
 func _add_representation() -> void:
 	assert(collectable_item_component != null, "Missing collectable item component")

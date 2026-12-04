@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dk2sn83eg563o" path="res://entities/game/ui_3d_object_inspect/scripts/inspect_3d_object_area.gd" id="1_d0s87"]
 [ext_resource type="Script" uid="uid://bog1jrrd3a4ee" path="res://entities/game/collectable_item/scripts/collectable_item.gd" id="2_tq7mo"]
-[ext_resource type="Resource" uid="uid://ct3y7p32e0b10" path="res://assets/resources/items/collectibles/building_block_minja.tres" id="3_d0s87"]
-[ext_resource type="PackedScene" uid="uid://bocnjfek2p12g" path="res://assets/objects/building_block_minja/building_block_minja.gltf" id="4_tq7mo"]
+[ext_resource type="Script" uid="uid://da76j7qijr1af" path="res://entities/shared/components/collectable_item_component.gd" id="3_an24j"]
 
 [node name="DisplayWorld" type="Node3D" unique_id=2120032362]
 
@@ -15,18 +14,14 @@ light_color = Color(1, 1, 0.5882353, 1)
 script = ExtResource("1_d0s87")
 metadata/_custom_type_script = "uid://dk2sn83eg563o"
 
-[node name="ItemScreen" type="Node3D" parent="ObjectArea" unique_id=1746310153]
+[node name="ItemScreen" type="Node3D" parent="ObjectArea" unique_id=1746310153 node_paths=PackedStringArray("collectable_item_component")]
 unique_name_in_owner = true
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 script = ExtResource("2_tq7mo")
+collectable_item_component = NodePath("../../CollectableItemComponent")
 make_initial_item_data_check = false
-item_data = ExtResource("3_d0s87")
-item_representation = ExtResource("4_tq7mo")
 offset = Vector3(0, 0.006, 0)
 metadata/_custom_type_script = "uid://bog1jrrd3a4ee"
-
-[node name="_Node3D_38315" parent="ObjectArea/ItemScreen" unique_id=1096245601 instance=ExtResource("4_tq7mo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=722619317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.020033237, 0)
@@ -34,6 +29,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.020033237, 0)
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=160306020]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.00032506883, 0.10435651)
 current = true
+
+[node name="CollectableItemComponent" type="Node" parent="." unique_id=198616618]
+script = ExtResource("3_an24j")
+metadata/_custom_type_script = "uid://da76j7qijr1af"
 
 [connection signal="request_rotation" from="ObjectArea" to="CameraPivot" method="set_rotation"]
 [connection signal="rotate_x" from="ObjectArea" to="CameraPivot" method="rotate_x"]

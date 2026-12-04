@@ -29,7 +29,7 @@ func _new_component(node: Node) -> void:
 			node.tree_exiting.connect(_node_leaving.bind(node))
 
 func _node_leaving(node: Node) -> void:
-	if not _tracked_components.has(node):
+	if node is not LightControllerComponent or not _tracked_components.has(node):
 		return
 
 	if node.tree_exiting.is_connected(_node_leaving):

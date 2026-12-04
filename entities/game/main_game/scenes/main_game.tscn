@@ -30,6 +30,7 @@
 [ext_resource type="PackedScene" uid="uid://k0r0iddgkv82" path="res://entities/game/home_inside/scenes/home_inside.tscn" id="21_7fim8"]
 [ext_resource type="PackedScene" uid="uid://bkkgwm7okxsmx" path="res://entities/game/ui_shop/scenes/shop_ui.tscn" id="21_b0wxu"]
 [ext_resource type="Script" uid="uid://f44ryj70dh4l" path="res://entities/game/systems/scripts/situation_manager.gd" id="21_s3rff"]
+[ext_resource type="Resource" uid="uid://cdjfjm1d1uipx" path="res://assets/resources/days/default_day.tres" id="22_7asnp"]
 [ext_resource type="Script" uid="uid://b2m0riohmnsed" path="res://entities/game/systems/scripts/dialog_system.gd" id="23_oo75s"]
 [ext_resource type="Script" uid="uid://d4frpaer68gh1" path="res://entities/game/systems/scripts/handbook_system.gd" id="23_p0u3h"]
 [ext_resource type="Script" uid="uid://b8t08wgj6s754" path="res://entities/game/systems/scripts/inspect_system.gd" id="25_4crfq"]
@@ -45,11 +46,15 @@
 [ext_resource type="Script" uid="uid://2udybjys5ehv" path="res://entities/game/street_lantern/scripts/lantern_generator.gd" id="30_ky8g2"]
 [ext_resource type="PackedScene" uid="uid://btvwb20g08py5" path="res://entities/game/street_lantern/scenes/street_double_lantern.tscn" id="31_lxnwm"]
 [ext_resource type="PackedScene" uid="uid://dctqy6sds8cd5" path="res://assets/objects/streets/city_street_speed_sign/european_speed_sign.gltf" id="32_d0hkx"]
+[ext_resource type="Script" uid="uid://cawhi4nutx2r7" path="res://entities/game/systems/scripts/sun_system.gd" id="32_ldnkd"]
 [ext_resource type="PackedScene" uid="uid://cc0v2qp0gqmxj" path="res://entities/game/situation_trigger/scenes/area_situation_trigger.tscn" id="33_t6gop"]
 [ext_resource type="Resource" uid="uid://npim2ekidbye" path="res://assets/resources/situations/explain_plant_pot.tres" id="34_6o3hq"]
+[ext_resource type="Texture2D" uid="uid://d1ksesprwi8xk" path="res://assets/textures/xanatos/grass.png" id="34_8dg6m"]
 [ext_resource type="PackedScene" uid="uid://j08ygksey722" path="res://entities/game/farm_house/scenes/house.tscn" id="34_s20tn"]
 [ext_resource type="PackedScene" uid="uid://dax5l65muilsb" path="res://entities/game/ui_speak_bubble/scenes/ui_speak_bubble.tscn" id="35_m01cm"]
+[ext_resource type="Script" uid="uid://bb4krglgrqw5w" path="res://entities/shared/components/surface_component.gd" id="35_vuv0w"]
 [ext_resource type="PackedScene" uid="uid://mkpqc23r8u7w" path="res://assets/objects/truck/truck_blue.gltf" id="36_q5avt"]
+[ext_resource type="Resource" uid="uid://dx5kj4vw35cot" path="res://assets/audio/surface_profiles/grass_profile.tres" id="36_vuv0w"]
 [ext_resource type="PackedScene" uid="uid://c3vjp0ydwcrmq" path="res://assets/objects/streets/city_streets_europe_parking/city_street_europe_parking.gltf" id="37_e73wn"]
 [ext_resource type="Resource" uid="uid://4rb5u6rjk7ld" path="res://assets/resources/situations/add_water_can_situation.tres" id="37_lfjt5"]
 [ext_resource type="PackedScene" uid="uid://cn1lp2skygk21" path="res://assets/objects/well/scenes/well.tscn" id="38_fseqt"]
@@ -72,16 +77,16 @@
 [ext_resource type="PackedScene" uid="uid://bocnjfek2p12g" path="res://assets/objects/building_block_minja/building_block_minja.gltf" id="60_prtox"]
 [ext_resource type="PackedScene" uid="uid://eiyoe0oh5g5w" path="res://entities/game/ui_3d_object_inspect/scenes/UI3DObjectInspectScreen.tscn" id="62_4a1as"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_8rpam"]
+size = Vector3(25, 1, 25)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_8rpam"]
 size = Vector2(5, 3)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8rpam"]
-albedo_texture = ExtResource("10_me13u")
+albedo_texture = ExtResource("34_8dg6m")
 uv1_scale = Vector3(150, 150, 150)
 texture_filter = 0
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_8rpam"]
-size = Vector3(25, 1, 25)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_eao4u"]
 
@@ -158,8 +163,7 @@ metadata/_custom_type_script = "uid://dmt1n02jb0l8y"
 
 [node name="DayNightCycleSystem" type="Node" parent="Systems" unique_id=1991849973]
 script = ExtResource("20_m01cm")
-time_start = 2
-day_length_ticks = 3600
+configuration = ExtResource("22_7asnp")
 metadata/_custom_type_script = "uid://b7l1k1mh2341l"
 
 [node name="SituationManager" type="Node" parent="Systems" unique_id=2130288565]
@@ -190,6 +194,10 @@ metadata/_custom_type_script = "uid://bekomcxkybnnr"
 script = ExtResource("30_8tuvm")
 metadata/_custom_type_script = "uid://d0ruylhq2rnxm"
 
+[node name="SunSystem" type="Node" parent="Systems" unique_id=1365735621]
+script = ExtResource("32_ldnkd")
+metadata/_custom_type_script = "uid://cawhi4nutx2r7"
+
 [node name="PixellatedLevelContainer" type="SubViewportContainer" parent="." unique_id=1601396261]
 anchors_preset = 15
 anchor_right = 1.0
@@ -197,14 +205,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 stretch = true
-stretch_shrink = 3
+stretch_shrink = 2
 script = ExtResource("25_8i55x")
 metadata/_custom_type_script = "uid://dlu0cqjuvjg3r"
 
 [node name="SubViewport" type="SubViewport" parent="PixellatedLevelContainer" unique_id=390459755]
 handle_input_locally = false
 audio_listener_enable_3d = true
-size = Vector2i(640, 360)
+size = Vector2i(960, 540)
 render_target_update_mode = 4
 
 [node name="World" type="Node3D" parent="PixellatedLevelContainer/SubViewport" unique_id=1783107041]
@@ -219,16 +227,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.675, 0, -201.069)
 
 [node name="Floor" type="Node3D" parent="PixellatedLevelContainer/SubViewport/World" unique_id=1189270183]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="PixellatedLevelContainer/SubViewport/World/Floor" unique_id=1993229054]
+[node name="Ground" type="StaticBody3D" parent="PixellatedLevelContainer/SubViewport/World/Floor" unique_id=1991844958]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PixellatedLevelContainer/SubViewport/World/Floor/Ground" unique_id=1192575772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_8rpam")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PixellatedLevelContainer/SubViewport/World/Floor/Ground" unique_id=1993229054]
 transform = Transform3D(-10, 0, -8.742278e-07, 0, 1, 0, 8.742278e-07, 0, -10, 0, 0, 3.8391218)
 mesh = SubResource("PlaneMesh_8rpam")
 surface_material_override/0 = SubResource("StandardMaterial3D_8rpam")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="PixellatedLevelContainer/SubViewport/World/Floor" unique_id=1991844958]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PixellatedLevelContainer/SubViewport/World/Floor/StaticBody3D" unique_id=1192575772]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-shape = SubResource("BoxShape3D_8rpam")
+[node name="SurfaceComponent" type="Node" parent="PixellatedLevelContainer/SubViewport/World/Floor/Ground" unique_id=1929670552]
+script = ExtResource("35_vuv0w")
+profile = ExtResource("36_vuv0w")
+metadata/_custom_type_script = "uid://bb4krglgrqw5w"
 
 [node name="GridMap" type="GridMap" parent="PixellatedLevelContainer/SubViewport/World/Floor" unique_id=1994172378]
 visible = false
@@ -1043,7 +1056,7 @@ transform = Transform3D(-0.87172496, 0, 0.48999554, 0, 1, 0, -0.48999554, 0, -0.
 item_data = ExtResource("53_d0hkx")
 item_representation = ExtResource("54_df8hl")
 
-[node name="ItemRepresentation" parent="PixellatedLevelContainer/SubViewport/World/Collectible/Okto" unique_id=1110508991 instance=ExtResource("54_df8hl")]
+[node name="ItemRepresentation" type="Node3D" parent="PixellatedLevelContainer/SubViewport/World/Collectible/Okto" unique_id=1110508991 instance=ExtResource("54_df8hl")]
 metadata/Generated = true
 
 [node name="BuildingBlockNinja" parent="PixellatedLevelContainer/SubViewport/World/Collectible" unique_id=1329766892 instance=ExtResource("52_df8hl")]
@@ -1052,7 +1065,7 @@ item_data = ExtResource("59_b5d3y")
 item_representation = ExtResource("60_prtox")
 offset = Vector3(0, 0.006, 0)
 
-[node name="ItemRepresentation" parent="PixellatedLevelContainer/SubViewport/World/Collectible/BuildingBlockNinja" unique_id=2116877956 instance=ExtResource("60_prtox")]
+[node name="ItemRepresentation" type="Node3D" parent="PixellatedLevelContainer/SubViewport/World/Collectible/BuildingBlockNinja" unique_id=2116877956 instance=ExtResource("60_prtox")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
 metadata/Generated = true
 

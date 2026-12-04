@@ -6,6 +6,7 @@
 
 [resource]
 script = ExtResource("4_ly1yd")
+order_number = 500
 action_name = ExtResource("2_t6djt")
 action_description = ExtResource("1_b1kkf")
 metadata/_custom_type_script = "uid://dgo34mflxca2j"

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://dmjrs43npkhwb"]
+
+[ext_resource type="Texture2D" uid="uid://bqrubvwovw1vw" path="res://assets/textures/xanatos/wood.png" id="1_dtn45"]
+[ext_resource type="Script" uid="uid://bb4krglgrqw5w" path="res://entities/shared/components/surface_component.gd" id="2_4b1x7"]
+[ext_resource type="Texture2D" uid="uid://bwpu7i4oe5ydv" path="res://assets/textures/xanatos/tile.png" id="2_ek05f"]
+[ext_resource type="Texture2D" uid="uid://b2rpql1kdrsrf" path="res://assets/textures/xanatos/wood_flawless.png" id="2_vuvdh"]
+[ext_resource type="Resource" uid="uid://ckablswl4jx2k" path="res://assets/audio/surface_profiles/default_profile.tres" id="3_4b1x7"]
+[ext_resource type="Resource" uid="uid://c3wu2c70a8yoa" path="res://assets/audio/surface_profiles/wood_profile.tres" id="5_h3t2g"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8rpam"]
+size = Vector2(0.2, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2idhv"]
+albedo_texture = ExtResource("1_dtn45")
+texture_filter = 0
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_hqlsf"]
+data = PackedVector3Array(0.099999994, 0, 0.099999994, -0.099999994, 0, 0.099999994, 0.099999994, 0, -0.099999994, -0.099999994, 0, 0.099999994, -0.099999994, 0, -0.099999994, 0.099999994, 0, -0.099999994)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4b1x7"]
+albedo_texture = ExtResource("2_vuvdh")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3vxgx"]
+size = Vector2(0.2, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tiddl"]
+albedo_texture = ExtResource("2_ek05f")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+texture_filter = 0
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_d8a7p"]
+data = PackedVector3Array(0.099999994, 0, 0.099999994, -0.099999994, 0, 0.099999994, 0.099999994, 0, -0.099999994, -0.099999994, 0, 0.099999994, -0.099999994, 0, -0.099999994, 0.099999994, 0, -0.099999994)
+
+[node name="MeshLibrary" type="Node3D" unique_id=1892082372]
+
+[node name="WoodDamaged" type="MeshInstance3D" parent="." unique_id=283449561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("PlaneMesh_8rpam")
+surface_material_override/0 = SubResource("StandardMaterial3D_2idhv")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="WoodDamaged" unique_id=2035140073]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WoodDamaged/StaticBody3D" unique_id=946349715]
+shape = SubResource("ConcavePolygonShape3D_hqlsf")
+
+[node name="SurfaceComponent" type="Node" parent="WoodDamaged" unique_id=2131191911]
+script = ExtResource("2_4b1x7")
+profile = ExtResource("5_h3t2g")
+metadata/_custom_type_script = "uid://bb4krglgrqw5w"
+
+[node name="WoodFlawless" type="MeshInstance3D" parent="." unique_id=2065361614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("PlaneMesh_8rpam")
+surface_material_override/0 = SubResource("StandardMaterial3D_4b1x7")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="WoodFlawless" unique_id=391768596]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WoodFlawless/StaticBody3D" unique_id=1157746975]
+shape = SubResource("ConcavePolygonShape3D_hqlsf")
+
+[node name="SurfaceComponent" type="Node" parent="WoodFlawless" unique_id=300292553]
+script = ExtResource("2_4b1x7")
+profile = ExtResource("5_h3t2g")
+metadata/_custom_type_script = "uid://bb4krglgrqw5w"
+
+[node name="Tile" type="MeshInstance3D" parent="." unique_id=255344164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("PlaneMesh_3vxgx")
+surface_material_override/0 = SubResource("StandardMaterial3D_tiddl")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Tile" unique_id=925276124]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tile/StaticBody3D" unique_id=1947021548]
+shape = SubResource("ConcavePolygonShape3D_d8a7p")
+
+[node name="SurfaceComponent" type="Node" parent="Tile" unique_id=678828348]
+script = ExtResource("2_4b1x7")
+profile = ExtResource("3_4b1x7")
+metadata/_custom_type_script = "uid://bb4krglgrqw5w"

@@ -3,10 +3,9 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dioqccouv5h6s"
-path.s3tc="res://.godot/imported/european_speed_sign_0.png-5c6160a1699dc6ecb89473e538946f72.s3tc.ctex"
+path="res://.godot/imported/european_speed_sign_0.png-5c6160a1699dc6ecb89473e538946f72.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
 "md5": "29134564e884431c32f21d9b9902240d"
@@ -15,11 +14,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/objects/streets/city_street_speed_sign/european_speed_sign_0.png"
-dest_files=["res://.godot/imported/european_speed_sign_0.png-5c6160a1699dc6ecb89473e538946f72.s3tc.ctex"]
+dest_files=["res://.godot/imported/european_speed_sign_0.png-5c6160a1699dc6ecb89473e538946f72.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -16,10 +16,9 @@ signal midnight()
 signal day_time_changed(day_time: DayTime)
 signal day_percentage(percentage: float)
 
-@export var time_start: DayTime = DayTime.SUNRISE
-@export var day_length_ticks: int = 60
+@export var configuration: DayConfiguration
 
-var _current_time_phase: DayTime = DayTime.NONE
+var _current_day_phase: DayTime = DayTime.NONE
 
 var _current_day_tick: int = 0
 var _loaded_day_tick: int = -1
@@ -28,27 +27,36 @@ var _midday_tick: int = 0
 var _sunset_tick: int = 0
 var _midnight_tick: int = 0
 
+var _tracked_components: Array[DayNightComponent] = []
+
 func _ready() -> void:
-	super()
-	
+	assert(configuration != null, "Missing day configuration")
 	signal_initialize_finish()
 	_set_initial_time()
 	
 	_on_tick()
 	_current_day_tick -= 1
 
+func _new_component(node: Node) -> void:
+	if node is DayNightComponent and not _tracked_components.has(node):
+		_tracked_components.append(node)
+
+func _component_leaving(node: Node) -> void:
+	if not node is DayNightComponent:
+		return
+	_tracked_components.erase(node)
+
 func _set_initial_time() -> void:
-	var parts: int = day_length_ticks / 4
-	_sunrise_tick = parts
-	_midday_tick = parts * 2
-	_sunset_tick = parts * 3
-	_midnight_tick = parts * 4
+	_sunrise_tick = configuration.day_length * 0.25
+	_midday_tick = configuration.day_length * 0.5
+	_sunset_tick = configuration.day_length * 0.75
+	_midnight_tick = configuration.day_length
 
 	if _loaded_day_tick != -1:
 		_current_day_tick = _loaded_day_tick
 		return
 
-	match time_start:
+	match configuration.day_start_time:
 		DayTime.SUNRISE: 
 			_current_day_tick = _sunrise_tick
 		DayTime.MIDDAY:
@@ -59,13 +67,17 @@ func _set_initial_time() -> void:
 			_current_day_tick = _midnight_tick
 		
 func _on_tick() -> void:
-	var percentage: float = float(_current_day_tick) / float(day_length_ticks)
+	var percentage: float = float(_current_day_tick) / float(configuration.day_length)
 	day_percentage.emit(percentage)
 	_define_current_state()
 	
 	_current_day_tick += 1
-	if _current_day_tick >= day_length_ticks:
+	if _current_day_tick >= configuration.day_length:
 		_current_day_tick = 0
+
+	for component: DayNightComponent in _tracked_components:
+		component.day_percentage = _current_day_tick
+		component.current_time = _current_day_phase
 
 func _define_current_state() -> void:
 	if _current_day_tick < _sunrise_tick or _current_day_tick > _midnight_tick:
@@ -78,9 +90,9 @@ func _define_current_state() -> void:
 		_change_day_time(DayTime.SUNSET)
 
 func _change_day_time(day_time: DayTime) -> void:
-	if day_time == _current_time_phase:
+	if day_time == _current_day_phase:
 		return
-	_current_time_phase = day_time
+	_current_day_phase = day_time
 	match day_time:
 		DayTime.SUNRISE: 
 			sunrise.emit()
@@ -96,7 +108,7 @@ func _change_day_time(day_time: DayTime) -> void:
 			day_time_changed.emit(DayTime.MIDNIGHT)
 
 func get_current_day_time() -> DayTime:
-	return _current_time_phase
+	return _current_day_phase
 
 func game_saving(save_game: SaveGame) -> void:
 	save_game.day_time_tick = _current_day_tick

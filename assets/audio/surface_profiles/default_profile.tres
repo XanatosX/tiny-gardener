@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SurfaceProfile" format=3 uid="uid://ckablswl4jx2k"]
+
+[ext_resource type="Script" uid="uid://cqvvrgv1ee7rn" path="res://entities/shared/custom_resources/surface_profile/surface_profile.gd" id="1_1vwrp"]
+[ext_resource type="AudioStream" uid="uid://3vani0rvsqw5" path="res://assets/audio/effects/kenney_nl/footstep09.ogg" id="2_oodb0"]
+
+[resource]
+script = ExtResource("1_1vwrp")
+sounds = Array[AudioStream]([ExtResource("2_oodb0")])
+volume = -15.0
+metadata/_custom_type_script = "uid://cqvvrgv1ee7rn"

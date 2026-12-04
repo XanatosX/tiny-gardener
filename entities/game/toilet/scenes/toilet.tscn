@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://txwx60dbo4sa"]
+
+[ext_resource type="PackedScene" uid="uid://c8wrhmsloexvd" path="res://assets/objects/toilet/toilet.gltf" id="1_ftsp3"]
+[ext_resource type="Script" uid="uid://nuuq4lspq2bb" path="res://entities/shared/components/player_proximity_component.gd" id="2_0yy1r"]
+[ext_resource type="Script" uid="uid://cypjbj46dbky5" path="res://entities/shared/components/state_toggle_component.gd" id="2_k6mcw"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0yy1r"]
+animation = &"close_lid"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_r4mak"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fmx37"]
+animation = &"open_lid"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wvstw"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_k6mcw"]
+advance_mode = 2
+advance_expression = "enabled"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0yy1r"]
+advance_mode = 2
+advance_expression = "!enabled"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_r4mak"]
+advance_mode = 2
+advance_expression = "enabled"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_8rpam"]
+states/Start/position = Vector2(215, 119)
+states/close_lid/node = SubResource("AnimationNodeAnimation_0yy1r")
+states/close_lid/position = Vector2(617, 280)
+states/idle/node = SubResource("AnimationNodeAnimation_r4mak")
+states/idle/position = Vector2(363, 119)
+states/open_lid/node = SubResource("AnimationNodeAnimation_fmx37")
+states/open_lid/position = Vector2(633, 105)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_wvstw"), "idle", "open_lid", SubResource("AnimationNodeStateMachineTransition_k6mcw"), "open_lid", "close_lid", SubResource("AnimationNodeStateMachineTransition_0yy1r"), "close_lid", "open_lid", SubResource("AnimationNodeStateMachineTransition_r4mak")]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8rpam"]
+size = Vector3(0.32832336, 0.2241211, 0.26678467)
+
+[node name="Toilet" type="Node3D" unique_id=815102697]
+
+[node name="blockbench_export" parent="." unique_id=1633868389 instance=ExtResource("1_ftsp3")]
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=822006125]
+root_node = NodePath("../blockbench_export")
+tree_root = SubResource("AnimationNodeStateMachine_8rpam")
+advance_expression_base_node = NodePath("../PlayerProximityComponent/StateToggleComponent")
+anim_player = NodePath("../blockbench_export/AnimationPlayer")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=673961044]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2031520221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00061798096, 0.11303711, -0.13339233)
+shape = SubResource("BoxShape3D_8rpam")
+
+[node name="PlayerProximityComponent" type="Node" parent="." unique_id=651552634 node_paths=PackedStringArray("watched_area")]
+script = ExtResource("2_0yy1r")
+watched_area = NodePath("../Area3D")
+metadata/_custom_type_script = "uid://nuuq4lspq2bb"
+
+[node name="StateToggleComponent" type="Node" parent="PlayerProximityComponent" unique_id=608308926]
+script = ExtResource("2_k6mcw")
+metadata/_custom_type_script = "uid://cypjbj46dbky5"
+
+[connection signal="player_state_changed" from="PlayerProximityComponent" to="PlayerProximityComponent/StateToggleComponent" method="set_state"]
+
+[editable path="blockbench_export"]

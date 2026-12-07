@@ -29,7 +29,7 @@ func _update_components() -> void:
 		assert(target != null, "Missing target on %s, but target component is set" % name)
 		target_component.location = target
 	if location_component != null:
-		assert(location != null, "Missing target on %, but location component is set" % name)
+		assert(location != null, "Missing target on %s, but location component is set" % name)
 		location_component.location = location
 	if action != null:
 		action_handler.action = action

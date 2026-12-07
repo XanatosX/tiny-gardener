@@ -1,0 +1,3 @@
+class_name GlobalLightEvaluationState extends RefCounted
+
+var day_time: DayNightCycleSystem.DayTime

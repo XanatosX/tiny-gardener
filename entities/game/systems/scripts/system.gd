@@ -9,10 +9,24 @@ func _init() -> void:
 	add_to_group("system")
 	tree_exiting.connect(_unloading)
 
+func initialize(systems: Systems) -> void:
+	_systems = systems
+	if not is_node_ready():
+		await ready
+
+	assert(_systems != null, "Missing systems node!")
+	
+	for node: Node in get_tree().get_nodes_in_group("component"):
+		_node_entered_tree(node)
+
+	assert(get_systems() != null, "Missing stored systems")
+
 func system_ready() -> bool:
 	return _system_is_ready
 
 func signal_initialize_finish() -> void:
+	if _system_is_ready:
+		return
 	_system_is_ready = true
 	system_initialized.emit()
 
@@ -23,17 +37,7 @@ func _enter_tree() -> void:
 	get_tree().node_added.connect(_node_entered_tree)
 
 func _ready() -> void:
-	var systems_node: Node = $"%Systems"
-	assert(systems_node != null, "Missing systems node!")
-	
-	for node: Node in get_tree().get_nodes_in_group("component"):
-		_node_entered_tree(node)
-
-	
-	if systems_node is Systems:
-		_systems = systems_node
-
-	assert(get_systems() != null, "Missing stored systems")
+	print("Backward compatibility")
 
 func get_systems() -> Systems:
 	return _systems

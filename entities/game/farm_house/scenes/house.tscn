@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://j08ygksey722"]
 
 [ext_resource type="PackedScene" uid="uid://v7fxsjugagva" path="res://assets/objects/simple_farm_house/simple_farm_house.gltf" id="1_eqjm4"]
-[ext_resource type="Script" uid="uid://ckaqcyj8scgrl" path="res://entities/shared/special_objects/condition_controlled_lights/condition_controlled_area_light.gd" id="1_tjwpt"]
+[ext_resource type="PackedScene" uid="uid://cncidps3mj2jb" path="res://entities/game/farm_house/scenes/window_light.tscn" id="1_ujx62"]
 [ext_resource type="Material" uid="uid://b0wamu0lf5qoy" path="res://assets/objects/simple_farm_house/material_0_reflective.tres" id="2_4h12r"]
 [ext_resource type="Script" uid="uid://8636433qp20w" path="res://entities/shared/special_objects/device_state.gd" id="2_qmwuk"]
-[ext_resource type="Resource" uid="uid://d3ehj8go1sp6o" path="res://assets/resources/light_conditions/only_night.tres" id="2_tjwpt"]
 [ext_resource type="Script" uid="uid://dyfcg0hydxsh7" path="res://entities/shared/special_objects/state_watcher/area_state_watcher.gd" id="3_4h12r"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_8rpam"]
@@ -49,97 +48,48 @@ transitions = ["door_open", "door_close", SubResource("AnimationNodeStateMachine
 
 [node name="Lights" type="Node3D" parent="." unique_id=742170575]
 
-[node name="FrontLeft" type="AreaLight3D" parent="Lights" unique_id=1970160782]
+[node name="FrontLeft" parent="Lights" unique_id=515966511 instance=ExtResource("1_ujx62")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0306078, 0.26531225, -0.46235037)
-light_color = Color(0.813882, 0.49069172, 1.92523e-07, 1)
-light_energy = 1.442
-light_volumetric_fog_energy = 1.591
-area_size = Vector2(0.24680758, 0.21796954)
-script = ExtResource("1_tjwpt")
-light_condition = ExtResource("2_tjwpt")
-metadata/_custom_type_script = "uid://ckaqcyj8scgrl"
 
-[node name="FrontRight" type="AreaLight3D" parent="Lights" unique_id=1839932592]
+[node name="FrontRight" parent="Lights" unique_id=932859113 instance=ExtResource("1_ujx62")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28148663, 0.26531225, -0.46235037)
-light_color = Color(0.813882, 0.49069172, 1.92523e-07, 1)
-light_energy = 1.442
-light_volumetric_fog_energy = 1.591
-area_size = Vector2(0.24680758, 0.21796954)
-script = ExtResource("1_tjwpt")
-light_condition = ExtResource("2_tjwpt")
-metadata/_custom_type_script = "uid://ckaqcyj8scgrl"
 
-[node name="FrontUp" type="AreaLight3D" parent="Lights" unique_id=1602871402]
+[node name="FrontUp" parent="Lights" unique_id=578343329 instance=ExtResource("1_ujx62")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34266192, 1.0468271, -0.46235037)
-light_color = Color(0.813882, 0.49069172, 1.92523e-07, 1)
-light_energy = 1.442
-light_volumetric_fog_energy = 1.591
-area_size = Vector2(0.24680758, 0.15218925)
-script = ExtResource("1_tjwpt")
-light_condition = ExtResource("2_tjwpt")
-metadata/_custom_type_script = "uid://ckaqcyj8scgrl"
 
-[node name="LeftSide1" type="AreaLight3D" parent="Lights" unique_id=2019808576]
-transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 1.8980603, 0.26531225, 0.123031914)
-light_color = Color(0.813882, 0.49069172, 1.92523e-07, 1)
-light_energy = 1.442
-light_volumetric_fog_energy = 1.591
-area_size = Vector2(0.24680758, 0.21796954)
-script = ExtResource("1_tjwpt")
-light_condition = ExtResource("2_tjwpt")
-metadata/_custom_type_script = "uid://ckaqcyj8scgrl"
+[node name="LeftSide1" parent="Lights" unique_id=857502118 instance=ExtResource("1_ujx62")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.8980603, 0.26531225, 0.123031914)
 
-[node name="LeftSide2" type="AreaLight3D" parent="Lights" unique_id=748143129]
-transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 1.8980603, 0.26531225, 1.0631449)
-light_color = Color(0.813882, 0.49069172, 1.92523e-07, 1)
-light_energy = 1.442
-light_volumetric_fog_energy = 1.591
-area_size = Vector2(0.24680758, 0.21796954)
-script = ExtResource("1_tjwpt")
-light_condition = ExtResource("2_tjwpt")
-metadata/_custom_type_script = "uid://ckaqcyj8scgrl"
+[node name="LeftSide2" parent="Lights" unique_id=1118269823 instance=ExtResource("1_ujx62")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.8980603, 0.26531225, 1.0631449)
 
-[node name="RightSide1" type="AreaLight3D" parent="Lights" unique_id=1860132886]
+[node name="RightSide1" parent="Lights" unique_id=1538409420 instance=ExtResource("1_ujx62")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.2696307, 0.26531225, 0.12592512)
-light_color = Color(0.813882, 0.49069172, 1.92523e-07, 1)
-light_energy = 1.442
-light_volumetric_fog_energy = 1.591
-area_size = Vector2(0.24680758, 0.21796954)
-script = ExtResource("1_tjwpt")
-light_condition = ExtResource("2_tjwpt")
-metadata/_custom_type_script = "uid://ckaqcyj8scgrl"
 
-[node name="RightSide2" type="AreaLight3D" parent="Lights" unique_id=1757807383]
+[node name="RightSide2" parent="Lights" unique_id=484813996 instance=ExtResource("1_ujx62")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.2696307, 0.26531225, 1.0660381)
-light_color = Color(0.813882, 0.49069172, 1.92523e-07, 1)
-light_energy = 1.442
-light_volumetric_fog_energy = 1.591
-area_size = Vector2(0.24680758, 0.21796954)
-script = ExtResource("1_tjwpt")
-light_condition = ExtResource("2_tjwpt")
-metadata/_custom_type_script = "uid://ckaqcyj8scgrl"
 
 [node name="house_asset" parent="." unique_id=1423029766 instance=ExtResource("1_eqjm4")]
 
-[node name="glass" parent="house_asset/root/windows/window1/inside" parent_id_path=PackedInt32Array(1423029766, 2068189618) index="0" unique_id=669448478]
+[node name="glass" parent="house_asset/root/windows/window1/inside" parent_id_path=PackedInt32Array(1423029766, 314276153) index="0" unique_id=454791336]
 surface_material_override/0 = ExtResource("2_4h12r")
 
-[node name="glass2" parent="house_asset/root/windows/window2/inside2" parent_id_path=PackedInt32Array(1423029766, 2130743914) index="0" unique_id=976598982]
+[node name="glass2" parent="house_asset/root/windows/window2/inside2" parent_id_path=PackedInt32Array(1423029766, 549498213) index="0" unique_id=120851421]
 surface_material_override/0 = ExtResource("2_4h12r")
 
-[node name="glass3" parent="house_asset/root/windows/window3/inside3" parent_id_path=PackedInt32Array(1423029766, 805144974) index="0" unique_id=1408555385]
+[node name="glass3" parent="house_asset/root/windows/window3/inside3" parent_id_path=PackedInt32Array(1423029766, 395894043) index="0" unique_id=8066329]
 surface_material_override/0 = ExtResource("2_4h12r")
 
-[node name="glass4" parent="house_asset/root/windows/window4/inside4" parent_id_path=PackedInt32Array(1423029766, 1235694738) index="0" unique_id=721320836]
+[node name="glass4" parent="house_asset/root/windows/window4/inside4" parent_id_path=PackedInt32Array(1423029766, 376362320) index="0" unique_id=1782248265]
 surface_material_override/0 = ExtResource("2_4h12r")
 
-[node name="glass5" parent="house_asset/root/windows/window5/inside5" parent_id_path=PackedInt32Array(1423029766, 1000188215) index="0" unique_id=713210843]
+[node name="glass5" parent="house_asset/root/windows/window5/inside5" parent_id_path=PackedInt32Array(1423029766, 1524242955) index="0" unique_id=1709429101]
 surface_material_override/0 = ExtResource("2_4h12r")
 
-[node name="glass6" parent="house_asset/root/windows/window6/inside6" parent_id_path=PackedInt32Array(1423029766, 1656840407) index="0" unique_id=1234454454]
+[node name="glass6" parent="house_asset/root/windows/window6/inside6" parent_id_path=PackedInt32Array(1423029766, 372553001) index="0" unique_id=631446407]
 surface_material_override/0 = ExtResource("2_4h12r")
 
-[node name="glass7" parent="house_asset/root/windows/window7/inside7" parent_id_path=PackedInt32Array(1423029766, 1167020572) index="0" unique_id=2031578434]
+[node name="glass7" parent="house_asset/root/windows/window7/inside7" parent_id_path=PackedInt32Array(1423029766, 1881245531) index="0" unique_id=468330902]
 surface_material_override/0 = ExtResource("2_4h12r")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1498222139]

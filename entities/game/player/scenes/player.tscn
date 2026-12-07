@@ -5,8 +5,11 @@
 [ext_resource type="Script" uid="uid://dqarlxcn5em3h" path="res://entities/game/camera/scripts/moveable_camera.gd" id="3_65c4w"]
 [ext_resource type="Script" uid="uid://d14kb8oyclh0m" path="res://entities/shared/special_objects/camera_facing_sprite.gd" id="3_wvloa"]
 [ext_resource type="AudioStream" uid="uid://3vani0rvsqw5" path="res://assets/audio/effects/kenney_nl/footstep09.ogg" id="4_b2jui"]
-[ext_resource type="Script" uid="uid://bvfx31as3cxbp" path="res://entities/shared/special_objects/condition_controlled_lights/condition_controlled_spot_light.gd" id="5_qt3jn"]
 [ext_resource type="Resource" uid="uid://d3ehj8go1sp6o" path="res://assets/resources/light_conditions/only_night.tres" id="6_qt3jn"]
+[ext_resource type="Script" uid="uid://bo4k4o0gsy33n" path="res://entities/shared/components/light_controller_component.gd" id="7_arddt"]
+[ext_resource type="Script" uid="uid://bgtk22an02ek4" path="res://entities/shared/custom_resources/light_transition/instant_transition.gd" id="8_on13e"]
+[ext_resource type="Script" uid="uid://cypjbj46dbky5" path="res://entities/shared/components/state_toggle_component.gd" id="9_n82pc"]
+[ext_resource type="Script" uid="uid://08yjrlp5xd67" path="res://entities/shared/components/light_component.gd" id="10_l8fxl"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8rpam"]
 size = Vector3(0.15, 0.25, 0.15)
@@ -122,6 +125,10 @@ states/walk/node = SubResource("AnimationNodeAnimation_b2jui")
 states/walk/position = Vector2(366, 190)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_b2jui"), "idle", "walk", SubResource("AnimationNodeStateMachineTransition_vl0wi"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_wvloa")]
 
+[sub_resource type="Resource" id="Resource_nin63"]
+script = ExtResource("8_on13e")
+metadata/_custom_type_script = "uid://bgtk22an02ek4"
+
 [node name="Player" type="CharacterBody3D" unique_id=1490817954]
 script = ExtResource("1_4xtdw")
 metadata/_custom_type_script = "uid://0vajnty1qsi4"
@@ -156,7 +163,7 @@ anim_player = NodePath("../AnimationPlayer")
 [node name="CameraPivot" type="Node3D" parent="." unique_id=504232675]
 unique_name_in_owner = true
 
-[node name="SpotLight3D" type="SpotLight3D" parent="CameraPivot" unique_id=1522340381]
+[node name="SpotLight3D" type="SpotLight3D" parent="CameraPivot" unique_id=968965990]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11703546, 0)
 light_color = Color(0.7336883, 0.52848685, 0.010816905, 1)
 light_energy = 1.224
@@ -165,9 +172,26 @@ light_size = 0.5
 light_specular = 1.0
 shadow_bias = 0.1
 spot_angle = 17.371983
-script = ExtResource("5_qt3jn")
+
+[node name="LightControllerComponent2" type="Node" parent="CameraPivot/SpotLight3D" unique_id=1621670581 node_paths=PackedStringArray("state_component", "light_component")]
+script = ExtResource("7_arddt")
+state_component = NodePath("StateToggleComponent")
+light_component = NodePath("LightComponent")
 light_condition = ExtResource("6_qt3jn")
-metadata/_custom_type_script = "uid://bvfx31as3cxbp"
+light_transition = SubResource("Resource_nin63")
+metadata/_custom_type_script = "uid://bo4k4o0gsy33n"
+
+[node name="StateToggleComponent" type="Node" parent="CameraPivot/SpotLight3D/LightControllerComponent2" unique_id=1992697000]
+script = ExtResource("9_n82pc")
+metadata/_custom_type_script = "uid://cypjbj46dbky5"
+
+[node name="LightComponent" type="Node" parent="CameraPivot/SpotLight3D/LightControllerComponent2" unique_id=1143992770 node_paths=PackedStringArray("controlled_light")]
+script = ExtResource("10_l8fxl")
+controlled_light = NodePath("../..")
+base_energy = 1.224
+light_color = Color(0.7336883, 0.52848685, 0.010816905, 1)
+fog_energy = 1.629
+metadata/_custom_type_script = "uid://08yjrlp5xd67"
 
 [node name="CameraStick" type="Node3D" parent="CameraPivot" unique_id=763818205]
 transform = Transform3D(1, 0, 0, 0, 0.7071067, 0.7071067, 0, -0.7071067, 0.7071067, 0, 2, 2.022368)

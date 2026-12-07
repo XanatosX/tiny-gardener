@@ -1,28 +1,62 @@
 [gd_scene format=3 uid="uid://drx266d647414"]
 
 [ext_resource type="PackedScene" uid="uid://cwb6h38wlda4p" path="res://assets/objects/streets/street_light/europen_street_light.gltf" id="1_h1u6a"]
-[ext_resource type="Script" uid="uid://bvfx31as3cxbp" path="res://entities/shared/special_objects/condition_controlled_lights/condition_controlled_spot_light.gd" id="2_mpyoo"]
 [ext_resource type="Resource" uid="uid://d3ehj8go1sp6o" path="res://assets/resources/light_conditions/only_night.tres" id="3_1n588"]
-[ext_resource type="Script" uid="uid://cgol53fj4gq1j" path="res://entities/shared/custom_resources/light_state_modifier/randomized_on_off_modifier.gd" id="4_cdqch"]
+[ext_resource type="Script" uid="uid://bo4k4o0gsy33n" path="res://entities/shared/components/light_controller_component.gd" id="5_7gxrn"]
+[ext_resource type="Script" uid="uid://cypjbj46dbky5" path="res://entities/shared/components/state_toggle_component.gd" id="5_m6k26"]
+[ext_resource type="Script" uid="uid://08yjrlp5xd67" path="res://entities/shared/components/light_component.gd" id="6_bl74j"]
+[ext_resource type="Script" uid="uid://csqjwn8xpw1t8" path="res://entities/shared/custom_resources/light_transition/random_on_off.gd" id="7_ccbc3"]
+[ext_resource type="Script" uid="uid://2wssoaniln7n" path="res://entities/shared/custom_resources/light_effect/light_effect.gd" id="8_uu5a5"]
+[ext_resource type="Script" uid="uid://cscae7fquiph2" path="res://entities/shared/custom_resources/light_effect/broken_flickering_light.gd" id="9_sjyju"]
+[ext_resource type="Script" uid="uid://ccdrgekvhxn62" path="res://entities/shared/custom_resources/light_effect/random_effect.gd" id="10_ssu27"]
 
-[sub_resource type="Resource" id="Resource_1n588"]
-script = ExtResource("4_cdqch")
-min_on_off_state_randomizer = 0.5
-max_on_off_state_randomizer = 2.0
-metadata/_custom_type_script = "uid://cgol53fj4gq1j"
+[sub_resource type="Resource" id="Resource_ptro0"]
+script = ExtResource("7_ccbc3")
+min_on_off_state_randomizer = 0.18
+max_on_off_state_randomizer = 1.05
+metadata/_custom_type_script = "uid://csqjwn8xpw1t8"
+
+[sub_resource type="Resource" id="Resource_u8dnb"]
+script = ExtResource("9_sjyju")
+metadata/_custom_type_script = "uid://cscae7fquiph2"
+
+[sub_resource type="Resource" id="Resource_i52fv"]
+script = ExtResource("10_ssu27")
+effects = Array[ExtResource("8_uu5a5")]([SubResource("Resource_u8dnb")])
+random_probability = 0.05
+metadata/_custom_type_script = "uid://ccdrgekvhxn62"
 
 [node name="StreetLantern" type="Node3D" unique_id=1696164621]
 
 [node name="Lantern" parent="." unique_id=796015042 instance=ExtResource("1_h1u6a")]
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Lantern" unique_id=104289977]
+[node name="SpotLight3D" type="SpotLight3D" parent="Lantern" unique_id=653597156]
 transform = Transform3D(1, 0, 0, 0, -0.21729796, 0.97610533, 0, -0.97610533, -0.21729796, 0, 0.8854416, 0.047802538)
 light_color = Color(0.77162385, 0.82454467, 0.99999815, 1)
-light_energy = 1.658
-light_volumetric_fog_energy = 1.584
+light_energy = 1.675
+light_volumetric_fog_energy = 1.6
 distance_fade_enabled = true
 spot_range = 5.5
-script = ExtResource("2_mpyoo")
+
+[node name="LightControllerComponent" type="Node" parent="." unique_id=279370261 node_paths=PackedStringArray("state_component", "light_component")]
+script = ExtResource("5_7gxrn")
+state_component = NodePath("StateToggleComponent")
+light_component = NodePath("LightComponent")
 light_condition = ExtResource("3_1n588")
-light_modifier = SubResource("Resource_1n588")
-metadata/_custom_type_script = "uid://bvfx31as3cxbp"
+light_transition = SubResource("Resource_ptro0")
+light_effect = SubResource("Resource_i52fv")
+metadata/_custom_type_script = "uid://bo4k4o0gsy33n"
+
+[node name="StateToggleComponent" type="Node" parent="LightControllerComponent" unique_id=752810095]
+script = ExtResource("5_m6k26")
+enabled = true
+metadata/_custom_type_script = "uid://cypjbj46dbky5"
+
+[node name="LightComponent" type="Node" parent="LightControllerComponent" unique_id=255118155 node_paths=PackedStringArray("controlled_light")]
+script = ExtResource("6_bl74j")
+controlled_light = NodePath("../../Lantern/SpotLight3D")
+base_energy = 1.675
+light_color = Color(0.77162385, 0.82454467, 0.99999815, 1)
+fog_energy = 1.6
+spot_range = 5.5
+metadata/_custom_type_script = "uid://08yjrlp5xd67"

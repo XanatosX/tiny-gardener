@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cncidps3mj2jb"]
+
+[ext_resource type="Resource" uid="uid://d3ehj8go1sp6o" path="res://assets/resources/light_conditions/only_night.tres" id="2_mj5tf"]
+[ext_resource type="Script" uid="uid://bo4k4o0gsy33n" path="res://entities/shared/components/light_controller_component.gd" id="3_asbbo"]
+[ext_resource type="Script" uid="uid://bgtk22an02ek4" path="res://entities/shared/custom_resources/light_transition/instant_transition.gd" id="4_ojoho"]
+[ext_resource type="Script" uid="uid://cypjbj46dbky5" path="res://entities/shared/components/state_toggle_component.gd" id="5_m4wf0"]
+[ext_resource type="Script" uid="uid://08yjrlp5xd67" path="res://entities/shared/components/light_component.gd" id="6_u4u6v"]
+
+[sub_resource type="Resource" id="Resource_jea33"]
+script = ExtResource("4_ojoho")
+metadata/_custom_type_script = "uid://bgtk22an02ek4"
+
+[node name="FrontLeft" type="AreaLight3D" unique_id=1845492568]
+light_color = Color(0.813882, 0.49069172, 1.92523e-07, 1)
+light_energy = 1.442
+light_volumetric_fog_energy = 1.591
+area_size = Vector2(0.24680758, 0.21796954)
+
+[node name="LightControllerComponent" type="Node" parent="." unique_id=1694528596 node_paths=PackedStringArray("state_component", "light_component")]
+script = ExtResource("3_asbbo")
+state_component = NodePath("StateToggleComponent")
+light_component = NodePath("LightComponent")
+light_condition = ExtResource("2_mj5tf")
+light_transition = SubResource("Resource_jea33")
+metadata/_custom_type_script = "uid://bo4k4o0gsy33n"
+
+[node name="StateToggleComponent" type="Node" parent="LightControllerComponent" unique_id=740946764]
+script = ExtResource("5_m4wf0")
+metadata/_custom_type_script = "uid://cypjbj46dbky5"
+
+[node name="LightComponent" type="Node" parent="LightControllerComponent" unique_id=1848733294 node_paths=PackedStringArray("controlled_light")]
+script = ExtResource("6_u4u6v")
+controlled_light = NodePath("../..")
+base_energy = 1.442
+light_color = Color(0.813882, 0.49069172, 1.92523e-07, 1)
+fog_energy = 1.591
+spot_range = 5.0
+metadata/_custom_type_script = "uid://08yjrlp5xd67"

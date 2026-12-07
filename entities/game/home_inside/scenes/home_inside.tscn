@@ -7,9 +7,12 @@
 [ext_resource type="PackedScene" uid="uid://ctoifvq747g4y" path="res://assets/objects/bed/bed.gltf" id="3_gkfgb"]
 [ext_resource type="PackedScene" uid="uid://bcr07j0nab515" path="res://assets/objects/glass/glass.gltf" id="3_mlqlh"]
 [ext_resource type="PackedScene" uid="uid://cswt5jtfknkh" path="res://assets/objects/room_devider/scenes/high_devider.tscn" id="4_s671j"]
-[ext_resource type="Script" uid="uid://koykwrgjwx1i" path="res://entities/shared/special_objects/condition_controlled_lights/condition_controlled_omni_light.gd" id="6_bifp6"]
+[ext_resource type="Script" uid="uid://bo4k4o0gsy33n" path="res://entities/shared/components/light_controller_component.gd" id="7_xxhix"]
+[ext_resource type="Script" uid="uid://cypjbj46dbky5" path="res://entities/shared/components/state_toggle_component.gd" id="8_74knw"]
 [ext_resource type="Resource" uid="uid://d3ehj8go1sp6o" path="res://assets/resources/light_conditions/only_night.tres" id="8_o7el5"]
+[ext_resource type="Script" uid="uid://bgtk22an02ek4" path="res://entities/shared/custom_resources/light_transition/instant_transition.gd" id="9_74knw"]
 [ext_resource type="PackedScene" uid="uid://4o20qp4xy3iu" path="res://entities/game/display_plant_pot/scenes/display_plant_pot.tscn" id="9_108mt"]
+[ext_resource type="Script" uid="uid://08yjrlp5xd67" path="res://entities/shared/components/light_component.gd" id="9_xqf5o"]
 [ext_resource type="PackedScene" uid="uid://di70prv3onnf2" path="res://assets/objects/desk/scenes/large_desk.tscn" id="10_kfafr"]
 [ext_resource type="Resource" uid="uid://byh7k8wqcimfe" path="res://assets/resources/display_plants/rose_display_plant.tres" id="10_q38k3"]
 [ext_resource type="PackedScene" uid="uid://bfqql00v26xjj" path="res://assets/objects/plate/plate.gltf" id="11_kfafr"]
@@ -39,6 +42,14 @@
 [ext_resource type="Script" uid="uid://wvp4yicr5p4y" path="res://entities/shared/custom_resources/visible_condition/always_visible.gd" id="37_l4rsb"]
 [ext_resource type="Resource" uid="uid://cg8uxmcnkuvr0" path="res://assets/resources/items/collectibles/book_the_enchanted_animal_forest.tres" id="38_hipen"]
 [ext_resource type="PackedScene" uid="uid://n6cx7wp07j0m" path="res://assets/objects/book_the_enchanted_forest/book_enchanted_forest.gltf" id="43_74wsc"]
+
+[sub_resource type="Resource" id="Resource_xxhix"]
+script = ExtResource("9_74knw")
+metadata/_custom_type_script = "uid://bgtk22an02ek4"
+
+[sub_resource type="Resource" id="Resource_xqf5o"]
+script = ExtResource("9_74knw")
+metadata/_custom_type_script = "uid://bgtk22an02ek4"
 
 [sub_resource type="BoxMesh" id="BoxMesh_8rpam"]
 size = Vector3(0.2, 0.4, 3)
@@ -176,25 +187,57 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.2
 
 [node name="Lights" type="Node3D" parent="Interior" unique_id=626440706]
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Interior/Lights" unique_id=1738002493]
+[node name="OmniLight3D" type="OmniLight3D" parent="Interior/Lights" unique_id=1373099199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7003322, 0.5749348, -0.13400269)
 light_color = Color(0.7019608, 0.5568628, 0.13725491, 1)
-light_energy = 1.814
+light_energy = 1.815
 shadow_enabled = true
 omni_range = 2.8819711
-script = ExtResource("6_bifp6")
-light_condition = ExtResource("8_o7el5")
-metadata/_custom_type_script = "uid://koykwrgjwx1i"
 
-[node name="NightLight" type="OmniLight3D" parent="Interior/Lights" unique_id=223571010]
+[node name="LightControllerComponent" type="Node" parent="Interior/Lights/OmniLight3D" unique_id=1104899428 node_paths=PackedStringArray("state_component", "light_component")]
+script = ExtResource("7_xxhix")
+state_component = NodePath("StateToggleComponent")
+light_component = NodePath("LightComponent")
+light_condition = ExtResource("8_o7el5")
+light_transition = SubResource("Resource_xxhix")
+metadata/_custom_type_script = "uid://bo4k4o0gsy33n"
+
+[node name="StateToggleComponent" type="Node" parent="Interior/Lights/OmniLight3D/LightControllerComponent" unique_id=1861775011]
+script = ExtResource("8_74knw")
+metadata/_custom_type_script = "uid://cypjbj46dbky5"
+
+[node name="LightComponent" type="Node" parent="Interior/Lights/OmniLight3D/LightControllerComponent" unique_id=1933983014 node_paths=PackedStringArray("controlled_light")]
+script = ExtResource("9_xqf5o")
+controlled_light = NodePath("../..")
+base_energy = 1.815
+light_color = Color(0.7019608, 0.5568628, 0.13725491, 1)
+metadata/_custom_type_script = "uid://08yjrlp5xd67"
+
+[node name="NightLight" type="OmniLight3D" parent="Interior/Lights" unique_id=697801077]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73530865, 0.2581227, 1.386248)
 light_color = Color(0.702874, 0.55627537, 0.13905394, 1)
 light_energy = 0.322
 shadow_enabled = true
 omni_range = 0.53010595
-script = ExtResource("6_bifp6")
+
+[node name="LightControllerComponent2" type="Node" parent="Interior/Lights/NightLight" unique_id=1838266520 node_paths=PackedStringArray("state_component", "light_component")]
+script = ExtResource("7_xxhix")
+state_component = NodePath("StateToggleComponent")
+light_component = NodePath("LightComponent")
 light_condition = ExtResource("8_o7el5")
-metadata/_custom_type_script = "uid://koykwrgjwx1i"
+light_transition = SubResource("Resource_xqf5o")
+metadata/_custom_type_script = "uid://bo4k4o0gsy33n"
+
+[node name="StateToggleComponent" type="Node" parent="Interior/Lights/NightLight/LightControllerComponent2" unique_id=1071573563]
+script = ExtResource("8_74knw")
+metadata/_custom_type_script = "uid://cypjbj46dbky5"
+
+[node name="LightComponent" type="Node" parent="Interior/Lights/NightLight/LightControllerComponent2" unique_id=762228963 node_paths=PackedStringArray("controlled_light")]
+script = ExtResource("9_xqf5o")
+controlled_light = NodePath("")
+base_energy = 0.322
+light_color = Color(0.702874, 0.55627537, 0.13905394, 1)
+metadata/_custom_type_script = "uid://08yjrlp5xd67"
 
 [node name="Plants" type="Node3D" parent="Interior" unique_id=52894599]
 

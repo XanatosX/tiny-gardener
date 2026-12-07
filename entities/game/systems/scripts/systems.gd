@@ -4,7 +4,6 @@ signal system_registered(name: String, system: System)
 
 var _systems: Dictionary[String, System]
 
-
 func _enter_tree() -> void:
 	get_tree().node_added.connect(_node_added)
 
@@ -35,6 +34,7 @@ func register_system(system_name: String, system: System) -> bool:
 		return false
 	if system == null:
 		return false
+	system.initialize(self)
 	inject_into_system(system)
 	print_debug("%s registered" % system_name)
 	

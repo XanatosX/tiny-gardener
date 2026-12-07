@@ -41,6 +41,7 @@
 [ext_resource type="Resource" uid="uid://bnqh502thqffi" path="res://assets/resources/upgrade/category/nutrition_stat_modification_category.tres" id="28_8tuvm"]
 [ext_resource type="PackedScene" uid="uid://bbo7phjy2tcuc" path="res://assets/objects/streets/city_street_europe_flat_walkway/city_street_europe_flat_walkway.gltf" id="28_e73wn"]
 [ext_resource type="Resource" uid="uid://gbrsdj00i4td" path="res://assets/resources/upgrade/category/water_stat_modification_category.tres" id="29_8dg6m"]
+[ext_resource type="Script" uid="uid://d0ruylhq2rnxm" path="res://entities/game/systems/scripts/light_system.gd" id="30_8tuvm"]
 [ext_resource type="Script" uid="uid://2udybjys5ehv" path="res://entities/game/street_lantern/scripts/lantern_generator.gd" id="30_ky8g2"]
 [ext_resource type="PackedScene" uid="uid://btvwb20g08py5" path="res://entities/game/street_lantern/scenes/street_double_lantern.tscn" id="31_lxnwm"]
 [ext_resource type="PackedScene" uid="uid://dctqy6sds8cd5" path="res://assets/objects/streets/city_street_speed_sign/european_speed_sign.gltf" id="32_d0hkx"]
@@ -184,6 +185,10 @@ auto_nutrition_category = ExtResource("27_opoek")
 nutrition_category = ExtResource("28_8tuvm")
 water_category = ExtResource("29_8dg6m")
 metadata/_custom_type_script = "uid://bekomcxkybnnr"
+
+[node name="LightSystem" type="Node" parent="Systems" unique_id=1349926788]
+script = ExtResource("30_8tuvm")
+metadata/_custom_type_script = "uid://d0ruylhq2rnxm"
 
 [node name="PixellatedLevelContainer" type="SubViewportContainer" parent="." unique_id=1601396261]
 anchors_preset = 15

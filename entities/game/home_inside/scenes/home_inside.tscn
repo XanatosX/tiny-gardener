@@ -28,6 +28,7 @@
 [ext_resource type="Resource" uid="uid://c0xbiw0gabivw" path="res://assets/resources/items/water_cans/old_water_can.tres" id="18_ieibp"]
 [ext_resource type="Resource" uid="uid://br4www5wo4pr2" path="res://assets/resources/situations/shop_missing_water_can.tres" id="18_jh1e6"]
 [ext_resource type="Script" uid="uid://cbljygcqcts88" path="res://entities/game/situation_trigger/scripts/validation/multi_step_validation.gd" id="19_cd680"]
+[ext_resource type="Script" uid="uid://b73fg87jtd4bf" path="res://entities/shared/custom_resources/visible_condition/item_is_known.gd" id="19_ij8ff"]
 [ext_resource type="Script" uid="uid://1kthfg4vkhb8" path="res://entities/game/situation_trigger/scripts/situation_validation.gd" id="20_jg6ut"]
 [ext_resource type="Script" uid="uid://rw5rypltirio" path="res://entities/game/situation_trigger/scripts/inventory_updated_trigger.gd" id="22_ayj7f"]
 [ext_resource type="Script" uid="uid://c4gn5psacn0d3" path="res://entities/shared/custom_resources/waypoints/waypoint.gd" id="22_jg6ut"]
@@ -94,6 +95,10 @@ size = Vector3(0.2, 0.4, 0.44067383)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xqf5o"]
 size = Vector3(0.2, 0.4, 0.43914795)
+
+[sub_resource type="Resource" id="Resource_7til2"]
+script = ExtResource("19_ij8ff")
+metadata/_custom_type_script = "uid://b73fg87jtd4bf"
 
 [sub_resource type="Resource" id="Resource_qqe5y"]
 script = ExtResource("17_ieibp")
@@ -403,6 +408,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.58
 
 [node name="Ninja" parent="ShopTrigger" unique_id=2004724954 instance=ExtResource("32_e0wpq")]
 transform = Transform3D(0.77778846, 0, 0.62852615, 0, 1, 0, -0.62852615, 0, 0.77778846, 0.65413463, 0.15645547, 0.5895711)
+visibility_condition = SubResource("Resource_7til2")
 item_data = ExtResource("35_jsjmd")
 item_representation = ExtResource("36_7scxs")
 

@@ -39,8 +39,6 @@ func get_valid_updates_for_shop() -> Array[UpgradeItem]:
 				requirements_valid = false
 				break
 		if upgrade.has_max_amount:
-			if _inject_game_data_system.get_item_count(upgrade) > 0:
-				print(upgrade)
 			if _inject_game_data_system.get_item_count(upgrade) >= upgrade.maximal_buyable_amount:
 				requirements_valid = false
 		if requirements_valid:

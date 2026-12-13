@@ -2,6 +2,12 @@
 
 [ext_resource type="Script" uid="uid://tyr0r7dbybnw" path="res://entities/game/display_plant_pot/scripts/display_plant_pot.gd" id="1_751vv"]
 [ext_resource type="PackedScene" uid="uid://do2pswcxxun7x" path="res://assets/objects/plant_pot/plant_pot.gltf" id="1_keuaq"]
+[ext_resource type="Script" uid="uid://bqt68ahr1bb5o" path="res://entities/shared/custom_resources/sun_light_sprite/sun_light_sprite.gd" id="3_i8wjt"]
+[ext_resource type="Script" uid="uid://nd0cgwox3ilr" path="res://entities/shared/components/day_night/local_light_component.gd" id="4_jq1nr"]
+[ext_resource type="Script" uid="uid://40gao2bmkkln" path="res://entities/shared/components/day_night/sun_light_component.gd" id="5_mf06j"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8rpam"]
+size = Vector3(0.21875, 0.55029297, 0.19433594)
 
 [node name="DisplayPlantPot" type="Node3D" unique_id=298852348]
 script = ExtResource("1_751vv")
@@ -9,8 +15,31 @@ metadata/_custom_type_script = "uid://tyr0r7dbybnw"
 
 [node name="PlantPot" parent="." unique_id=2016937451 instance=ExtResource("1_keuaq")]
 
-[node name="Plant" type="Sprite3D" parent="." unique_id=224070242]
+[node name="Plant" type="Sprite3D" parent="." unique_id=1163838798 node_paths=PackedStringArray("global_light_component", "local_light_component")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30416235, 0)
 billboard = 2
 texture_filter = 0
+script = ExtResource("3_i8wjt")
+adaption_speed = 10.0
+min_energy = 0.6
+global_light_component = NodePath("SunLightComponent")
+local_light_component = NodePath("../Area3D/LocalLightComponent")
+face_y = true
+metadata/_custom_type_script = "uid://bqt68ahr1bb5o"
+
+[node name="SunLightComponent" type="Node" parent="Plant" unique_id=210229327]
+script = ExtResource("5_mf06j")
+metadata/_custom_type_script = "uid://40gao2bmkkln"
+
+[node name="Area3D" type="Area3D" parent="." unique_id=637944352]
+collision_layer = 536870912
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1471499923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00390625, 0.25561523, 0.0043945313)
+shape = SubResource("BoxShape3D_8rpam")
+
+[node name="LocalLightComponent" type="Node" parent="Area3D" unique_id=1158312920]
+script = ExtResource("4_jq1nr")
+metadata/_custom_type_script = "uid://nd0cgwox3ilr"

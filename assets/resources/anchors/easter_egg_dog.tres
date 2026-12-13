@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Anchor" format=3 uid="uid://bajwuuyk6wexw"]
+
+[ext_resource type="Script" uid="uid://coit2b15aqg3d" path="res://entities/shared/custom_resources/anchor/anchor.gd" id="1_4ujqy"]
+
+[resource]
+script = ExtResource("1_4ujqy")
+metadata/_custom_type_script = "uid://coit2b15aqg3d"

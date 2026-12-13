@@ -4,7 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://d3cjbkemeyh6v" path="res://assets/objects/flower_pot/flower_pot.gltf" id="1_bmjx6"]
 [ext_resource type="Script" uid="uid://cfa0u35jbiot0" path="res://entities/game/plant_pot/scripts/warnings_symbols.gd" id="4_0lq5y"]
 [ext_resource type="Script" uid="uid://ccy5i5jbx0c1o" path="res://entities/game/plant_pot/scripts/plant_sprite.gd" id="4_mvb64"]
+[ext_resource type="Script" uid="uid://40gao2bmkkln" path="res://entities/shared/components/day_night/sun_light_component.gd" id="4_um627"]
 [ext_resource type="Texture2D" uid="uid://cw07gr7nk1h8l" path="res://assets/atlas/icons/nutrition_icon.tres" id="5_0lq5y"]
+[ext_resource type="Script" uid="uid://nd0cgwox3ilr" path="res://entities/shared/components/day_night/local_light_component.gd" id="5_7e8qe"]
 [ext_resource type="Texture2D" uid="uid://bg2ubgonp2gq2" path="res://assets/atlas/icons/water_icon.tres" id="5_ut6q3"]
 [ext_resource type="Script" uid="uid://dkpt3k8dkvmj3" path="res://entities/shared/object_interaction/object_interaction.gd" id="6_mvb64"]
 [ext_resource type="Script" uid="uid://bljiw324g4gpj" path="res://entities/game/plant_pot/scripts/warning_symbol.gd" id="6_ut6q3"]
@@ -37,13 +39,21 @@ metadata/_custom_type_script = "uid://dgfm2ekta4c28"
 [node name="PlantSpawnNode" type="Node3D" parent="Node3D" unique_id=1035510863]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0.19835639, 0)
 
-[node name="PlantSprite" type="Sprite3D" parent="Node3D/PlantSpawnNode" unique_id=1890022377]
+[node name="PlantSprite" type="Sprite3D" parent="Node3D/PlantSpawnNode" unique_id=1890022377 node_paths=PackedStringArray("global_light_component", "local_light_component")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08233641, 0)
 gi_mode = 2
 billboard = 2
 texture_filter = 0
 script = ExtResource("4_mvb64")
+adaption_speed = 10.0
+min_energy = 0.4
+global_light_component = NodePath("SunLightComponent")
+local_light_component = NodePath("../../../InteractionArea/LocalLightComponent")
 metadata/_custom_type_script = "uid://ccy5i5jbx0c1o"
+
+[node name="SunLightComponent" type="Node" parent="Node3D/PlantSpawnNode/PlantSprite" unique_id=334853941]
+script = ExtResource("4_um627")
+metadata/_custom_type_script = "uid://40gao2bmkkln"
 
 [node name="WarningSymbols" type="Node3D" parent="Node3D" unique_id=1451193125 node_paths=PackedStringArray("pot_visuals", "water_component", "nutrition_component", "health_component")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9465332, 0)
@@ -76,11 +86,15 @@ metadata/_custom_type_script = "uid://bljiw324g4gpj"
 
 [node name="InteractionArea" type="Area3D" parent="." unique_id=729188876]
 unique_name_in_owner = true
-collision_layer = 0
+collision_layer = 536870912
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=1325988596]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 shape = SubResource("BoxShape3D_crh21")
+
+[node name="LocalLightComponent" type="Node" parent="InteractionArea" unique_id=2052940564]
+script = ExtResource("5_7e8qe")
+metadata/_custom_type_script = "uid://nd0cgwox3ilr"
 
 [node name="ObjectInteraction" type="Node" parent="." unique_id=1541138278 node_paths=PackedStringArray("controlled_entity", "interaction_area", "watched_components")]
 script = ExtResource("6_mvb64")

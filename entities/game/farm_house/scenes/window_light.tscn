@@ -4,11 +4,16 @@
 [ext_resource type="Script" uid="uid://bo4k4o0gsy33n" path="res://entities/shared/components/light_controller_component.gd" id="3_asbbo"]
 [ext_resource type="Script" uid="uid://bgtk22an02ek4" path="res://entities/shared/custom_resources/light_transition/instant_transition.gd" id="4_ojoho"]
 [ext_resource type="Script" uid="uid://cypjbj46dbky5" path="res://entities/shared/components/state_toggle_component.gd" id="5_m4wf0"]
+[ext_resource type="Script" uid="uid://br4pihmg15g1q" path="res://entities/shared/special_objects/local_light_area/local_light_area.gd" id="6_irfoc"]
 [ext_resource type="Script" uid="uid://08yjrlp5xd67" path="res://entities/shared/components/light_component.gd" id="6_u4u6v"]
+[ext_resource type="Script" uid="uid://nd0cgwox3ilr" path="res://entities/shared/components/day_night/local_light_component.gd" id="7_mj5tf"]
 
 [sub_resource type="Resource" id="Resource_jea33"]
 script = ExtResource("4_ojoho")
 metadata/_custom_type_script = "uid://bgtk22an02ek4"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8rpam"]
+size = Vector3(2.003418, 0.2411499, 2.3891296)
 
 [node name="FrontLeft" type="AreaLight3D" unique_id=1845492568]
 light_color = Color(0.813882, 0.49069172, 1.92523e-07, 1)
@@ -36,3 +41,20 @@ light_color = Color(0.813882, 0.49069172, 1.92523e-07, 1)
 fog_energy = 1.591
 spot_range = 5.0
 metadata/_custom_type_script = "uid://08yjrlp5xd67"
+
+[node name="Area3D" type="Area3D" parent="." unique_id=692857445 node_paths=PackedStringArray("local_light", "state")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.005862005)
+script = ExtResource("6_irfoc")
+local_light = NodePath("LocalLightComponent")
+state = NodePath("../LightControllerComponent/StateToggleComponent")
+metadata/_custom_type_script = "uid://br4pihmg15g1q"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=790125772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00024414063, 3.0517578e-05, -1.2011547)
+shape = SubResource("BoxShape3D_8rpam")
+
+[node name="LocalLightComponent" type="Node" parent="Area3D" unique_id=425483277]
+script = ExtResource("7_mj5tf")
+light_energy = 0.8
+light_color = Color(0.813882, 0.49069172, 1.92523e-07, 1)
+metadata/_custom_type_script = "uid://nd0cgwox3ilr"

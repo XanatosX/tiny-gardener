@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://qunmu7smcsnu"]
+
+[ext_resource type="Texture2D" uid="uid://sd34v8648htf" path="res://assets/textures/xanatos/kylie.png" id="1_7ggk3"]
+[ext_resource type="Script" uid="uid://40gao2bmkkln" path="res://entities/shared/components/day_night/sun_light_component.gd" id="2_0413b"]
+[ext_resource type="Script" uid="uid://c3xwrijl78j71" path="res://entities/shared/components/spawning/movement_spawn_anchor_component.gd" id="2_smq5o"]
+[ext_resource type="Script" uid="uid://bqt68ahr1bb5o" path="res://entities/shared/custom_resources/sun_light_sprite/sun_light_sprite.gd" id="2_wacm2"]
+[ext_resource type="Resource" uid="uid://bajwuuyk6wexw" path="res://assets/resources/anchors/easter_egg_dog.tres" id="3_2hody"]
+[ext_resource type="Script" uid="uid://qlodgrr6dme2" path="res://entities/shared/components/spawning/anchored_component.gd" id="4_7ggk3"]
+[ext_resource type="Script" uid="uid://nd0cgwox3ilr" path="res://entities/shared/components/day_night/local_light_component.gd" id="4_khohb"]
+[ext_resource type="Script" uid="uid://coxf8xde5jfnu" path="res://entities/shared/components/sprite_move_camera_component.gd" id="5_5weys"]
+[ext_resource type="Script" uid="uid://be1htbi0k0w5b" path="res://entities/shared/components/ground_detector_component.gd" id="5_v0b7n"]
+[ext_resource type="Script" uid="uid://chqsm01w1a8qx" path="res://entities/shared/special_objects/extra_volume_audio_stream/extra_volume_audio_stream.gd" id="6_0413b"]
+[ext_resource type="Script" uid="uid://dkhqknosq87ne" path="res://entities/shared/components/footstep_component.gd" id="6_iia80"]
+
+[sub_resource type="Animation" id="Animation_7ggk3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_kcyng"]
+resource_name = "idle"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 2, 1]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FootstepComponent")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3, 0.6, 0.9, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"play_footstep"
+}, {
+"args": [],
+"method": &"play_footstep"
+}, {
+"args": [],
+"method": &"play_footstep"
+}, {
+"args": [],
+"method": &"play_footstep"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v0b7n"]
+_data = {
+&"RESET": SubResource("Animation_7ggk3"),
+&"idle": SubResource("Animation_kcyng")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7ggk3"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kcyng"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_crh21"]
+states/Start/position = Vector2(180, 146)
+states/idle/node = SubResource("AnimationNodeAnimation_7ggk3")
+states/idle/position = Vector2(380, 146)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_kcyng")]
+
+[node name="EasterEggDog" type="Node3D" unique_id=801725457]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1670146685 node_paths=PackedStringArray("global_light_component", "local_light_component")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08067369, 0)
+billboard = 2
+texture_filter = 0
+texture = ExtResource("1_7ggk3")
+hframes = 4
+script = ExtResource("2_wacm2")
+adaption_speed = 1.5
+global_light_component = NodePath("SunLightComponent")
+local_light_component = NodePath("LocalLightComponent")
+face_y = true
+metadata/_custom_type_script = "uid://bqt68ahr1bb5o"
+
+[node name="SunLightComponent" type="Node" parent="Sprite3D" unique_id=1408054287]
+script = ExtResource("2_0413b")
+metadata/_custom_type_script = "uid://40gao2bmkkln"
+
+[node name="LocalLightComponent" type="Node" parent="Sprite3D" unique_id=2066045844]
+script = ExtResource("4_khohb")
+metadata/_custom_type_script = "uid://nd0cgwox3ilr"
+
+[node name="SpriteMoveCameraComponent" type="Node" parent="Sprite3D" unique_id=1236317160 node_paths=PackedStringArray("sprite", "watched_target")]
+script = ExtResource("5_5weys")
+sprite = NodePath("..")
+watched_target = NodePath("../..")
+metadata/_custom_type_script = "uid://coxf8xde5jfnu"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=718207791]
+libraries/ = SubResource("AnimationLibrary_v0b7n")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=28344502]
+tree_root = SubResource("AnimationNodeStateMachine_crh21")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="MovementSpawnAnchorComponent" type="Node" parent="." unique_id=1639511661 node_paths=PackedStringArray("anchor_root")]
+script = ExtResource("2_smq5o")
+anchor_root = NodePath("..")
+anchor_configuration = ExtResource("3_2hody")
+metadata/_custom_type_script = "uid://c3xwrijl78j71"
+
+[node name="AnchoredComponent" type="Node" parent="." unique_id=360138538 node_paths=PackedStringArray("spawn_anchor_component")]
+script = ExtResource("4_7ggk3")
+spawn_anchor_component = NodePath("../MovementSpawnAnchorComponent")
+metadata/_custom_type_script = "uid://qlodgrr6dme2"
+
+[node name="GroundDetectorComponent" type="Node" parent="." unique_id=1859890627 node_paths=PackedStringArray("raycast")]
+script = ExtResource("5_v0b7n")
+raycast = NodePath("../RayCast3D")
+metadata/_custom_type_script = "uid://be1htbi0k0w5b"
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1110374085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.040474102, 0)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=595170097]
+max_distance = 3.0
+bus = &"sfx"
+script = ExtResource("6_0413b")
+volume_modifier = -50.0
+metadata/_custom_type_script = "uid://chqsm01w1a8qx"
+
+[node name="FootstepComponent" type="Node" parent="." unique_id=885846828]
+script = ExtResource("6_iia80")
+metadata/_custom_type_script = "uid://dkhqknosq87ne"
+
+[connection signal="anchor_done" from="AnchoredComponent" to="." method="queue_free"]
+[connection signal="change_parent" from="AnchoredComponent" to="." method="reparent"]
+[connection signal="no_anchor_found" from="AnchoredComponent" to="." method="queue_free"]
+[connection signal="floor_type_changed" from="GroundDetectorComponent" to="FootstepComponent" method="_on_floor_changed"]
+[connection signal="play_sound" from="FootstepComponent" to="AudioStreamPlayer3D" method="play_sound"]
+[connection signal="update_sound" from="FootstepComponent" to="AudioStreamPlayer3D" method="set_stream"]
+[connection signal="update_volume" from="FootstepComponent" to="AudioStreamPlayer3D" method="set_base_volume"]

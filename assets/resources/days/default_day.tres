@@ -3,9 +3,8 @@
 [ext_resource type="Script" uid="uid://cog0ilaouc7rk" path="res://entities/shared/custom_resources/day_configuration/day_configuration.gd" id="1_ly28n"]
 
 [sub_resource type="Gradient" id="Gradient_irocx"]
-offsets = PackedFloat32Array(0, 0.4, 0.6, 0.8, 1)
-colors = PackedColorArray(0.9769736, 0.8523238, 0, 1, 0.9769736, 0.8523238, 0, 1, 1, 1, 1, 1, 0.7718121, 0.7718121, 0.7718121, 1, 0.98728484, 0.48545283, 9.62615e-07, 1)
-metadata/_snap_enabled = true
+offsets = PackedFloat32Array(0, 0.030660378, 0.3726415, 0.4, 0.6, 0.8, 1)
+colors = PackedColorArray(0.9769736, 0.8523238, 0, 1, 0.14509805, 0.19607843, 1, 1, 0.14436075, 0.19460708, 0.99999887, 1, 0.9769736, 0.8523238, 0, 1, 1, 1, 1, 1, 0.7718121, 0.7718121, 0.7718121, 1, 0.98728484, 0.48545283, 9.62615e-07, 1)
 
 [sub_resource type="Curve" id="Curve_kstpy"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.25369978, 0), 0.0, 0.0, 0, 0, Vector2(0.5010571, 0), 0.0, 0.0, 0, 0, Vector2(0.7484144, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]

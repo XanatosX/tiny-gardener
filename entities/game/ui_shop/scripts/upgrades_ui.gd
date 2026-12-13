@@ -11,22 +11,26 @@ var _my_id: int = 0
 var valid_items: Array[int]
 
 func _ready() -> void:
-	await _game_systems.wait_for_system_ready_up("PotManagerSystem")
 	await _game_systems.wait_for_system_ready_up("UpgradeSystem")
-	await _game_systems.wait_for_system_ready_up("GameDataSystem")
-	await _game_systems.wait_for_system_ready_up("SaveGameSystem")
-
 	var upgrade_system: UpgradeSystem = _game_systems.get_system("UpgradeSystem")
 	upgrade_system.shop_items_changed.connect(shop_items_changed)
 
+	await _game_systems.wait_for_system_ready_up("SaveGameSystem")
 	var save_game_system: SaveGameSystem = _game_systems.get_system("SaveGameSystem")
 	await save_game_system.loaded
+
+	await _game_systems.wait_for_system_ready_up("PotManagerSystem")
+	await _game_systems.wait_for_system_ready_up("GameDataSystem")
+
 
 	_send_upgrade_list()
 	var index: int = get_parent().get_children().find(self)
 	_my_id = index
 
 func shop_items_changed(items: Array[UpgradeItem]) -> void:
+	if items.is_empty():
+		return
+	valid_items.clear()
 	for item: UpgradeItem in items:
 		valid_items.append(item.get_instance_id())
 

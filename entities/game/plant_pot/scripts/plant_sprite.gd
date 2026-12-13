@@ -1,4 +1,4 @@
-class_name PlantSprite extends Sprite3D
+class_name PlantSprite extends SunLightSprite
 
 func set_data(plant_data: PlantData) -> void:
 	if plant_data == null:

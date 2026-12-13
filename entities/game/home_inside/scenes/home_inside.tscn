@@ -24,6 +24,7 @@
 [ext_resource type="Resource" uid="uid://ij14rx80sfbc" path="res://assets/resources/situations/intro_situation.tres" id="14_hjc8v"]
 [ext_resource type="Resource" uid="uid://b8t003enx7vgn" path="res://assets/resources/situations/missing_plant_pot_situation.tres" id="15_hjc8v"]
 [ext_resource type="Resource" uid="uid://c0tmxnn2msk8p" path="res://assets/resources/items/upgrades/initial_pot_upgrade.tres" id="16_07rb5"]
+[ext_resource type="PackedScene" uid="uid://ce7uppbiwk1ui" path="res://assets/objects/night_stand_lamp/table_lamp.gltf" id="17_ic8ro"]
 [ext_resource type="Script" uid="uid://btx3f3hgnwkrg" path="res://entities/game/situation_trigger/scripts/validation/situation_has_item_validation.gd" id="17_ieibp"]
 [ext_resource type="Resource" uid="uid://c0xbiw0gabivw" path="res://assets/resources/items/water_cans/old_water_can.tres" id="18_ieibp"]
 [ext_resource type="Resource" uid="uid://br4www5wo4pr2" path="res://assets/resources/situations/shop_missing_water_can.tres" id="18_jh1e6"]
@@ -53,6 +54,8 @@
 [ext_resource type="Resource" uid="uid://cg1bjdxjdia8t" path="res://assets/resources/window_light_configuration/street_side_window.tres" id="50_74wsc"]
 [ext_resource type="Resource" uid="uid://cjwlsji4swh" path="res://assets/resources/window_light_configuration/side_window.tres" id="50_h1ncq"]
 [ext_resource type="Resource" uid="uid://l5etkr1jmt8v" path="res://assets/resources/light_conditions/only_day.tres" id="52_k5xvj"]
+[ext_resource type="Script" uid="uid://br4pihmg15g1q" path="res://entities/shared/special_objects/local_light_area/local_light_area.gd" id="54_uxkye"]
+[ext_resource type="Script" uid="uid://nd0cgwox3ilr" path="res://entities/shared/components/day_night/local_light_component.gd" id="55_ic8ro"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_eao4u"]
 size = Vector3(4.679474, 1.583435, 3.7050781)
@@ -61,13 +64,22 @@ size = Vector3(4.679474, 1.583435, 3.7050781)
 script = ExtResource("9_74knw")
 metadata/_custom_type_script = "uid://bgtk22an02ek4"
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_uxkye"]
+size = Vector3(2.6025772, 1.4041748, 2.2998047)
+
 [sub_resource type="Resource" id="Resource_xqf5o"]
 script = ExtResource("9_74knw")
 metadata/_custom_type_script = "uid://bgtk22an02ek4"
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_eao4u"]
+size = Vector3(1.6960545, 1.4041748, 0.9559021)
+
 [sub_resource type="Resource" id="Resource_h1ncq"]
 script = ExtResource("9_74knw")
 metadata/_custom_type_script = "uid://bgtk22an02ek4"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ic8ro"]
+size = Vector3(2.5381787, 1.4041748, 2.1452866)
 
 [sub_resource type="BoxMesh" id="BoxMesh_8rpam"]
 size = Vector3(0.2, 0.4, 3)
@@ -147,11 +159,17 @@ shader_parameter/uv_scale = 1.0
 script = ExtResource("9_74knw")
 metadata/_custom_type_script = "uid://bgtk22an02ek4"
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_16am2"]
+size = Vector3(2.2261124, 1.3667297, 2.274414)
+
 [sub_resource type="Resource" id="Resource_bgvep"]
 script = ExtResource("37_l4rsb")
 metadata/_custom_type_script = "uid://wvp4yicr5p4y"
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_f0tcc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_crh21"]
+size = Vector3(4.4038696, 3.3974, 1)
 
 [node name="HomeInside" type="Node3D" unique_id=1571608070]
 
@@ -224,6 +242,23 @@ base_energy = 1.815
 light_color = Color(0.7019608, 0.5568628, 0.13725491, 1)
 metadata/_custom_type_script = "uid://08yjrlp5xd67"
 
+[node name="DinningTableLightArea" type="Area3D" parent="Interior/DinningTable/DinningLight" unique_id=128344435 node_paths=PackedStringArray("local_light", "state")]
+script = ExtResource("54_uxkye")
+local_light = NodePath("LocalLightComponent")
+state = NodePath("../LightControllerComponent/StateToggleComponent")
+metadata/_custom_type_script = "uid://br4pihmg15g1q"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interior/DinningTable/DinningLight/DinningTableLightArea" unique_id=549689785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5652809, 0, -0.64990234)
+shape = SubResource("BoxShape3D_uxkye")
+
+[node name="LocalLightComponent" type="Node" parent="Interior/DinningTable/DinningLight/DinningTableLightArea" unique_id=1341710197]
+script = ExtResource("55_ic8ro")
+is_inside = true
+light_energy = 0.7
+light_color = Color(0.702874, 0.55627537, 0.13905394, 1)
+metadata/_custom_type_script = "uid://nd0cgwox3ilr"
+
 [node name="ReflectionProbe" type="ReflectionProbe" parent="Interior/DinningTable" unique_id=1918438854]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3375137, 0.44034958, 0.035092354)
 update_mode = 1
@@ -269,14 +304,17 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.2
 
 [node name="Lights" type="Node3D" parent="Interior" unique_id=626440706]
 
-[node name="NightLight" type="OmniLight3D" parent="Interior/Lights" unique_id=697801077]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73530865, 0.2581227, 1.386248)
+[node name="NightStandLamp" parent="Interior/Lights" unique_id=2078502088 instance=ExtResource("17_ic8ro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7404175, 0.15612793, 1.3967285)
+
+[node name="NightLight" type="OmniLight3D" parent="Interior/Lights/NightStandLamp" unique_id=697801077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0051088333, 0.1257985, -0.010480523)
 light_color = Color(0.702874, 0.55627537, 0.13905394, 1)
 light_energy = 0.322
 shadow_enabled = true
 omni_range = 0.53010595
 
-[node name="LightControllerComponent2" type="Node" parent="Interior/Lights/NightLight" unique_id=1838266520 node_paths=PackedStringArray("state_component", "light_component")]
+[node name="LightControllerComponent" type="Node" parent="Interior/Lights/NightStandLamp/NightLight" unique_id=1838266520 node_paths=PackedStringArray("state_component", "light_component")]
 script = ExtResource("7_xxhix")
 state_component = NodePath("StateToggleComponent")
 light_component = NodePath("LightComponent")
@@ -284,16 +322,33 @@ light_condition = ExtResource("8_o7el5")
 light_transition = SubResource("Resource_xqf5o")
 metadata/_custom_type_script = "uid://bo4k4o0gsy33n"
 
-[node name="StateToggleComponent" type="Node" parent="Interior/Lights/NightLight/LightControllerComponent2" unique_id=1071573563]
+[node name="StateToggleComponent" type="Node" parent="Interior/Lights/NightStandLamp/NightLight/LightControllerComponent" unique_id=1071573563]
 script = ExtResource("8_74knw")
 metadata/_custom_type_script = "uid://cypjbj46dbky5"
 
-[node name="LightComponent" type="Node" parent="Interior/Lights/NightLight/LightControllerComponent2" unique_id=762228963 node_paths=PackedStringArray("controlled_light")]
+[node name="LightComponent" type="Node" parent="Interior/Lights/NightStandLamp/NightLight/LightControllerComponent" unique_id=762228963 node_paths=PackedStringArray("controlled_light")]
 script = ExtResource("9_xqf5o")
 controlled_light = NodePath("../..")
 base_energy = 0.322
 light_color = Color(0.702874, 0.55627537, 0.13905394, 1)
 metadata/_custom_type_script = "uid://08yjrlp5xd67"
+
+[node name="NightStandLight" type="Area3D" parent="Interior/Lights/NightStandLamp/NightLight" unique_id=1728343031 node_paths=PackedStringArray("local_light", "state")]
+script = ExtResource("54_uxkye")
+local_light = NodePath("LocalLightComponent")
+state = NodePath("../LightControllerComponent/StateToggleComponent")
+metadata/_custom_type_script = "uid://br4pihmg15g1q"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interior/Lights/NightStandLamp/NightLight/NightStandLight" unique_id=619077203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048853874, 0, -0.359787)
+shape = SubResource("BoxShape3D_eao4u")
+
+[node name="LocalLightComponent" type="Node" parent="Interior/Lights/NightStandLamp/NightLight/NightStandLight" unique_id=1823240176]
+script = ExtResource("55_ic8ro")
+is_inside = true
+light_energy = 0.455
+light_color = Color(0.702874, 0.55627537, 0.13905394, 1)
+metadata/_custom_type_script = "uid://nd0cgwox3ilr"
 
 [node name="BedRoomLamp" type="OmniLight3D" parent="Interior/Lights" unique_id=1736741864]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.489826, 0.44885254, -0.046536744)
@@ -322,6 +377,23 @@ base_energy = 0.735
 light_color = Color(0.702874, 0.55627537, 0.13905394, 1)
 fog_energy = 1.55
 metadata/_custom_type_script = "uid://08yjrlp5xd67"
+
+[node name="BedRoomLamp" type="Area3D" parent="Interior/Lights/BedRoomLamp" unique_id=1680385901 node_paths=PackedStringArray("local_light", "state")]
+script = ExtResource("54_uxkye")
+local_light = NodePath("LocalLightComponent")
+state = NodePath("../LightControllerComponent/StateToggleComponent")
+metadata/_custom_type_script = "uid://br4pihmg15g1q"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interior/Lights/BedRoomLamp/BedRoomLamp" unique_id=1751126213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7759241, 0, 0.4714241)
+shape = SubResource("BoxShape3D_ic8ro")
+
+[node name="LocalLightComponent" type="Node" parent="Interior/Lights/BedRoomLamp/BedRoomLamp" unique_id=1025151946]
+script = ExtResource("55_ic8ro")
+is_inside = true
+light_energy = 0.7
+light_color = Color(0.702874, 0.55627537, 0.13905394, 1)
+metadata/_custom_type_script = "uid://nd0cgwox3ilr"
 
 [node name="Plants" type="Node3D" parent="Interior" unique_id=52894599]
 
@@ -546,6 +618,23 @@ metadata/_custom_type_script = "uid://08yjrlp5xd67"
 script = ExtResource("8_74knw")
 metadata/_custom_type_script = "uid://cypjbj46dbky5"
 
+[node name="KitchenLightArea" type="Area3D" parent="Kitchen/KitchenLight" unique_id=1669980150 node_paths=PackedStringArray("local_light", "state")]
+script = ExtResource("54_uxkye")
+local_light = NodePath("LocalLightComponent")
+state = NodePath("../LightControllerComponent/StateToggleComponent")
+metadata/_custom_type_script = "uid://br4pihmg15g1q"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Kitchen/KitchenLight/KitchenLightArea" unique_id=1729759559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40832043, 0.6528043, 0)
+shape = SubResource("BoxShape3D_16am2")
+
+[node name="LocalLightComponent" type="Node" parent="Kitchen/KitchenLight/KitchenLightArea" unique_id=1837116669]
+script = ExtResource("55_ic8ro")
+is_inside = true
+light_energy = 0.9
+light_color = Color(0.97074085, 0.9015545, 0.75778455, 1)
+metadata/_custom_type_script = "uid://nd0cgwox3ilr"
+
 [node name="Collectables" type="Node3D" parent="." unique_id=693870252]
 
 [node name="Okto" parent="Collectables" unique_id=1005655428 instance=ExtResource("32_e0wpq")]
@@ -606,6 +695,23 @@ base_energy = 0.735
 light_color = Color(0.702874, 0.55627537, 0.13905394, 1)
 fog_energy = 1.55
 metadata/_custom_type_script = "uid://08yjrlp5xd67"
+
+[node name="BathLightArea" type="Area3D" parent="Bath/BathLamp" unique_id=1159400863 node_paths=PackedStringArray("local_light", "state")]
+script = ExtResource("54_uxkye")
+local_light = NodePath("LocalLightComponent")
+state = NodePath("../LightControllerComponent/StateToggleComponent")
+metadata/_custom_type_script = "uid://br4pihmg15g1q"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bath/BathLamp/BathLightArea" unique_id=882905990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0933342, 0, 0.043151855)
+shape = SubResource("BoxShape3D_eao4u")
+
+[node name="LocalLightComponent" type="Node" parent="Bath/BathLamp/BathLightArea" unique_id=482752262]
+script = ExtResource("55_ic8ro")
+is_inside = true
+light_energy = 0.7
+light_color = Color(0.702874, 0.55627537, 0.13905394, 1)
+metadata/_custom_type_script = "uid://nd0cgwox3ilr"
 
 [node name="GridMap" type="GridMap" parent="." unique_id=1360024293]
 mesh_library = ExtResource("46_jbn4n")
@@ -777,5 +883,22 @@ base_energy = 0.645
 light_color = Color(0.702874, 0.55627537, 0.13905394, 1)
 fog_energy = 2.35
 metadata/_custom_type_script = "uid://08yjrlp5xd67"
+
+[node name="LocalLightArea" type="Area3D" parent="BaseAmbientDayLight" unique_id=1154408595 node_paths=PackedStringArray("local_light", "state")]
+script = ExtResource("54_uxkye")
+local_light = NodePath("LocalLightComponent")
+state = NodePath("../LightControllerComponent/StateToggleComponent")
+metadata/_custom_type_script = "uid://br4pihmg15g1q"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BaseAmbientDayLight/LocalLightArea" unique_id=2073968138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0035705566, -0.003509546, -2.0797915)
+shape = SubResource("BoxShape3D_crh21")
+
+[node name="LocalLightComponent" type="Node" parent="BaseAmbientDayLight/LocalLightArea" unique_id=108586427]
+script = ExtResource("55_ic8ro")
+is_inside = true
+light_energy = 0.645
+light_color = Color(0.813882, 0.49069172, 1.92523e-07, 1)
+metadata/_custom_type_script = "uid://nd0cgwox3ilr"
 
 [connection signal="trigger" from="Situations/MissingWaterCanAreaEnterSituationTrigger/InventoryUpdatedTrigger" to="Situations/MissingWaterCanAreaEnterSituationTrigger" method="trigger_situation"]

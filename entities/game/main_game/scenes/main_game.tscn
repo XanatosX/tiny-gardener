@@ -68,6 +68,7 @@
 [ext_resource type="Resource" uid="uid://d2rnjqv0r7a5w" path="res://assets/resources/situations/game_end_situation.tres" id="40_ykw26"]
 [ext_resource type="Script" uid="uid://rw5rypltirio" path="res://entities/game/situation_trigger/scripts/inventory_updated_trigger.gd" id="41_f4ptc"]
 [ext_resource type="Resource" uid="uid://c1f4vr4ctor3u" path="res://assets/resources/items/upgrades/end_game_upgrade.tres" id="42_s20tn"]
+[ext_resource type="Resource" uid="uid://cfoor7gyqhuxj" path="res://assets/audio/surface_profiles/street_profile.tres" id="45_otv7j"]
 [ext_resource type="PackedScene" uid="uid://ceg0fmyoy8swb" path="res://entities/game/ui_debug/scenes/debug_ui.tscn" id="50_f4ptc"]
 [ext_resource type="PackedScene" uid="uid://dg3ibdnvqen2b" path="res://entities/game/collectable_item/scenes/CollectableItem.tscn" id="52_df8hl"]
 [ext_resource type="Resource" uid="uid://candq50561oh3" path="res://assets/resources/items/collectibles/Okto.tres" id="53_d0hkx"]
@@ -76,9 +77,20 @@
 [ext_resource type="Resource" uid="uid://ct3y7p32e0b10" path="res://assets/resources/items/collectibles/building_block_minja.tres" id="59_b5d3y"]
 [ext_resource type="PackedScene" uid="uid://bocnjfek2p12g" path="res://assets/objects/building_block_minja/building_block_minja.gltf" id="60_prtox"]
 [ext_resource type="PackedScene" uid="uid://eiyoe0oh5g5w" path="res://entities/game/ui_3d_object_inspect/scenes/UI3DObjectInspectScreen.tscn" id="62_4a1as"]
+[ext_resource type="Script" uid="uid://dfsxsp128dlwa" path="res://entities/shared/components/spawning/spawn_component.gd" id="70_48emt"]
+[ext_resource type="PackedScene" uid="uid://qunmu7smcsnu" path="res://entities/game/dog/scenes/easter_egg_dog.tscn" id="71_82pdm"]
+[ext_resource type="Script" uid="uid://cyet1nripdmd8" path="res://entities/shared/components/spawning/day_time_dependent_spawn_component.gd" id="72_w05ob"]
+[ext_resource type="Script" uid="uid://ca5fw3x0axkmw" path="res://entities/shared/components/day_night/day_night_component.gd" id="73_82pdm"]
+[ext_resource type="Script" uid="uid://ceh11dcyuod6b" path="res://entities/game/smooth_path_follow/scripts/smooth_path_follower.gd" id="74_u2c1v"]
+[ext_resource type="Script" uid="uid://c3xwrijl78j71" path="res://entities/shared/components/spawning/movement_spawn_anchor_component.gd" id="75_juc6e"]
+[ext_resource type="Script" uid="uid://bmrimeebtcqw2" path="res://entities/shared/components/path_following/tick_progression_component.gd" id="75_otv7j"]
+[ext_resource type="Resource" uid="uid://bajwuuyk6wexw" path="res://assets/resources/anchors/easter_egg_dog.tres" id="76_otv7j"]
+[ext_resource type="Script" uid="uid://br4pihmg15g1q" path="res://entities/shared/special_objects/local_light_area/local_light_area.gd" id="79_n8v2n"]
+[ext_resource type="Script" uid="uid://nd0cgwox3ilr" path="res://entities/shared/components/day_night/local_light_component.gd" id="80_oqqo2"]
+[ext_resource type="Script" uid="uid://cypjbj46dbky5" path="res://entities/shared/components/state_toggle_component.gd" id="81_np5fp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8rpam"]
-size = Vector3(25, 1, 25)
+size = Vector3(49.86133, 1, 30.000427)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_8rpam"]
 size = Vector2(5, 3)
@@ -102,10 +114,32 @@ item/0/preview = ExtResource("10_me13u")
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_crh21"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_crh21"]
+size = Vector3(2.734436, 0.15661621, 54.20935)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c5ng2"]
+size = Vector3(1.7348633, 0.08959961, 1.7453613)
+
 [sub_resource type="Resource" id="Resource_kkwdg"]
 script = ExtResource("39_ww47l")
 item = ExtResource("38_rx2cq")
 metadata/_custom_type_script = "uid://btx3f3hgnwkrg"
+
+[sub_resource type="Curve3D" id="Curve3D_82pdm"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -0.554, 0, -0.033, 0, 0, 0, 0, 0, 0, -8.444, 0, 1.27, 0, 0, 0, 0, 0, 0, -17.953003, 0, 0.0018196106, 0, 0, 0, 0, 0, 0, -22.359999, 0, -0.010893822, 0, 0, 0, 0, 0, 0, -22.306719, 0, 1.8723917, 0, 0, 0, 0, 0, 0, -24.329859, 0, 1.7955961, 0, 0, 0, 0, 0, 0, -24.355341, 0, 0.01924324, 0, 0, 0, 0, 0, 0, -27.835323, 0, -0.02180767, 0, 0, 0, 0, 0, 0, -29.394403, 1.1920929e-07, 0.563756, 0, 0, 0, 0, 0, 0, -30.929707, 0, 1.7760572, 0, 0, 0, 0, 0, 0, -35.922695, 2.3841858e-07, 1.8367462, 0, 0, 0, 0, 0, 0, -36.009163, 8.020018e-08, 10.422437, 0, 0, 0, 0, 0, 0, -36.052994, 0, 14.774484, 0, 0, 0, 0, 0, 0, -36.827255, 0, 9.907574, 0, 0, 0, 0, 0, 0, -36.220657, 2.3841858e-07, 6.0297327, 0, 0, 0, 0, 0, 0, -36.96377, 0, 2.9828396, 0, 0, 0, 0, 0, 0, -36.892426, -2.3841858e-07, 0.9180021, 0, 0, 0, 0, 0, 0, -36.98512, 0, 0.12591839, 0, 0, 0, 0, 0, 0, -53.007, 0, 2.743),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 19
+
+[sub_resource type="Curve3D" id="Curve3D_juc6e"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0.271, 0, 0.531, 0, 0, 0, 0, 0, 0, -1.251, 0, -4.281, 0, 0, 0, 0, 0, 0, -2.604, 0, -4.873, 0, 0, 0, 0, 0, 0, -14.967127, 0, -14.530106, 0, 0, 0, 0, 0, 0, -15.626444, 0, -19.736504, 0, 0, 0, 0, 0, 0, -15.822692, 0.00012207031, -20.528812, 0, 0, 0, 0, 0, 0, -15.871909, 0.00012207031, -20.720406, 0, 0, 0, 0, 0, 0, -15.553757, 0.00012207031, -20.486626, 0, 0, 0, 0, 0, 0, -15.866636, 0.00012207031, -20.915516, 0, 0, 0, 0, 0, 0, -15.383255, 0.00012207031, -20.586819, 0, 0, 0, 0, 0, 0, -15.820967, 0, -14.9793825, 0, 0, 0, 0, 0, 0, -34.15457, 0, -14.966391, 0, 0, 0, 0, 0, 0, -34.192722, 0.00012207031, -15.332821, 0, 0, 0, 0, 0, 0, -34.306595, 0.00012207031, -15.108331, 0, 0, 0, 0, 0, 0, -34.550606, 0.00012207031, -15.57683, 0, 0, 0, 0, 0, 0, -34.225258, 0.00012207031, -15.65166, 0, 0, 0, 0, 0, 0, -34.346436, 0.00012207031, -27.633554, 0, 0, 0, 0, 0, 0, -49.44747, 0, 0.4292965),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 18
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eao4u"]
 
 [node name="MainGame" type="Node3D" unique_id=226479066]
 
@@ -230,7 +264,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.675, 0, -201.069)
 [node name="Ground" type="StaticBody3D" parent="PixellatedLevelContainer/SubViewport/World/Floor" unique_id=1991844958]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PixellatedLevelContainer/SubViewport/World/Floor/Ground" unique_id=1192575772]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.029296875, -0.5, 3.82193)
 shape = SubResource("BoxShape3D_8rpam")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="PixellatedLevelContainer/SubViewport/World/Floor/Ground" unique_id=1993229054]
@@ -504,6 +538,29 @@ metadata/generated = true
 [node name="Generated 5" parent="PixellatedLevelContainer/SubViewport/World/Floor/Street/StreetSign/StreetSignGenerator2/Generated" unique_id=1205385303 instance=ExtResource("32_d0hkx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 50)
 metadata/generated = true
+
+[node name="StreetCollider" type="StaticBody3D" parent="PixellatedLevelContainer/SubViewport/World/Floor/Street" unique_id=152882120]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PixellatedLevelContainer/SubViewport/World/Floor/Street/StreetCollider" unique_id=1598911361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0059518814, -0.043273926, 1.717468)
+shape = SubResource("BoxShape3D_crh21")
+
+[node name="SurfaceComponent" type="Node" parent="PixellatedLevelContainer/SubViewport/World/Floor/Street/StreetCollider" unique_id=227768577]
+script = ExtResource("35_vuv0w")
+profile = ExtResource("45_otv7j")
+metadata/_custom_type_script = "uid://bb4krglgrqw5w"
+
+[node name="ParkingLot" type="StaticBody3D" parent="PixellatedLevelContainer/SubViewport/World/Floor/Street" unique_id=1034676685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3634796, 0, 5.165134)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PixellatedLevelContainer/SubViewport/World/Floor/Street/ParkingLot" unique_id=9355170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1159668, 0.010131836, 0.004760742)
+shape = SubResource("BoxShape3D_c5ng2")
+
+[node name="SurfaceComponent" type="Node" parent="PixellatedLevelContainer/SubViewport/World/Floor/Street/ParkingLot" unique_id=1946607871]
+script = ExtResource("35_vuv0w")
+profile = ExtResource("45_otv7j")
+metadata/_custom_type_script = "uid://bb4krglgrqw5w"
 
 [node name="Fence" type="Node3D" parent="PixellatedLevelContainer/SubViewport/World" unique_id=953113070]
 
@@ -1056,7 +1113,7 @@ transform = Transform3D(-0.87172496, 0, 0.48999554, 0, 1, 0, -0.48999554, 0, -0.
 item_data = ExtResource("53_d0hkx")
 item_representation = ExtResource("54_df8hl")
 
-[node name="ItemRepresentation" type="Node3D" parent="PixellatedLevelContainer/SubViewport/World/Collectible/Okto" unique_id=1110508991 instance=ExtResource("54_df8hl")]
+[node name="ItemRepresentation" parent="PixellatedLevelContainer/SubViewport/World/Collectible/Okto" unique_id=1110508991 instance=ExtResource("54_df8hl")]
 metadata/Generated = true
 
 [node name="BuildingBlockNinja" parent="PixellatedLevelContainer/SubViewport/World/Collectible" unique_id=1329766892 instance=ExtResource("52_df8hl")]
@@ -1065,9 +1122,102 @@ item_data = ExtResource("59_b5d3y")
 item_representation = ExtResource("60_prtox")
 offset = Vector3(0, 0.006, 0)
 
-[node name="ItemRepresentation" type="Node3D" parent="PixellatedLevelContainer/SubViewport/World/Collectible/BuildingBlockNinja" unique_id=2116877956 instance=ExtResource("60_prtox")]
+[node name="ItemRepresentation" parent="PixellatedLevelContainer/SubViewport/World/Collectible/BuildingBlockNinja" unique_id=2116877956 instance=ExtResource("60_prtox")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
 metadata/Generated = true
+
+[node name="Spawners" type="Node3D" parent="PixellatedLevelContainer/SubViewport/World" unique_id=1534445395]
+
+[node name="Kylie" type="Node3D" parent="PixellatedLevelContainer/SubViewport/World/Spawners" unique_id=65091738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115398824, -7.867)
+
+[node name="SpawnComponent" type="Node" parent="PixellatedLevelContainer/SubViewport/World/Spawners/Kylie" unique_id=1236242210 node_paths=PackedStringArray("trigger", "spawn_position")]
+script = ExtResource("70_48emt")
+trigger = NodePath("../DayTimeDependentSpawnComponents")
+spawn_position = NodePath("..")
+spawn_template = ExtResource("71_82pdm")
+metadata/_custom_type_script = "uid://dfsxsp128dlwa"
+
+[node name="DayTimeDependentSpawnComponents" type="Node" parent="PixellatedLevelContainer/SubViewport/World/Spawners/Kylie" unique_id=952661371 node_paths=PackedStringArray("day_night_component")]
+script = ExtResource("72_w05ob")
+day_night_component = NodePath("../DayNightComponent")
+spawn_chance = 10.0
+metadata/_custom_type_script = "uid://cyet1nripdmd8"
+
+[node name="DayNightComponent" type="Node" parent="PixellatedLevelContainer/SubViewport/World/Spawners/Kylie" unique_id=1971244955]
+script = ExtResource("73_82pdm")
+metadata/_custom_type_script = "uid://ca5fw3x0axkmw"
+
+[node name="Routes" type="Node3D" parent="PixellatedLevelContainer/SubViewport/World/Spawners" unique_id=33205593]
+
+[node name="Kylie" type="Node3D" parent="PixellatedLevelContainer/SubViewport/World/Spawners/Routes" unique_id=549774459]
+
+[node name="Street" type="Path3D" parent="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie" unique_id=358507899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.119402, 0, -11.389783)
+curve = SubResource("Curve3D_82pdm")
+
+[node name="SmoothPathFollower" type="PathFollow3D" parent="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Street" unique_id=1138260793 node_paths=PackedStringArray("tick_component")]
+transform = Transform3D(-0.1629386, 0, 0.9866362, 0, 1, 0, -0.9866362, 0, -0.1629386, -0.554, 0, -0.033)
+script = ExtResource("74_u2c1v")
+tick_component = NodePath("TickProgressionComponent")
+metadata/_custom_type_script = "uid://ceh11dcyuod6b"
+
+[node name="TickProgressionComponent" type="Node" parent="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Street/SmoothPathFollower" unique_id=276790852]
+script = ExtResource("75_otv7j")
+ticks_to_complete = 1200
+metadata/_custom_type_script = "uid://bmrimeebtcqw2"
+
+[node name="MovementSpawnAnchorComponent" type="Node" parent="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Street" unique_id=262048405 node_paths=PackedStringArray("anchor_root")]
+script = ExtResource("75_juc6e")
+is_target = true
+anchor_root = NodePath("../SmoothPathFollower")
+anchor_configuration = ExtResource("76_otv7j")
+metadata/_custom_type_script = "uid://c3xwrijl78j71"
+
+[node name="Back" type="Path3D" parent="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie" unique_id=76538987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.52299, 0, 18.344898)
+curve = SubResource("Curve3D_juc6e")
+
+[node name="SmoothPathFollower" type="PathFollow3D" parent="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Back" unique_id=951628236 node_paths=PackedStringArray("tick_component")]
+transform = Transform3D(0.9534448, 0, 0.30156747, 0, 0.99999994, 0, -0.30156744, 0, 0.95344484, 0.271, 0, 0.531)
+script = ExtResource("74_u2c1v")
+tick_component = NodePath("TickProgressionComponent")
+metadata/_custom_type_script = "uid://ceh11dcyuod6b"
+
+[node name="TickProgressionComponent" type="Node" parent="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Back/SmoothPathFollower" unique_id=426057699]
+script = ExtResource("75_otv7j")
+ticks_to_complete = 1200
+metadata/_custom_type_script = "uid://bmrimeebtcqw2"
+
+[node name="MovementSpawnAnchorComponent" type="Node" parent="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Back" unique_id=1432914647 node_paths=PackedStringArray("anchor_root")]
+script = ExtResource("75_juc6e")
+is_target = true
+anchor_root = NodePath("../SmoothPathFollower")
+anchor_configuration = ExtResource("76_otv7j")
+metadata/_custom_type_script = "uid://c3xwrijl78j71"
+
+[node name="LightArea" type="Node3D" parent="PixellatedLevelContainer/SubViewport/World" unique_id=1732537430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6112155, 0, -8.949331)
+
+[node name="Area3D" type="Area3D" parent="PixellatedLevelContainer/SubViewport/World/LightArea" unique_id=2121934920 node_paths=PackedStringArray("local_light", "state")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.26503754)
+script = ExtResource("79_n8v2n")
+local_light = NodePath("LocalLightComponent")
+state = NodePath("StateToggleComponent")
+metadata/_custom_type_script = "uid://br4pihmg15g1q"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PixellatedLevelContainer/SubViewport/World/LightArea/Area3D" unique_id=1938345281]
+shape = SubResource("BoxShape3D_eao4u")
+
+[node name="LocalLightComponent" type="Node" parent="PixellatedLevelContainer/SubViewport/World/LightArea/Area3D" unique_id=51753756]
+script = ExtResource("80_oqqo2")
+light_energy = 2.11
+light_color = Color(0.94450337, 0, 0.39691803, 1)
+metadata/_custom_type_script = "uid://nd0cgwox3ilr"
+
+[node name="StateToggleComponent" type="Node" parent="PixellatedLevelContainer/SubViewport/World/LightArea/Area3D" unique_id=1451464282]
+script = ExtResource("81_np5fp")
+metadata/_custom_type_script = "uid://cypjbj46dbky5"
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1754586139]
 
@@ -1137,8 +1287,13 @@ size_flags_vertical = 4
 [connection signal="open_handbook_page" from="Systems/HandbookSystem" to="Menus/UiHandbook" method="open_specific_handbook_entry"]
 [connection signal="show_handbook" from="Systems/HandbookSystem" to="Menus/UiHandbook" method="show"]
 [connection signal="request_item_inspect" from="Systems/InspectSystem" to="Menus/Ui3dObjectInspectScreen" method="inspect_object"]
+[connection signal="movement_state_changed" from="PixellatedLevelContainer/SubViewport/World/Player" to="PixellatedLevelContainer/SubViewport/World/Player/CameraPivot/CameraStick/Camera3D" method="movement_state_changed"]
 [connection signal="triggered" from="PixellatedLevelContainer/SubViewport/World/HomeInside/ShopTrigger" to="Menus/ShopUi" method="animate_in"]
 [connection signal="trigger" from="PixellatedLevelContainer/SubViewport/World/Situations/GameEndSituation/InventoryUpdatedTrigger" to="PixellatedLevelContainer/SubViewport/World/Situations/GameEndSituation" method="trigger_situation"]
+[connection signal="completed" from="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Street/SmoothPathFollower/TickProgressionComponent" to="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Street/MovementSpawnAnchorComponent" method="complete"]
+[connection signal="entity_attached" from="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Street/MovementSpawnAnchorComponent" to="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Street/SmoothPathFollower/TickProgressionComponent" method="enable"]
+[connection signal="completed" from="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Back/SmoothPathFollower/TickProgressionComponent" to="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Back/MovementSpawnAnchorComponent" method="complete"]
+[connection signal="entity_attached" from="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Back/MovementSpawnAnchorComponent" to="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Back/SmoothPathFollower/TickProgressionComponent" method="enable"]
 [connection signal="trigger_action" from="UI/GameUi" to="Systems/InteractionSystem" method="trigger_interaction"]
 [connection signal="close_ui" from="Menus/ShopUi" to="PixellatedLevelContainer/SubViewport/World/Player" method="enable_movement"]
 [connection signal="show_ui" from="Menus/ShopUi" to="PixellatedLevelContainer/SubViewport/World/Player" method="disable_movement"]

@@ -50,3 +50,14 @@ func _unloading() -> void:
 		Console.remove_command("set_tick_rate")
 	if Console.command_name_is_registered("get_tick_rate"):
 		Console.remove_command("get_tick_rate")
+
+func _new_component(node: Node) -> void:
+	if node is TickComponent:
+		if not tick.is_connected(node.tick):
+			tick.connect(node.tick)
+
+func _component_leaving(node: Node) -> void:
+	if node is not TickComponent:
+		return
+	if tick.is_connected(node.tick):
+		tick.disconnect(node.tick)

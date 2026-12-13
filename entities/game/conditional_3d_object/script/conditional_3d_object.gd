@@ -17,6 +17,7 @@ func _ready() -> void:
 		return
 
 	assert(visibility_condition != null, "Missing visibility condition!")
+	visibility_condition = visibility_condition.duplicate_deep()
 	visibility_condition.hook_up(systems, self)
 	evaluate_visibility()
 	tree_exiting.connect(_destroy)

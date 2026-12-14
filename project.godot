@@ -16,7 +16,7 @@ config/tags=PackedStringArray("experiment")
 run/main_scene="uid://d17tvhhp1oyco"
 config/use_custom_user_dir=true
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://xd2bv4sy21ha"
 
 [audio]
 

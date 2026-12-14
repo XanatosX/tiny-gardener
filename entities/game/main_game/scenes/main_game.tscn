@@ -1287,7 +1287,6 @@ size_flags_vertical = 4
 [connection signal="open_handbook_page" from="Systems/HandbookSystem" to="Menus/UiHandbook" method="open_specific_handbook_entry"]
 [connection signal="show_handbook" from="Systems/HandbookSystem" to="Menus/UiHandbook" method="show"]
 [connection signal="request_item_inspect" from="Systems/InspectSystem" to="Menus/Ui3dObjectInspectScreen" method="inspect_object"]
-[connection signal="movement_state_changed" from="PixellatedLevelContainer/SubViewport/World/Player" to="PixellatedLevelContainer/SubViewport/World/Player/CameraPivot/CameraStick/Camera3D" method="movement_state_changed"]
 [connection signal="triggered" from="PixellatedLevelContainer/SubViewport/World/HomeInside/ShopTrigger" to="Menus/ShopUi" method="animate_in"]
 [connection signal="trigger" from="PixellatedLevelContainer/SubViewport/World/Situations/GameEndSituation/InventoryUpdatedTrigger" to="PixellatedLevelContainer/SubViewport/World/Situations/GameEndSituation" method="trigger_situation"]
 [connection signal="completed" from="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Street/SmoothPathFollower/TickProgressionComponent" to="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Street/MovementSpawnAnchorComponent" method="complete"]

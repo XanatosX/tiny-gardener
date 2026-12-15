@@ -9,8 +9,8 @@ uniform vec3 glass_color: source_color = vec3(0,0,0);
 uniform float glass_mix_strength: hint_range(0.0, 1.0) = 0.5;
 
 void fragment() {
-    vec4 color = textureLod(screen_texture, SCREEN_UV, blur_amount);
+	vec4 color = textureLod(screen_texture, SCREEN_UV, blur_amount);
 	
-    COLOR = color;
+	COLOR = color;
 	COLOR.rgb = mix(COLOR.rgb, glass_color, glass_mix_strength);
 }

@@ -11,7 +11,7 @@ uniform float emission_strengh = 0;
 uniform float alpha : hint_range(0.0, 1.0) = 1.;
 
 void vertex() {
-    vertex_color = COLOR;
+	vertex_color = COLOR;
 }
 
 void fragment() {

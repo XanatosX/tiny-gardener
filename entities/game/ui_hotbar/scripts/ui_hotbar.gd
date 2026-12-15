@@ -11,6 +11,7 @@ var _actions: Array[UIActionTemplate] = []
 var _action_index: int = 0
 
 var _can_interact: bool = true
+var _dirty: bool = false
 
 func _ready() -> void:
 	assert(actions_node != null, "Missing actions node")
@@ -29,8 +30,12 @@ func _ready() -> void:
 	available_actions_changed([])
 
 func available_actions_changed(actions: Array[Action]) -> void:
+	_cleanup_actions()
 	var any_active: bool = false
 	for action_template: UIActionTemplate in _actions:
+		if action_template == null or action_template.is_queued_for_deletion():
+			_dirty = true
+			continue
 		var active: bool = false
 		if action_template.has_sub_action_support():
 			action_template.disable_sub_action_mode()
@@ -51,10 +56,23 @@ func available_actions_changed(actions: Array[Action]) -> void:
 	visible = true
 	_actions[_action_index].change_active(true)
 
+func _cleanup_actions() -> void:
+	if not _dirty:
+		return
+	var actions_size: int = _actions.size()
+	for index: int in actions_size:
+		var real_index: int = actions_size - index - 1
+		var action: UIActionTemplate = _actions[real_index]
+		if action == null or action.is_queued_for_deletion():
+			_actions.remove_at(real_index)
+	_dirty = false
+
 func _validate_actions_identically(actions: Array[Action]) -> bool:
 	var _relevant_hotbar_actions: Array[Action] = []
+	_cleanup_actions()
 	for hotbar_action: UIActionTemplate in _actions:
 		if hotbar_action == null:
+			_dirty = true
 			push_warning("There is a dead action in the hotbar pool, this should not be the case")
 			continue
 		if hotbar_action.is_available:
@@ -134,6 +152,7 @@ func _process(_delta: float) -> void:
 	if _actions.size() == 0 or not _can_interact:
 		return
 	var _index_changed: bool = false
+	_action_index = clampi(_action_index, 0, _actions.size() - 1)
 	var current_action: UIActionTemplate = _actions[_action_index]
 	if Input.is_action_just_pressed("interact"):
 		_enter_sub_action_or_trigger(current_action)
@@ -176,6 +195,8 @@ func enable_interaction() -> void:
 func _get_first_available_action() -> int:
 	var index: int = 0
 	for action: UIActionTemplate in _actions:
+		if action == null:
+			_dirty = true
 		if action.is_available:
 			return index
 		index += 1

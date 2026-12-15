@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://dtuybhbc7vx5v" path="res://assets/textures/xanatos/okto.png" id="9_vmy0l"]
 [ext_resource type="Resource" uid="uid://1p4lkjtucdjj" path="res://assets/resources/translations/items/okto_long_description.tres" id="10_5cfnn"]
 [ext_resource type="PackedScene" uid="uid://d28k7d7wtooie" path="res://assets/objects/okto/okto.gltf" id="11_yf0jb"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="13_5cfnn"]
+[ext_resource type="Resource" uid="uid://gmjfhpghmsqi" path="res://assets/resources/tags/legendary.tres" id="14_cpx6p"]
 
 [resource]
 script = ExtResource("7_nye86")
@@ -21,6 +23,7 @@ description = ExtResource("7_vmy0l")
 long_description = ExtResource("10_5cfnn")
 icon = ExtResource("9_vmy0l")
 quality = 3
+tags = Array[ExtResource("13_5cfnn")]([ExtResource("14_cpx6p")])
 can_buy = false
 can_sell = false
 show_quality_in_name = false

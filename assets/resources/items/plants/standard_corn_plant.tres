@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://bsevesu0cw5ru" path="res://entities/shared/custom_resources/plant/plant_resource.gd" id="7_ljutb"]
 [ext_resource type="Texture2D" uid="uid://btcjy5ijlkscm" path="res://assets/atlas/plants/corn_plant.tres" id="8_sija2"]
 [ext_resource type="Resource" uid="uid://bg7gwqe86iw7h" path="res://assets/resources/items/yield_configurations/ladybug_drop_configuration.tres" id="9_x3vit"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="15_pxasa"]
 
 [resource]
 script = ExtResource("7_ljutb")

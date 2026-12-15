@@ -2,6 +2,7 @@ class_name HandbookItemData extends MarginContainer
 
 signal set_icon(icon: Texture2D)
 signal set_quality_icon(icon: Texture2D)
+signal set_tags(tags: Array[Tag])
 
 signal set_description(text: String)
 
@@ -21,3 +22,4 @@ func _update_page() -> void:
 	set_icon.emit(_item.icon)
 	set_quality_icon.emit(_item.get_quality_icon())
 	set_description.emit(_item.get_long_description())
+	set_tags.emit(_item.get_tags(true))

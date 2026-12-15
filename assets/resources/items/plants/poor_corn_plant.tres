@@ -14,6 +14,7 @@
 [ext_resource type="Curve" uid="uid://ciyqrjxkjtt8g" path="res://assets/resources/quality_curves/default_quality_curve.tres" id="6_tpsoq"]
 [ext_resource type="Script" uid="uid://bsevesu0cw5ru" path="res://entities/shared/custom_resources/plant/plant_resource.gd" id="7_72tvk"]
 [ext_resource type="Texture2D" uid="uid://btcjy5ijlkscm" path="res://assets/atlas/plants/corn_plant.tres" id="8_6stm7"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="14_l3312"]
 
 [resource]
 script = ExtResource("7_72tvk")

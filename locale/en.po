@@ -786,6 +786,22 @@ msgstr "Enabled"
 msgid "V_SYNC_MAILBOX_NAME"
 msgstr "Mailbox"
 
+#: assets/resources/translations/tags/legendary_tag_description.tres
+msgid "TAG_LEGENDARY_DESCRIPTION"
+msgstr "This is a legendary item, it might be that this is the only one of it's kind. Good find!"
+
+#: assets/resources/translations/tags/legendary_tag_name.tres
+msgid "TAG_LEGENDARY_NAME"
+msgstr "Legendary"
+
+#: assets/resources/translations/tags/rare_tag_description.tres
+msgid "TAG_RARE_DESCRIPTION"
+msgstr "You found a rare item, those are special as you won't get that often"
+
+#: assets/resources/translations/tags/rare_tag_name.tres
+msgid "TAG_RARE_NAME"
+msgstr "Rare"
+
 #: assets/resources/translations/teleport/house_front_description.tres
 msgid "FARM_HOUSE_FRONT_DESCRIPTION"
 msgstr "A door leading to the farm, get through there, its beautiful."

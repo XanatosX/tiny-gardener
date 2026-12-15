@@ -3,9 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://bjqflsrdvaxag" path="res://assets/objects/well/well.gltf" id="1_i5kxg"]
 [ext_resource type="Shader" uid="uid://dtlxfe3a6xtqv" path="res://assets/shaders/well_water_shader.gdshader" id="2_atwqn"]
 [ext_resource type="Script" uid="uid://dkpt3k8dkvmj3" path="res://entities/shared/object_interaction/object_interaction.gd" id="3_pr0bo"]
-[ext_resource type="Script" uid="uid://dgo34mflxca2j" path="res://entities/shared/object_interaction/action.gd" id="4_obfdp"]
 [ext_resource type="Resource" uid="uid://cn4mft05wtmhs" path="res://assets/resources/actions/fill_water_can_action.tres" id="5_pr0bo"]
 [ext_resource type="Script" uid="uid://d13tgg8l2be4j" path="res://entities/shared/object_interaction/action_handler/fill_water_can_action.gd" id="6_obfdp"]
+[ext_resource type="Script" uid="uid://c3xwrijl78j71" path="res://entities/shared/components/spawning/movement_spawn_anchor_component.gd" id="6_qx8dc"]
+[ext_resource type="Resource" uid="uid://c3swkwov07055" path="res://assets/resources/anchors/firefly.tres" id="7_ftg8g"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_atwqn"]
 noise_type = 2
@@ -47,7 +48,6 @@ surface_material_override/0 = SubResource("ShaderMaterial_ibwm6")
 script = ExtResource("3_pr0bo")
 controlled_entity = NodePath("..")
 interaction_area = NodePath("../Area3D")
-actions = Array[ExtResource("4_obfdp")]([ExtResource("5_pr0bo")])
 metadata/_custom_type_script = "uid://dkpt3k8dkvmj3"
 
 [node name="FillWaterCanActionHandler" type="Node" parent="ObjectInteraction" unique_id=1667656645]
@@ -59,5 +59,57 @@ metadata/_custom_type_script = "uid://d13tgg8l2be4j"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=357572852]
 shape = SubResource("BoxShape3D_8rpam")
+
+[node name="WellAnchors" type="Node3D" parent="." unique_id=128138535]
+
+[node name="FireflyAnchor1" type="Node3D" parent="WellAnchors" unique_id=989448971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35464162, 0.028335571)
+
+[node name="MovementSpawnAnchorComponent" type="Node" parent="WellAnchors/FireflyAnchor1" unique_id=1742881468 node_paths=PackedStringArray("anchor_root")]
+script = ExtResource("6_qx8dc")
+is_target = true
+anchor_root = NodePath("..")
+anchor_configuration = ExtResource("7_ftg8g")
+metadata/_custom_type_script = "uid://c3xwrijl78j71"
+
+[node name="FireflyAnchor2" type="Node3D" parent="WellAnchors" unique_id=2018500122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15630722, 0.58216184, 1.057497)
+
+[node name="MovementSpawnAnchorComponent" type="Node" parent="WellAnchors/FireflyAnchor2" unique_id=241954058 node_paths=PackedStringArray("anchor_root")]
+script = ExtResource("6_qx8dc")
+is_target = true
+anchor_root = NodePath("..")
+anchor_configuration = ExtResource("7_ftg8g")
+metadata/_custom_type_script = "uid://c3xwrijl78j71"
+
+[node name="FireflyAnchor3" type="Node3D" parent="WellAnchors" unique_id=670404781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38797283, 0.8641918, 1.057497)
+
+[node name="MovementSpawnAnchorComponent" type="Node" parent="WellAnchors/FireflyAnchor3" unique_id=979428392 node_paths=PackedStringArray("anchor_root")]
+script = ExtResource("6_qx8dc")
+is_target = true
+anchor_root = NodePath("..")
+anchor_configuration = ExtResource("7_ftg8g")
+metadata/_custom_type_script = "uid://c3xwrijl78j71"
+
+[node name="FireflyAnchor4" type="Node3D" parent="WellAnchors" unique_id=1523891428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38797283, 0.6964245, -0.38483047)
+
+[node name="MovementSpawnAnchorComponent" type="Node" parent="WellAnchors/FireflyAnchor4" unique_id=714250306 node_paths=PackedStringArray("anchor_root")]
+script = ExtResource("6_qx8dc")
+is_target = true
+anchor_root = NodePath("..")
+anchor_configuration = ExtResource("7_ftg8g")
+metadata/_custom_type_script = "uid://c3xwrijl78j71"
+
+[node name="FireflyAnchor5" type="Node3D" parent="WellAnchors" unique_id=2131810643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1982255, 0.6964245, 0.45876026)
+
+[node name="MovementSpawnAnchorComponent" type="Node" parent="WellAnchors/FireflyAnchor5" unique_id=1995718862 node_paths=PackedStringArray("anchor_root")]
+script = ExtResource("6_qx8dc")
+is_target = true
+anchor_root = NodePath("..")
+anchor_configuration = ExtResource("7_ftg8g")
+metadata/_custom_type_script = "uid://c3xwrijl78j71"
 
 [editable path="blockbench_export"]

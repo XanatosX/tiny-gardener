@@ -81,11 +81,13 @@
 [ext_resource type="PackedScene" uid="uid://qunmu7smcsnu" path="res://entities/game/dog/scenes/easter_egg_dog.tscn" id="71_82pdm"]
 [ext_resource type="Script" uid="uid://cyet1nripdmd8" path="res://entities/shared/components/spawning/day_time_dependent_spawn_component.gd" id="72_w05ob"]
 [ext_resource type="Script" uid="uid://ca5fw3x0axkmw" path="res://entities/shared/components/day_night/day_night_component.gd" id="73_82pdm"]
+[ext_resource type="PackedScene" uid="uid://d0yq1dek6yt83" path="res://entities/game/firefly/scenes/firefly.tscn" id="74_q8k4p"]
 [ext_resource type="Script" uid="uid://ceh11dcyuod6b" path="res://entities/game/smooth_path_follow/scripts/smooth_path_follower.gd" id="74_u2c1v"]
 [ext_resource type="Script" uid="uid://c3xwrijl78j71" path="res://entities/shared/components/spawning/movement_spawn_anchor_component.gd" id="75_juc6e"]
 [ext_resource type="Script" uid="uid://bmrimeebtcqw2" path="res://entities/shared/components/path_following/tick_progression_component.gd" id="75_otv7j"]
 [ext_resource type="Resource" uid="uid://bajwuuyk6wexw" path="res://assets/resources/anchors/easter_egg_dog.tres" id="76_otv7j"]
 [ext_resource type="Script" uid="uid://br4pihmg15g1q" path="res://entities/shared/special_objects/local_light_area/local_light_area.gd" id="79_n8v2n"]
+[ext_resource type="Resource" uid="uid://c3swkwov07055" path="res://assets/resources/anchors/firefly.tres" id="80_exry8"]
 [ext_resource type="Script" uid="uid://nd0cgwox3ilr" path="res://entities/shared/components/day_night/local_light_component.gd" id="80_oqqo2"]
 [ext_resource type="Script" uid="uid://cypjbj46dbky5" path="res://entities/shared/components/state_toggle_component.gd" id="81_np5fp"]
 
@@ -1131,6 +1133,12 @@ metadata/Generated = true
 [node name="Kylie" type="Node3D" parent="PixellatedLevelContainer/SubViewport/World/Spawners" unique_id=65091738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115398824, -7.867)
 
+[node name="DayTimeDependentSpawnComponents" type="Node" parent="PixellatedLevelContainer/SubViewport/World/Spawners/Kylie" unique_id=952661371 node_paths=PackedStringArray("day_night_component")]
+script = ExtResource("72_w05ob")
+day_night_component = NodePath("../../DayNightComponent")
+spawn_chance = 10.0
+metadata/_custom_type_script = "uid://cyet1nripdmd8"
+
 [node name="SpawnComponent" type="Node" parent="PixellatedLevelContainer/SubViewport/World/Spawners/Kylie" unique_id=1236242210 node_paths=PackedStringArray("trigger", "spawn_position")]
 script = ExtResource("70_48emt")
 trigger = NodePath("../DayTimeDependentSpawnComponents")
@@ -1138,15 +1146,25 @@ spawn_position = NodePath("..")
 spawn_template = ExtResource("71_82pdm")
 metadata/_custom_type_script = "uid://dfsxsp128dlwa"
 
-[node name="DayTimeDependentSpawnComponents" type="Node" parent="PixellatedLevelContainer/SubViewport/World/Spawners/Kylie" unique_id=952661371 node_paths=PackedStringArray("day_night_component")]
+[node name="Firefly" type="Node3D" parent="PixellatedLevelContainer/SubViewport/World/Spawners" unique_id=1508529345]
+
+[node name="DayTimeDependentSpawnComponents" type="Node" parent="PixellatedLevelContainer/SubViewport/World/Spawners/Firefly" unique_id=1254597163 node_paths=PackedStringArray("day_night_component")]
 script = ExtResource("72_w05ob")
-day_night_component = NodePath("../DayNightComponent")
-spawn_chance = 10.0
+day_night_component = NodePath("../../DayNightComponent")
+spawn_time = 4
+spawn_chance = 5.0
 metadata/_custom_type_script = "uid://cyet1nripdmd8"
 
-[node name="DayNightComponent" type="Node" parent="PixellatedLevelContainer/SubViewport/World/Spawners/Kylie" unique_id=1971244955]
-script = ExtResource("73_82pdm")
-metadata/_custom_type_script = "uid://ca5fw3x0axkmw"
+[node name="SpawnComponent" type="Node" parent="PixellatedLevelContainer/SubViewport/World/Spawners/Firefly" unique_id=860717916 node_paths=PackedStringArray("trigger", "spawn_position")]
+script = ExtResource("70_48emt")
+trigger = NodePath("../DayTimeDependentSpawnComponents")
+spawn_position = NodePath("..")
+spawn_template = ExtResource("74_q8k4p")
+ensure_single_spawn = false
+spawn_amount = 75
+anchor_based_spawn = true
+anchor = ExtResource("80_exry8")
+metadata/_custom_type_script = "uid://dfsxsp128dlwa"
 
 [node name="Routes" type="Node3D" parent="PixellatedLevelContainer/SubViewport/World/Spawners" unique_id=33205593]
 
@@ -1195,6 +1213,10 @@ is_target = true
 anchor_root = NodePath("../SmoothPathFollower")
 anchor_configuration = ExtResource("76_otv7j")
 metadata/_custom_type_script = "uid://c3xwrijl78j71"
+
+[node name="DayNightComponent" type="Node" parent="PixellatedLevelContainer/SubViewport/World/Spawners" unique_id=1971244955]
+script = ExtResource("73_82pdm")
+metadata/_custom_type_script = "uid://ca5fw3x0axkmw"
 
 [node name="LightArea" type="Node3D" parent="PixellatedLevelContainer/SubViewport/World" unique_id=1732537430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6112155, 0, -8.949331)
@@ -1289,6 +1311,7 @@ size_flags_vertical = 4
 [connection signal="request_item_inspect" from="Systems/InspectSystem" to="Menus/Ui3dObjectInspectScreen" method="inspect_object"]
 [connection signal="triggered" from="PixellatedLevelContainer/SubViewport/World/HomeInside/ShopTrigger" to="Menus/ShopUi" method="animate_in"]
 [connection signal="trigger" from="PixellatedLevelContainer/SubViewport/World/Situations/GameEndSituation/InventoryUpdatedTrigger" to="PixellatedLevelContainer/SubViewport/World/Situations/GameEndSituation" method="trigger_situation"]
+[connection signal="triggered" from="PixellatedLevelContainer/SubViewport/World/Spawners/Firefly/DayTimeDependentSpawnComponents" to="PixellatedLevelContainer/SubViewport/World/Spawners/Firefly/SpawnComponent" method="spawn_entity"]
 [connection signal="completed" from="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Street/SmoothPathFollower/TickProgressionComponent" to="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Street/MovementSpawnAnchorComponent" method="complete"]
 [connection signal="entity_attached" from="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Street/MovementSpawnAnchorComponent" to="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Street/SmoothPathFollower/TickProgressionComponent" method="enable"]
 [connection signal="completed" from="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Back/SmoothPathFollower/TickProgressionComponent" to="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Back/MovementSpawnAnchorComponent" method="complete"]

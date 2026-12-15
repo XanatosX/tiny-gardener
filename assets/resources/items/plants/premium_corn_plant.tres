@@ -14,6 +14,7 @@
 [ext_resource type="Resource" uid="uid://bg7gwqe86iw7h" path="res://assets/resources/items/yield_configurations/ladybug_drop_configuration.tres" id="12_i6acw"]
 [ext_resource type="Curve" uid="uid://ciyqrjxkjtt8g" path="res://assets/resources/quality_curves/default_quality_curve.tres" id="13_0upxo"]
 [ext_resource type="Script" uid="uid://bsevesu0cw5ru" path="res://entities/shared/custom_resources/plant/plant_resource.gd" id="14_sx5ni"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="15_1b8qq"]
 [ext_resource type="Texture2D" uid="uid://btcjy5ijlkscm" path="res://assets/atlas/plants/corn_plant.tres" id="15_qdpr3"]
 
 [resource]

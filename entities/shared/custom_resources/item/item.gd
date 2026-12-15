@@ -17,6 +17,7 @@ enum QUALITY
 @export var long_description: TextTranslation
 @export var icon: Texture = null
 @export var quality: QUALITY = QUALITY.NONE
+@export var tags: Array[Tag] = []
 
 @export_group("Commercial")
 @export var can_buy: bool = true
@@ -99,3 +100,14 @@ func bought() -> void:
 
 func get_item_handbook_key() -> String:
 	return "%s_%s" % [display_name.key, Item.QUALITY.keys()[quality]]
+
+## Method to get all the tags, if all is set to true, only tags which are
+## set to be visible inside the handbook are returned
+func get_tags(only_visible: bool = false) -> Array[Tag]:
+	if not only_visible:
+		return tags
+	var return_tags: Array[Tag] = []
+	for tag: Tag in tags:
+		if tag.show_in_handbook:
+			return_tags.append(tag)
+	return return_tags

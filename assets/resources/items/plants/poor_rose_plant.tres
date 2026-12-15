@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://ctl8cremu7l7n" path="res://assets/atlas/drops/rose_item.tres" id="9_mtgpn"]
 [ext_resource type="Curve" uid="uid://c3d4gd506r24r" path="res://assets/resources/quality_curves/lucky_quality_curve.tres" id="9_svtoh"]
 [ext_resource type="Texture2D" uid="uid://cv4jc4qj1c48a" path="res://assets/atlas/plants/rose_plant.tres" id="15_bq3gw"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="15_wfgny"]
 
 [resource]
 script = ExtResource("5_ja5da")

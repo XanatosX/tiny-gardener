@@ -6,7 +6,9 @@
 [ext_resource type="Script" uid="uid://c2td75vpy2wo0" path="res://entities/game/ui_handbook/scripts/handbook_clickable_meta_rich_text.gd" id="4_b4p2a"]
 [ext_resource type="Script" uid="uid://bw6u2m7va6voe" path="res://entities/shared/rich_text_markup/dynamic_rich_text_preprocess.gd" id="5_5unn8"]
 [ext_resource type="Texture2D" uid="uid://0g7l66uffglq" path="res://assets/atlas/quality/premium_quality_icon.tres" id="5_b4p2a"]
+[ext_resource type="Script" uid="uid://4doeyc173gtg" path="res://entities/game/ui_handbook/scripts/tag_flow_container.gd" id="5_u6v33"]
 [ext_resource type="Script" uid="uid://cudo8d6r5pwsk" path="res://entities/shared/rich_text_markup/dynamic_image.gd" id="6_u6v33"]
+[ext_resource type="PackedScene" uid="uid://vf8a5le7pk4" path="res://entities/game/ui_tag/scenes/ui_tag.tscn" id="6_wrsw4"]
 
 [sub_resource type="Resource" id="Resource_2bncq"]
 script = ExtResource("6_u6v33")
@@ -79,6 +81,13 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(80, 80)
 texture = ExtResource("5_b4p2a")
 
+[node name="TagContainer" type="HFlowContainer" parent="ScrollContainer/Content/ItemData/VBoxContainer" unique_id=892496140]
+layout_mode = 2
+alignment = 1
+script = ExtResource("5_u6v33")
+tag_template = ExtResource("6_wrsw4")
+metadata/_custom_type_script = "uid://4doeyc173gtg"
+
 [node name="HandbookTextTemplateRichText" type="RichTextLabel" parent="ScrollContainer/Content/ItemData/VBoxContainer" unique_id=1504846697]
 layout_mode = 2
 bbcode_enabled = true
@@ -95,4 +104,5 @@ metadata/_custom_type_script = "uid://c2td75vpy2wo0"
 [connection signal="set_description" from="ScrollContainer/Content/ItemData" to="ScrollContainer/Content/ItemData/VBoxContainer/HandbookTextTemplateRichText" method="set_text"]
 [connection signal="set_icon" from="ScrollContainer/Content/ItemData" to="ScrollContainer/Content/ItemData/VBoxContainer/Icon" method="set_texture"]
 [connection signal="set_quality_icon" from="ScrollContainer/Content/ItemData" to="ScrollContainer/Content/ItemData/VBoxContainer/Icon/Quality" method="set_texture"]
+[connection signal="set_tags" from="ScrollContainer/Content/ItemData" to="ScrollContainer/Content/ItemData/VBoxContainer/TagContainer" method="set_tags"]
 [connection signal="open_handbook_entry" from="ScrollContainer/Content/ItemData/VBoxContainer/HandbookTextTemplateRichText" to="." method="request_handbook_entry"]

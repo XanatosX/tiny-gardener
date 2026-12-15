@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Tag" format=3 uid="uid://c7ie1ikutyo1u"]
+
+[ext_resource type="Resource" uid="uid://dhxmqnai7kde7" path="res://assets/resources/translations/tags/rare_tag_description.tres" id="1_r6ggl"]
+[ext_resource type="Resource" uid="uid://cm6mlwrpur613" path="res://assets/resources/translations/tags/rare_tag_name.tres" id="2_wfvwv"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="3_w40h2"]
+
+[resource]
+script = ExtResource("3_w40h2")
+id = &"rare"
+display_name = ExtResource("2_wfvwv")
+description = ExtResource("1_r6ggl")
+background_color = Color(0.83729804, 0.36240903, 0.83191806, 1)
+metadata/_custom_type_script = "uid://q6wl73snqd3t"

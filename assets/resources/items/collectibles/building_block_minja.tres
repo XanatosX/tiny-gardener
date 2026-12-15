@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://cw1a0ba4jlklv" path="res://assets/textures/xanatos/building_block_minja.png" id="9_uj7bb"]
 [ext_resource type="Resource" uid="uid://b03yoms8dci80" path="res://assets/resources/translations/items/building_block_minja_description_long.tres" id="10_xtv8q"]
 [ext_resource type="PackedScene" uid="uid://bocnjfek2p12g" path="res://assets/objects/building_block_minja/building_block_minja.gltf" id="11_uj7bb"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="13_raccc"]
+[ext_resource type="Resource" uid="uid://gmjfhpghmsqi" path="res://assets/resources/tags/legendary.tres" id="14_xvn0d"]
 
 [resource]
 script = ExtResource("7_gjkoh")
@@ -21,6 +23,7 @@ display_name = ExtResource("8_gjkoh")
 description = ExtResource("7_uj7bb")
 long_description = ExtResource("10_xtv8q")
 icon = ExtResource("9_uj7bb")
+tags = Array[ExtResource("13_raccc")]([ExtResource("14_xvn0d")])
 can_buy = false
 can_sell = false
 metadata/_custom_type_script = "uid://w26t22jsran3"

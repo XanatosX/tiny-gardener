@@ -10,8 +10,9 @@
 [ext_resource type="Resource" uid="uid://b7roexy3askdq" path="res://assets/resources/translations/items/the_enchanted_animal_forest_book_name.tres" id="8_ty4nf"]
 [ext_resource type="Texture2D" uid="uid://dqk0687elrfou" path="res://assets/textures/xanatos/book.png" id="9_tvylp"]
 [ext_resource type="Resource" uid="uid://b4mlj8fxhxoq0" path="res://assets/resources/translations/items/the_enchanted_animal_forest_book_long_description.tres" id="10_hvpn1"]
-[ext_resource type="PackedScene" uid="uid://n6cx7wp07j0m" path="res://assets/objects/book_the_enchanted_forest/book_enchanted_forest.gltf" id="11_2nsq6"]
+[ext_resource type="PackedScene" uid="uid://buxmbs370uhrc" path="res://assets/objects/book_the_enchanted_forest/book_enchanted_forest.gltf" id="11_2nsq6"]
 [ext_resource type="Script" uid="uid://w26t22jsran3" path="res://entities/shared/custom_resources/item/collectable_item.gd" id="12_lgmhm"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="13_tt28h"]
 
 [resource]
 script = ExtResource("12_lgmhm")

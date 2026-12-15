@@ -600,6 +600,22 @@ msgstr ""
 msgid "V_SYNC_MAILBOX_NAME"
 msgstr ""
 
+#: assets/resources/translations/tags/legendary_tag_description.tres
+msgid "TAG_LEGENDARY_DESCRIPTION"
+msgstr ""
+
+#: assets/resources/translations/tags/legendary_tag_name.tres
+msgid "TAG_LEGENDARY_NAME"
+msgstr ""
+
+#: assets/resources/translations/tags/rare_tag_description.tres
+msgid "TAG_RARE_DESCRIPTION"
+msgstr ""
+
+#: assets/resources/translations/tags/rare_tag_name.tres
+msgid "TAG_RARE_NAME"
+msgstr ""
+
 #: assets/resources/translations/teleport/house_front_description.tres
 msgid "FARM_HOUSE_FRONT_DESCRIPTION"
 msgstr ""

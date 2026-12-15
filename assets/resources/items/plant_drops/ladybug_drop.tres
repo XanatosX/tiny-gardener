@@ -10,12 +10,15 @@
 [ext_resource type="Resource" uid="uid://yb7hd8r6uugg" path="res://assets/resources/translations/drops/ladybug_drop_name.tres" id="5_chngl"]
 [ext_resource type="Texture2D" uid="uid://hunuecan0j4w" path="res://assets/atlas/drops/ladybug_icon.tres" id="6_chngl"]
 [ext_resource type="Resource" uid="uid://bfi6nkjxdyjsn" path="res://assets/resources/translations/standard_quality_name.tres" id="6_k2hfl"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="11_k2hfl"]
+[ext_resource type="Resource" uid="uid://c7ie1ikutyo1u" path="res://assets/resources/tags/rare.tres" id="12_p4yo1"]
 
 [resource]
 script = ExtResource("4_chngl")
 display_name = ExtResource("5_chngl")
 description = ExtResource("4_o7brh")
 icon = ExtResource("6_chngl")
+tags = Array[ExtResource("11_k2hfl")]([ExtResource("12_p4yo1")])
 can_buy = false
 price = 5.0
 metadata/_custom_type_script = "uid://kqg1s7cii32o"

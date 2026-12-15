@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://vf8a5le7pk4"]
+
+[ext_resource type="Script" uid="uid://bnjd2i2gr8d7b" path="res://entities/game/ui_tag/scripts/ui_tag.gd" id="1_sqd8t"]
+[ext_resource type="Resource" uid="uid://c7ie1ikutyo1u" path="res://assets/resources/tags/rare.tres" id="2_gnr3m"]
+[ext_resource type="Script" uid="uid://cxix3gyruul5h" path="res://entities/game/ui_tag/scripts/ui_tag_panel.gd" id="2_kgk6a"]
+[ext_resource type="Script" uid="uid://byt2n156ls7a6" path="res://entities/game/ui_tag/scripts/ui_colorable_label.gd" id="4_gnr3m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kgk6a"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+corner_radius_top_left = 300
+corner_radius_top_right = 300
+corner_radius_bottom_right = 300
+corner_radius_bottom_left = 300
+corner_detail = 5
+
+[node name="UiTag" type="MarginContainer" unique_id=334056096]
+propagate_maximum_size = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -47.5
+offset_right = 47.5
+offset_bottom = 35.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+mouse_filter = 0
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+script = ExtResource("1_sqd8t")
+tag = ExtResource("2_gnr3m")
+metadata/_custom_type_script = "uid://bnjd2i2gr8d7b"
+
+[node name="TagPanel" type="PanelContainer" parent="." unique_id=298097058]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kgk6a")
+script = ExtResource("2_kgk6a")
+metadata/_custom_type_script = "uid://cxix3gyruul5h"
+
+[node name="MarginContainer" type="MarginContainer" parent="TagPanel" unique_id=2082865635]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 6
+
+[node name="Label" type="Label" parent="TagPanel/MarginContainer" unique_id=1706840679]
+layout_mode = 2
+mouse_filter = 1
+text = "TESTING"
+script = ExtResource("4_gnr3m")
+metadata/_custom_type_script = "uid://byt2n156ls7a6"
+
+[connection signal="tag_background_color_changed" from="." to="TagPanel" method="update_color"]
+[connection signal="tag_description_changed" from="." to="TagPanel/MarginContainer/Label" method="set_tooltip_text"]
+[connection signal="tag_font_color_changed" from="." to="TagPanel/MarginContainer/Label" method="update_font_color"]
+[connection signal="tag_name_changed" from="." to="TagPanel/MarginContainer/Label" method="set_text"]

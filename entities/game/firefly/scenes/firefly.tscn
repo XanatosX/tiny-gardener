@@ -1,0 +1,328 @@
+[gd_scene format=3 uid="uid://d0yq1dek6yt83"]
+
+[ext_resource type="Texture2D" uid="uid://b7mdfdipxm3dx" path="res://assets/textures/xanatos/fireflys.png" id="1_m1cu2"]
+[ext_resource type="Shader" uid="uid://crxyoau1r26kw" path="res://assets/shaders/color_emission.gdshader" id="1_vkmpf"]
+[ext_resource type="Script" uid="uid://bqt68ahr1bb5o" path="res://entities/shared/custom_resources/sun_light_sprite/sun_light_sprite.gd" id="2_bhope"]
+[ext_resource type="Script" uid="uid://40gao2bmkkln" path="res://entities/shared/components/day_night/sun_light_component.gd" id="3_5s7j0"]
+[ext_resource type="Script" uid="uid://nd0cgwox3ilr" path="res://entities/shared/components/day_night/local_light_component.gd" id="4_c7o06"]
+[ext_resource type="Script" uid="uid://dor70mxlpio1c" path="res://entities/shared/components/random_boxed_movement_component.gd" id="5_bhope"]
+[ext_resource type="Script" uid="uid://08yjrlp5xd67" path="res://entities/shared/components/light_component.gd" id="6_5s7j0"]
+[ext_resource type="Script" uid="uid://br4pihmg15g1q" path="res://entities/shared/special_objects/local_light_area/local_light_area.gd" id="7_c7o06"]
+[ext_resource type="Script" uid="uid://cypjbj46dbky5" path="res://entities/shared/components/state_toggle_component.gd" id="8_rct63"]
+[ext_resource type="Script" uid="uid://qlodgrr6dme2" path="res://entities/shared/components/spawning/anchored_component.gd" id="10_ybvxc"]
+[ext_resource type="Script" uid="uid://c3xwrijl78j71" path="res://entities/shared/components/spawning/movement_spawn_anchor_component.gd" id="11_jyuj5"]
+[ext_resource type="Resource" uid="uid://c3swkwov07055" path="res://assets/resources/anchors/firefly.tres" id="12_e523w"]
+[ext_resource type="Script" uid="uid://cmmgmqsi6jgi8" path="res://entities/shared/components/random_lifetime.gd" id="13_jyuj5"]
+[ext_resource type="Script" uid="uid://d2j50xdw7yj7p" path="res://entities/shared/components/shader_alpha_animation_component.gd" id="14_e523w"]
+
+[sub_resource type="Animation" id="Animation_m1cu2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SunLightSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ShaderAlphaAnimationComponent:alpha_value")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SpotLight3D/LightComponent:base_energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.38]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SpotLight3D/SelfLight/CollisionShape3D/LocalLightComponent:light_energy")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.3]
+}
+
+[sub_resource type="Animation" id="Animation_yigj5"]
+resource_name = "dead"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ShaderAlphaAnimationComponent:alpha_value")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SpotLight3D/SelfLight/CollisionShape3D/LocalLightComponent:light_energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_bhope"]
+resource_name = "idle"
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SunLightSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.1666666, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 1, 0, 1, 2, 1]
+}
+
+[sub_resource type="Animation" id="Animation_e523w"]
+resource_name = "spawn"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ShaderAlphaAnimationComponent:alpha_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpotLight3D/LightComponent:base_energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.38]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5s7j0"]
+_data = {
+&"RESET": SubResource("Animation_m1cu2"),
+&"dead": SubResource("Animation_yigj5"),
+&"idle": SubResource("Animation_bhope"),
+&"spawn": SubResource("Animation_e523w")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qg7io"]
+render_priority = 0
+shader = ExtResource("1_vkmpf")
+shader_parameter/sprite_texture = ExtResource("1_m1cu2")
+shader_parameter/emission_color_mask = Color(1, 0.9882353, 0.2509804, 1)
+shader_parameter/color_to_emit = Color(0.86646307, 0.8487441, 3.85046e-07, 1)
+shader_parameter/emission_strengh = 11.44
+shader_parameter/alpha = 1.0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yigj5"]
+animation = &"spawn"
+play_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_c7o06"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m1i4j"]
+animation = &"dead"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e523w"]
+animation = &"spawn"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yigj5"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_m1i4j"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_e523w"]
+advance_mode = 2
+advance_expression = "!alive"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8voox"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xcy1b"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_8rpam"]
+states/End/position = Vector2(1033, 133)
+states/Start/position = Vector2(151, 113)
+states/dead/node = SubResource("AnimationNodeAnimation_yigj5")
+states/dead/position = Vector2(733, 133)
+states/idle/node = SubResource("AnimationNodeAnimation_c7o06")
+states/idle/position = Vector2(536, 133)
+states/kill/node = SubResource("AnimationNodeAnimation_m1i4j")
+states/kill/position = Vector2(886, 133)
+states/spawn/node = SubResource("AnimationNodeAnimation_e523w")
+states/spawn/position = Vector2(334, 133)
+transitions = ["Start", "spawn", SubResource("AnimationNodeStateMachineTransition_yigj5"), "spawn", "idle", SubResource("AnimationNodeStateMachineTransition_m1i4j"), "idle", "dead", SubResource("AnimationNodeStateMachineTransition_e523w"), "dead", "kill", SubResource("AnimationNodeStateMachineTransition_8voox"), "kill", "End", SubResource("AnimationNodeStateMachineTransition_xcy1b")]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_crh21"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8rpam"]
+size = Vector3(0.2, 0.2, 0.2)
+
+[node name="Firefly" type="Node3D" unique_id=935723764]
+
+[node name="ShaderAlphaAnimationComponent" type="Node" parent="." unique_id=932428118 node_paths=PackedStringArray("controlled_shader_host")]
+script = ExtResource("14_e523w")
+controlled_shader_host = NodePath("../SunLightSprite")
+metadata/_custom_type_script = "uid://d2j50xdw7yj7p"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=928689067]
+libraries/ = SubResource("AnimationLibrary_5s7j0")
+
+[node name="SunLightSprite" type="Sprite3D" parent="." unique_id=572144033 node_paths=PackedStringArray("global_light_component", "local_light_component")]
+material_override = SubResource("ShaderMaterial_qg7io")
+texture_filter = 0
+texture = ExtResource("1_m1cu2")
+hframes = 3
+script = ExtResource("2_bhope")
+min_energy = 0.4
+global_light_component = NodePath("SunLightComponent")
+local_light_component = NodePath("../LightCatch/LocalLightComponent")
+face_y = true
+metadata/_custom_type_script = "uid://bqt68ahr1bb5o"
+
+[node name="SunLightComponent" type="Node" parent="SunLightSprite" unique_id=1671286198]
+script = ExtResource("3_5s7j0")
+metadata/_custom_type_script = "uid://40gao2bmkkln"
+
+[node name="RandomBoxedMovementComponent" type="Node" parent="SunLightSprite" unique_id=1019275874 node_paths=PackedStringArray("home_anchor")]
+script = ExtResource("5_bhope")
+home_anchor = NodePath("../..")
+radius = 2.0
+metadata/_custom_type_script = "uid://dor70mxlpio1c"
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=883160482]
+tree_root = SubResource("AnimationNodeStateMachine_8rpam")
+advance_expression_base_node = NodePath("../RandomLifetime")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1324205519]
+light_color = Color(0.86646307, 0.8487441, 3.85046e-07, 1)
+light_energy = 0.38
+light_volumetric_fog_energy = 2.15
+spot_range = 1.3
+spot_attenuation = -1.48
+
+[node name="SelfLight" type="Area3D" parent="SpotLight3D" unique_id=2120362856 node_paths=PackedStringArray("local_light", "state")]
+script = ExtResource("7_c7o06")
+local_light = NodePath("CollisionShape3D/LocalLightComponent")
+state = NodePath("StateToggleComponent")
+metadata/_custom_type_script = "uid://br4pihmg15g1q"
+
+[node name="StateToggleComponent" type="Node" parent="SpotLight3D/SelfLight" unique_id=426528698]
+script = ExtResource("8_rct63")
+enabled = true
+metadata/_custom_type_script = "uid://cypjbj46dbky5"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpotLight3D/SelfLight" unique_id=1318566764]
+shape = SubResource("BoxShape3D_crh21")
+
+[node name="LocalLightComponent" type="Node" parent="SpotLight3D/SelfLight/CollisionShape3D" unique_id=1748201730]
+script = ExtResource("4_c7o06")
+is_inside = true
+light_energy = 0.3
+light_color = Color(0.86646307, 0.8487441, 3.85046e-07, 1)
+metadata/_custom_type_script = "uid://nd0cgwox3ilr"
+
+[node name="LightComponent" type="Node" parent="SpotLight3D" unique_id=276592524 node_paths=PackedStringArray("controlled_light")]
+script = ExtResource("6_5s7j0")
+controlled_light = NodePath("..")
+base_energy = 0.38
+light_color = Color(0.86646307, 0.8487441, 3.85046e-07, 1)
+fog_energy = 2.15
+spot_range = 1.3
+metadata/_custom_type_script = "uid://08yjrlp5xd67"
+
+[node name="LightCatch" type="Area3D" parent="." unique_id=486496307]
+collision_layer = 536870912
+collision_mask = 0
+
+[node name="LocalLightComponent" type="Node" parent="LightCatch" unique_id=443033072]
+script = ExtResource("4_c7o06")
+metadata/_custom_type_script = "uid://nd0cgwox3ilr"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LightCatch" unique_id=260928200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0031824112, -0.013549805, -0.0037841797)
+shape = SubResource("BoxShape3D_8rpam")
+
+[node name="AnchoredComponent" type="Node" parent="." unique_id=1102059155 node_paths=PackedStringArray("spawn_anchor_component")]
+script = ExtResource("10_ybvxc")
+spawn_anchor_component = NodePath("../MovementSpawnAnchorComponent")
+metadata/_custom_type_script = "uid://qlodgrr6dme2"
+
+[node name="MovementSpawnAnchorComponent" type="Node" parent="." unique_id=243002554 node_paths=PackedStringArray("anchor_root")]
+script = ExtResource("11_jyuj5")
+anchor_root = NodePath("..")
+anchor_configuration = ExtResource("12_e523w")
+metadata/_custom_type_script = "uid://c3xwrijl78j71"
+
+[node name="RandomLifetime" type="Node" parent="." unique_id=941758585]
+script = ExtResource("13_jyuj5")
+min_lifetime_ticks = 250
+max_lifetime_ticks = 800
+metadata/_custom_type_script = "uid://cmmgmqsi6jgi8"
+
+[connection signal="new_position" from="SunLightSprite/RandomBoxedMovementComponent" to="." method="set_global_position"]
+[connection signal="change_parent" from="AnchoredComponent" to="." method="reparent"]
+[connection signal="moved_and_anchored" from="AnchoredComponent" to="SunLightSprite/RandomBoxedMovementComponent" method="anchor_now"]
+[connection signal="no_anchor_found" from="AnchoredComponent" to="." method="queue_free"]

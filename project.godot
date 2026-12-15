@@ -54,7 +54,10 @@ enabled=PackedStringArray("res://addons/gameconsole/plugin.cfg", "res://addons/r
 folder_colors={
 "res://assets/": "blue",
 "res://assets/resources/handbook/": "pink",
-"res://entities/": "orange"
+"res://entities/": "orange",
+"res://entities/debug/": "yellow",
+"res://entities/game/": "green",
+"res://entities/shared/": "red"
 }
 
 [gui]

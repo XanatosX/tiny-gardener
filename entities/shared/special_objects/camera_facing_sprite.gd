@@ -12,6 +12,8 @@ var _camera: Camera3D:
 
 func _process(_delta: float) -> void:
 	var initial_rotation: Vector3 = rotation
+	if _camera == null:
+		return
 	look_at(_camera.global_position)
 	if not face_x:
 		rotation.x = initial_rotation.x

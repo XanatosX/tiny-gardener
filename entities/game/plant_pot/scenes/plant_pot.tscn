@@ -15,6 +15,9 @@
 [ext_resource type="Resource" uid="uid://mfkxuoodib0u" path="res://assets/resources/actions/water_action.tres" id="12_umgjp"]
 [ext_resource type="Resource" uid="uid://c8fdw34f7013b" path="res://assets/resources/actions/harvest_action.tres" id="14_um627"]
 [ext_resource type="Resource" uid="uid://qpro4vmudgns" path="res://assets/resources/actions/fertilize_action.tres" id="18_7e8qe"]
+[ext_resource type="Script" uid="uid://c3xwrijl78j71" path="res://entities/shared/components/spawning/movement_spawn_anchor_component.gd" id="25_ek2aq"]
+[ext_resource type="Resource" uid="uid://c3swkwov07055" path="res://assets/resources/anchors/firefly.tres" id="26_03dkf"]
+[ext_resource type="Script" uid="uid://cypjbj46dbky5" path="res://entities/shared/components/state_toggle_component.gd" id="27_03dkf"]
 [ext_resource type="Script" uid="uid://dlcj66bkebjn3" path="res://entities/shared/object_interaction/action_handler/water_action_handler.gd" id="30_6nrcc"]
 [ext_resource type="Script" uid="uid://c3gue52j250py" path="res://entities/shared/components/plant_component.gd" id="31_7v2ng"]
 [ext_resource type="Script" uid="uid://cnid17437uypb" path="res://entities/shared/object_interaction/action_handler/plant_plant_action_handler.gd" id="31_30bna"]
@@ -155,8 +158,59 @@ metadata/_custom_type_script = "uid://dat1fmrqfuwr5"
 script = ExtResource("36_30bna")
 metadata/_custom_type_script = "uid://t7mdd3skv1lh"
 
+[node name="FireflyAnchors" type="Node3D" parent="." unique_id=513347611]
+
+[node name="FireflyAnchor1" type="Node3D" parent="FireflyAnchors" unique_id=261822228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14948006, 0.9449553, -0.016946867)
+
+[node name="MovementSpawnAnchorComponent" type="Node" parent="FireflyAnchors/FireflyAnchor1" unique_id=1266577599 node_paths=PackedStringArray("anchor_root", "optional_active_state")]
+script = ExtResource("25_ek2aq")
+is_target = true
+anchor_root = NodePath("..")
+anchor_configuration = ExtResource("26_03dkf")
+optional_active_state = NodePath("../../../StateToggleComponent")
+metadata/_custom_type_script = "uid://c3xwrijl78j71"
+
+[node name="FireflyAnchor2" type="Node3D" parent="FireflyAnchors" unique_id=1483980365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28923798, 0.5243776, 0.40546858)
+
+[node name="MovementSpawnAnchorComponent" type="Node" parent="FireflyAnchors/FireflyAnchor2" unique_id=2070633483 node_paths=PackedStringArray("anchor_root", "optional_active_state")]
+script = ExtResource("25_ek2aq")
+is_target = true
+anchor_root = NodePath("..")
+anchor_configuration = ExtResource("26_03dkf")
+optional_active_state = NodePath("../../../StateToggleComponent")
+metadata/_custom_type_script = "uid://c3xwrijl78j71"
+
+[node name="FireflyAnchor3" type="Node3D" parent="FireflyAnchors" unique_id=500840142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25827086, 0.3542202, -0.005624205)
+
+[node name="MovementSpawnAnchorComponent" type="Node" parent="FireflyAnchors/FireflyAnchor3" unique_id=667388104 node_paths=PackedStringArray("anchor_root", "optional_active_state")]
+script = ExtResource("25_ek2aq")
+is_target = true
+anchor_root = NodePath("..")
+anchor_configuration = ExtResource("26_03dkf")
+optional_active_state = NodePath("../../../StateToggleComponent")
+metadata/_custom_type_script = "uid://c3xwrijl78j71"
+
+[node name="FireflyAnchor4" type="Node3D" parent="FireflyAnchors" unique_id=2133920046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2588055, 0.30606252, -0.23357078)
+
+[node name="MovementSpawnAnchorComponent" type="Node" parent="FireflyAnchors/FireflyAnchor4" unique_id=1412698954 node_paths=PackedStringArray("anchor_root", "optional_active_state")]
+script = ExtResource("25_ek2aq")
+is_target = true
+anchor_root = NodePath("..")
+anchor_configuration = ExtResource("26_03dkf")
+optional_active_state = NodePath("../../../StateToggleComponent")
+metadata/_custom_type_script = "uid://c3xwrijl78j71"
+
+[node name="StateToggleComponent" type="Node" parent="." unique_id=177403687]
+script = ExtResource("27_03dkf")
+metadata/_custom_type_script = "uid://cypjbj46dbky5"
+
 [connection signal="active_state_changed" from="." to="InteractionArea" method="set_monitoring"]
 [connection signal="active_state_changed" from="." to="InteractionArea" method="set_monitorable"]
+[connection signal="active_state_changed" from="." to="StateToggleComponent" method="set_state"]
 [connection signal="health_state_changed" from="Node3D/WarningSymbols" to="Node3D/WarningSymbols/Health" method="set_severity"]
 [connection signal="nutrition_state_changed" from="Node3D/WarningSymbols" to="Node3D/WarningSymbols/NutritionSymbol" method="set_severity"]
 [connection signal="water_state_changed" from="Node3D/WarningSymbols" to="Node3D/WarningSymbols/WaterSymbol" method="set_severity"]

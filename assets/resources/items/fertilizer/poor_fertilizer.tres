@@ -10,10 +10,11 @@
 [ext_resource type="Resource" uid="uid://dxtva1dhfmq15" path="res://assets/resources/translations/items/fertilizer_name.tres" id="5_6stah"]
 [ext_resource type="Resource" uid="uid://bfi6nkjxdyjsn" path="res://assets/resources/translations/standard_quality_name.tres" id="6_4g3ka"]
 [ext_resource type="Texture2D" uid="uid://d2dufwqc0056g" path="res://assets/atlas/icons/fertilizer_icon.tres" id="9_l0y7m"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="11_7v0j3"]
 
 [resource]
 script = ExtResource("4_kbo2t")
-amount = 20.0
+amount = 30.0
 display_name = ExtResource("5_6stah")
 description = ExtResource("4_vh0nl")
 icon = ExtResource("9_l0y7m")

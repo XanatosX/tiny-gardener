@@ -9,6 +9,7 @@ class_name GameSettings extends Resource
 
 @export var auto_save_interval_minutes: float = 5
 @export var auto_save_active: bool = true
+@export var use_24_hour_clock: bool = true
 
 func _init() -> void:
 	creation_date = Time.get_unix_time_from_system()

@@ -152,13 +152,15 @@ msgstr "Reset object"
 msgid "ITEM_LABEL"
 msgstr ""
 
-msgid "tiny-gardener"
-msgstr ""
-
 #: assets/resources/translations/buy.tres
 #: assets/resources/translations/shop_buy_tab.tres
 msgid "BUY"
 msgstr "Buy"
+
+#. TRANSLATORS: Requires a single "%02d" placeholder
+#: assets/resources/translations/day_template.tres
+msgid "DAY_TEMPLATE"
+msgstr "Day: %02d"
 
 #: assets/resources/translations/door_farm.tres
 msgid "DOOR_FARM_NAME"

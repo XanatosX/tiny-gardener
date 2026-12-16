@@ -121,6 +121,7 @@ metadata/_custom_type_script = "uid://dj16ruuy3ivl"
 [node name="WaterActionHandler" type="Node" parent="ObjectInteraction" unique_id=1790146994 node_paths=PackedStringArray("water_component")]
 script = ExtResource("30_6nrcc")
 water_component = NodePath("../../PotComponent/WaterComponent")
+water_amount = 25.0
 action = ExtResource("12_umgjp")
 metadata/_custom_type_script = "uid://dlcj66bkebjn3"
 

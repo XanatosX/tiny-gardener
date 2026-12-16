@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cci732y88323v"]
+
+[ext_resource type="Material" uid="uid://kwmwaahv82da" path="res://assets/resources/materials/frosted_ui_material.tres" id="1_livyo"]
+[ext_resource type="Script" uid="uid://bngqval8eaups" path="res://entities/shared/special_objects/frosted_glass_control_panel/frosted_glass_control_panel.gd" id="2_ywsic"]
+[ext_resource type="Script" uid="uid://cq7y8qsmb0fik" path="res://entities/game/ui_clock/scripts/time_label.gd" id="3_bgt2g"]
+[ext_resource type="Script" uid="uid://ca5fw3x0axkmw" path="res://entities/shared/components/day_night/day_night_component.gd" id="4_cvqy1"]
+[ext_resource type="Script" uid="uid://dgw6uyqdwxfhl" path="res://entities/game/ui_clock/scripts/day_label.gd" id="4_ywsic"]
+[ext_resource type="Resource" uid="uid://ctdl6hn1wpcfl" path="res://assets/resources/translations/day_template.tres" id="5_bgt2g"]
+
+[node name="UiClock" type="PanelContainer" unique_id=1436767860]
+material = ExtResource("1_livyo")
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+size_flags_horizontal = 4
+script = ExtResource("2_ywsic")
+metadata/_custom_type_script = "uid://bngqval8eaups"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1752473655]
+layout_mode = 2
+
+[node name="Time" type="Label" parent="VBoxContainer" unique_id=782029618 node_paths=PackedStringArray("day_night_component")]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "00:00"
+script = ExtResource("3_bgt2g")
+day_night_component = NodePath("../../DayNightComponent")
+metadata/_custom_type_script = "uid://cq7y8qsmb0fik"
+
+[node name="Day" type="Label" parent="VBoxContainer" unique_id=243099470 node_paths=PackedStringArray("day_night_component")]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "DAY: XX"
+script = ExtResource("4_ywsic")
+day_night_component = NodePath("../../DayNightComponent")
+day_template = ExtResource("5_bgt2g")
+metadata/_custom_type_script = "uid://dgw6uyqdwxfhl"
+
+[node name="DayNightComponent" type="Node" parent="." unique_id=723329924]
+script = ExtResource("4_cvqy1")
+metadata/_custom_type_script = "uid://ca5fw3x0axkmw"

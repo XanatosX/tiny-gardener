@@ -27,6 +27,8 @@ var _midday_tick: int = 0
 var _sunset_tick: int = 0
 var _midnight_tick: int = 0
 
+var _current_day: int = 1
+
 var _tracked_components: Array[DayNightComponent] = []
 
 func _ready() -> void:
@@ -74,10 +76,13 @@ func _on_tick() -> void:
 	_current_day_tick += 1
 	if _current_day_tick >= configuration.day_length:
 		_current_day_tick = 0
+		_current_day += 1
 
 	for component: DayNightComponent in _tracked_components:
-		component.day_percentage = _current_day_tick
+		component.day_tick = _current_day_tick
+		component.day_percentage = float(_current_day_tick) / float(configuration.day_length)
 		component.current_time = _current_day_phase
+		component.day_number = _current_day
 
 func _define_current_state() -> void:
 	if _current_day_tick < _sunrise_tick or _current_day_tick > _midnight_tick:
@@ -112,6 +117,7 @@ func get_current_day_time() -> DayTime:
 
 func game_saving(save_game: SaveGame) -> void:
 	save_game.day_time_tick = _current_day_tick
+	save_game.current_day = _current_day
 
 func game_loaded(save_game: SaveGame) -> void:
 	if save_game.last_save_date_unix_time == 0:
@@ -121,3 +127,4 @@ func game_loaded(save_game: SaveGame) -> void:
 	
 	_on_tick()
 	_current_day_tick -= 1
+	_current_day = save_game.current_day

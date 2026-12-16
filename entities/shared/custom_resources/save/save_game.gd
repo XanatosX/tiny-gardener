@@ -8,6 +8,7 @@ const save_path_debug: String = "user://save.tres"
 @export var last_save_date_unix_time: float
 
 @export var day_time_tick: int = 0
+@export var current_day: int = 0
 
 @export var game_data: GameData
 @export var sequences: Sequences

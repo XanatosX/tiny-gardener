@@ -106,7 +106,6 @@ func _play_new_track() -> void:
 
 	_active_player.stream = _active_track.track
 	_active_player.volume_linear = _get_track_volume(_active_track) * _get_volume_multiplier()
-	print(_active_player.volume_linear)
 	track_changed.emit(_active_track)
 	_create_next_track_timer(_active_track)
 	_active_player.play()

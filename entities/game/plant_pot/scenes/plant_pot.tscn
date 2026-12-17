@@ -5,16 +5,19 @@
 [ext_resource type="Script" uid="uid://cfa0u35jbiot0" path="res://entities/game/plant_pot/scripts/warnings_symbols.gd" id="4_0lq5y"]
 [ext_resource type="Script" uid="uid://ccy5i5jbx0c1o" path="res://entities/game/plant_pot/scripts/plant_sprite.gd" id="4_mvb64"]
 [ext_resource type="Script" uid="uid://40gao2bmkkln" path="res://entities/shared/components/day_night/sun_light_component.gd" id="4_um627"]
-[ext_resource type="Texture2D" uid="uid://cw07gr7nk1h8l" path="res://assets/atlas/icons/nutrition_icon.tres" id="5_0lq5y"]
 [ext_resource type="Script" uid="uid://nd0cgwox3ilr" path="res://entities/shared/components/day_night/local_light_component.gd" id="5_7e8qe"]
-[ext_resource type="Texture2D" uid="uid://bg2ubgonp2gq2" path="res://assets/atlas/icons/water_icon.tres" id="5_ut6q3"]
+[ext_resource type="Resource" uid="uid://bthnrrsl5mmvx" path="res://assets/resources/warnings_thresholds/resource_warning.tres" id="6_82rom"]
 [ext_resource type="Script" uid="uid://dkpt3k8dkvmj3" path="res://entities/shared/object_interaction/object_interaction.gd" id="6_mvb64"]
 [ext_resource type="Script" uid="uid://bljiw324g4gpj" path="res://entities/game/plant_pot/scripts/warning_symbol.gd" id="6_ut6q3"]
-[ext_resource type="Texture2D" uid="uid://is2kjfao5nd8" path="res://assets/atlas/icons/health_icon.tres" id="9_e02nr"]
+[ext_resource type="Texture2D" uid="uid://wkag68ui3453" path="res://assets/atlas/icons/warn_icons/water_warning_icon.tres" id="7_82rom"]
+[ext_resource type="Texture2D" uid="uid://dxtk67oikldsf" path="res://assets/atlas/icons/warn_icons/nutrition_warning_icon.tres" id="9_82rom"]
+[ext_resource type="Texture2D" uid="uid://b4xftc7ejrrbk" path="res://assets/atlas/icons/warn_icons/health_warning_icon.tres" id="10_82rom"]
 [ext_resource type="Resource" uid="uid://dl7i8ciu8qacd" path="res://assets/resources/actions/plant_action.tres" id="12_p2ary"]
 [ext_resource type="Resource" uid="uid://mfkxuoodib0u" path="res://assets/resources/actions/water_action.tres" id="12_umgjp"]
 [ext_resource type="Resource" uid="uid://c8fdw34f7013b" path="res://assets/resources/actions/harvest_action.tres" id="14_um627"]
 [ext_resource type="Resource" uid="uid://qpro4vmudgns" path="res://assets/resources/actions/fertilize_action.tres" id="18_7e8qe"]
+[ext_resource type="Script" uid="uid://cpg7wdoq7xsw8" path="res://entities/shared/object_interaction/action_handler/inspect_plant_handler.gd" id="20_px22l"]
+[ext_resource type="Resource" uid="uid://cr8h86saeemwx" path="res://assets/resources/actions/inspect_plant.tres" id="21_82rom"]
 [ext_resource type="Script" uid="uid://c3xwrijl78j71" path="res://entities/shared/components/spawning/movement_spawn_anchor_component.gd" id="25_ek2aq"]
 [ext_resource type="Resource" uid="uid://c3swkwov07055" path="res://assets/resources/anchors/firefly.tres" id="26_03dkf"]
 [ext_resource type="Script" uid="uid://cypjbj46dbky5" path="res://entities/shared/components/state_toggle_component.gd" id="27_03dkf"]
@@ -65,25 +68,26 @@ pot_visuals = NodePath("../..")
 water_component = NodePath("../../PotComponent/WaterComponent")
 nutrition_component = NodePath("../../PotComponent/NutritionComponent")
 health_component = NodePath("../../PotComponent/HealthComponent")
+warning_threshold = ExtResource("6_82rom")
 metadata/_custom_type_script = "uid://cfa0u35jbiot0"
 
 [node name="WaterSymbol" type="Sprite3D" parent="Node3D/WarningSymbols" unique_id=1060823749]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19226074, 0)
 texture_filter = 0
-texture = ExtResource("5_ut6q3")
+texture = ExtResource("7_82rom")
 script = ExtResource("6_ut6q3")
 metadata/_custom_type_script = "uid://bljiw324g4gpj"
 
 [node name="NutritionSymbol" type="Sprite3D" parent="Node3D/WarningSymbols" unique_id=230066929]
 texture_filter = 0
-texture = ExtResource("5_0lq5y")
+texture = ExtResource("9_82rom")
 script = ExtResource("6_ut6q3")
 metadata/_custom_type_script = "uid://bljiw324g4gpj"
 
 [node name="Health" type="Sprite3D" parent="Node3D/WarningSymbols" unique_id=1439259695]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.177, 0)
 texture_filter = 0
-texture = ExtResource("9_e02nr")
+texture = ExtResource("10_82rom")
 script = ExtResource("6_ut6q3")
 metadata/_custom_type_script = "uid://bljiw324g4gpj"
 
@@ -130,6 +134,12 @@ script = ExtResource("32_yko85")
 nutrition_component = NodePath("../../PotComponent/NutritionComponent")
 action = ExtResource("18_7e8qe")
 metadata/_custom_type_script = "uid://bi846e8c2q7vp"
+
+[node name="InspectPlantHandler" type="Node" parent="ObjectInteraction" unique_id=1370074924 node_paths=PackedStringArray("pot_component")]
+script = ExtResource("20_px22l")
+pot_component = NodePath("../../PotComponent")
+action = ExtResource("21_82rom")
+metadata/_custom_type_script = "uid://cpg7wdoq7xsw8"
 
 [node name="PotComponent" type="Node" parent="." unique_id=1360078074 node_paths=PackedStringArray("plant_component", "health_component", "water_component", "nutrition_component")]
 unique_name_in_owner = true

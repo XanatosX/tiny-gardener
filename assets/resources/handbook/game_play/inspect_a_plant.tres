@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="TextHandbookEntry" format=3 uid="uid://cirqhobypp3wp"]
+
+[ext_resource type="Script" uid="uid://b6hgi2m53g1k6" path="res://entities/shared/custom_resources/handbook/text_types/handbook_text_type.gd" id="1_75bw8"]
+[ext_resource type="Resource" uid="uid://bg4cnjohsehhy" path="res://assets/resources/handbook_entry_text/inspect/handbook_inspect_description.tres" id="1_d02e4"]
+[ext_resource type="Resource" uid="uid://dyutihhic0gq0" path="res://assets/resources/handbook_entry_text/inspect/handbook_inspect_name.tres" id="2_63pvh"]
+[ext_resource type="Script" uid="uid://dtab4ex7bechl" path="res://entities/shared/custom_resources/handbook/text_handbook_entry.gd" id="2_ia71o"]
+[ext_resource type="Texture2D" uid="uid://c8g1mu2oa1vxd" path="res://assets/atlas/actions/inspect_action_icon.tres" id="2_rjyrt"]
+[ext_resource type="Resource" uid="uid://c6nijmh3lat8t" path="res://assets/resources/handbook_identifier/inspect_plant.tres" id="2_vttcy"]
+[ext_resource type="Script" uid="uid://dv4ncw5yxqhil" path="res://entities/shared/custom_resources/handbook/unlock_conditions/unlock_condition.gd" id="3_moyyy"]
+[ext_resource type="Script" uid="uid://bc0gqca4fgqti" path="res://entities/shared/custom_resources/handbook/text_types/handbook_basic_text.gd" id="4_frg84"]
+[ext_resource type="Resource" uid="uid://c0tmxnn2msk8p" path="res://assets/resources/items/upgrades/initial_pot_upgrade.tres" id="4_moyyy"]
+[ext_resource type="Resource" uid="uid://b10oxkhy2y0kj" path="res://assets/resources/handbook_entry_text/inspect/handbook_entry_inspect.tres" id="5_frg84"]
+[ext_resource type="Script" uid="uid://dnjl6ma4qitci" path="res://entities/shared/custom_resources/handbook/unlock_conditions/upgrade_bought_unlock_condition.gd" id="5_vttcy"]
+[ext_resource type="PackedScene" uid="uid://dmnhjrcyx0dga" path="res://entities/game/ui_handbook/scenes/ui_handbook_text.tscn" id="6_63pvh"]
+[ext_resource type="Texture2D" uid="uid://bjdbyaxaqyh8o" path="res://assets/textures/screenshots/inspect_plant_screenshot.jpg" id="6_i0v71"]
+[ext_resource type="Script" uid="uid://h07yfs2s63oe" path="res://entities/shared/custom_resources/handbook/text_types/handbook_image_type.gd" id="7_oaert"]
+
+[sub_resource type="Resource" id="Resource_qvbm7"]
+script = ExtResource("7_oaert")
+image = ExtResource("6_i0v71")
+image_size = Vector2i(750, 375)
+metadata/_custom_type_script = "uid://h07yfs2s63oe"
+
+[sub_resource type="Resource" id="Resource_f21qh"]
+script = ExtResource("4_frg84")
+translation = ExtResource("5_frg84")
+centered = true
+metadata/_custom_type_script = "uid://bc0gqca4fgqti"
+
+[sub_resource type="Resource" id="Resource_i0rg3"]
+script = ExtResource("5_vttcy")
+item = ExtResource("4_moyyy")
+metadata/_custom_type_script = "uid://dnjl6ma4qitci"
+
+[resource]
+script = ExtResource("2_ia71o")
+handbook_parts = Array[ExtResource("1_75bw8")]([SubResource("Resource_qvbm7"), SubResource("Resource_f21qh")])
+unlock_conditions = Array[ExtResource("3_moyyy")]([SubResource("Resource_i0rg3")])
+identifier = ExtResource("2_vttcy")
+icon = ExtResource("2_rjyrt")
+group = 1
+display_name = ExtResource("2_63pvh")
+description = ExtResource("1_d02e4")
+scene_template = ExtResource("6_63pvh")
+metadata/_custom_type_script = "uid://dtab4ex7bechl"

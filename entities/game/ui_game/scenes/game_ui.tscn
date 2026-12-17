@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://coc2oftrmdr1i"]
 
 [ext_resource type="Script" uid="uid://d0wf8jyrnoehb" path="res://entities/game/ui_game/ui_game.gd" id="1_fnsaa"]
-[ext_resource type="PackedScene" uid="uid://bsyoqcxl8wjqm" path="res://entities/game/ui_plant_health/scenes/ui_plant_health.tscn" id="1_tnwl8"]
 [ext_resource type="Texture2D" uid="uid://dq33eu2ghwx0m" path="res://assets/atlas/icons/coin_icon.tres" id="2_2ukhv"]
 [ext_resource type="Material" uid="uid://kwmwaahv82da" path="res://assets/resources/materials/frosted_ui_material.tres" id="2_p0uwn"]
 [ext_resource type="Script" uid="uid://cmvtgf7fboxaq" path="res://entities/shared/special_objects/animated_labels/animated_label.gd" id="2_qpt2f"]
@@ -98,15 +97,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="UiPlantHealth" parent="BottomCenterPanel" unique_id=1978071801 instance=ExtResource("1_tnwl8")]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -500.0
-offset_bottom = 0.0
-grow_vertical = 0
-
 [node name="UiHotbar" parent="BottomCenterPanel" unique_id=680756559 instance=ExtResource("3_mis41")]
 layout_mode = 1
 debug_plant = ExtResource("4_puw5e")
@@ -128,9 +118,6 @@ layout_mode = 2
 theme_override_constants/margin_bottom = 20
 spawn_offset = Vector2(450, 0)
 
-[connection signal="_hide_pot_data" from="." to="BottomCenterPanel/UiPlantHealth" method="hide"]
-[connection signal="_hide_pot_data" from="." to="BottomCenterPanel/UiPlantHealth" method="hide_ui"]
-[connection signal="_show_pot_data" from="." to="BottomCenterPanel/UiPlantHealth" method="show_pot_data"]
 [connection signal="available_actions" from="." to="BottomCenterPanel/UiHotbar" method="actions_changed"]
 [connection signal="delta_money_changed" from="." to="TopPanel/TopBar/MarginContainer/HBoxContainer/MoneyDeltaChange" method="set_value"]
 [connection signal="dialog_end" from="." to="BottomCenterPanel/UiHotbar" method="enable_interaction"]

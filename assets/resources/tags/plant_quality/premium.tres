@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Tag" format=3 uid="uid://cdndqxjie6u35"]
+
+[ext_resource type="Resource" uid="uid://bolfj0e2f4jq7" path="res://assets/resources/translations/premium_quality_name.tres" id="1_206n6"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="2_d71q2"]
+
+[resource]
+script = ExtResource("2_d71q2")
+show_in_handbook = false
+display_name = ExtResource("1_206n6")
+background_color = Color(0.14117648, 0.62352943, 0.87058824, 1)
+metadata/_custom_type_script = "uid://q6wl73snqd3t"

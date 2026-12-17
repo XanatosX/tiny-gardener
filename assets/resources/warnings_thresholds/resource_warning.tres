@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="WarningThreshold" format=3 uid="uid://bthnrrsl5mmvx"]
+
+[ext_resource type="Script" uid="uid://sxksffsjo35h" path="res://entities/shared/custom_resources/warning_thresholds/warning_threshold.gd" id="1_g7s6s"]
+
+[resource]
+script = ExtResource("1_g7s6s")
+metadata/_custom_type_script = "uid://sxksffsjo35h"

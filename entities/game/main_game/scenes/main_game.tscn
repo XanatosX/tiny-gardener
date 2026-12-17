@@ -90,6 +90,7 @@
 [ext_resource type="Resource" uid="uid://c3swkwov07055" path="res://assets/resources/anchors/firefly.tres" id="80_exry8"]
 [ext_resource type="Script" uid="uid://nd0cgwox3ilr" path="res://entities/shared/components/day_night/local_light_component.gd" id="80_oqqo2"]
 [ext_resource type="Script" uid="uid://cypjbj46dbky5" path="res://entities/shared/components/state_toggle_component.gd" id="81_np5fp"]
+[ext_resource type="PackedScene" uid="uid://kq0rlfej7syx" path="res://entities/game/ui_plant_display/scenes/plant_display.tscn" id="90_j4mty"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8rpam"]
 size = Vector3(49.86133, 1, 30.000427)
@@ -1267,6 +1268,21 @@ visible = false
 [node name="Ui3dObjectInspectScreen" parent="Menus" unique_id=17786187 instance=ExtResource("62_4a1as")]
 visible = false
 
+[node name="PlantDisplay" parent="Menus" unique_id=714683361 instance=ExtResource("90_j4mty")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -375.0
+offset_top = -166.0
+offset_right = 375.0
+offset_bottom = 166.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
 [node name="Debug" type="CanvasLayer" parent="." unique_id=31093797]
 
 [node name="DebugUi" parent="Debug" unique_id=829370873 instance=ExtResource("50_f4ptc")]
@@ -1285,8 +1301,7 @@ size_flags_vertical = 4
 [connection signal="items_updated" from="Systems/GameDataSystem" to="Menus/UiHandbook" method="data_changed"]
 [connection signal="money_changed" from="Systems/GameDataSystem" to="UI/GameUi" method="update_money"]
 [connection signal="money_delta_change" from="Systems/GameDataSystem" to="UI/GameUi" method="money_delta_change"]
-[connection signal="hide_pot_information_ui" from="Systems/InteractionSystem" to="UI/GameUi" method="hide_pot_data"]
-[connection signal="show_pot_information_ui" from="Systems/InteractionSystem" to="UI/GameUi" method="show_pot_data"]
+[connection signal="no_interactions_left" from="Systems/InteractionSystem" to="Menus/PlantDisplay" method="hide"]
 [connection signal="update_actions" from="Systems/InteractionSystem" to="UI/GameUi" method="actions_update"]
 [connection signal="upgrades_changed" from="Systems/UpgradeSystem" to="Systems/PotManagerSystem" method="upgrades_changed"]
 [connection signal="upgrades_changed" from="Systems/UpgradeSystem" to="Systems/NutritionRestoreSystem" method="upgrades_changed"]
@@ -1303,9 +1318,12 @@ size_flags_vertical = 4
 [connection signal="dialog_ended" from="Systems/DialogSystem" to="UI/GameUi" method="dialog_ended"]
 [connection signal="dialog_started" from="Systems/DialogSystem" to="UI/GameUi" method="dialog_started"]
 [connection signal="dialog_started" from="Systems/DialogSystem" to="Menus/ShopUi" method="silent_close"]
+[connection signal="dialog_started" from="Systems/DialogSystem" to="Menus/PlantDisplay" method="hide"]
 [connection signal="open_handbook_page" from="Systems/HandbookSystem" to="Menus/UiHandbook" method="open_specific_handbook_entry"]
 [connection signal="show_handbook" from="Systems/HandbookSystem" to="Menus/UiHandbook" method="show"]
+[connection signal="request_close_plant_inspect" from="Systems/InspectSystem" to="Menus/PlantDisplay" method="hide"]
 [connection signal="request_item_inspect" from="Systems/InspectSystem" to="Menus/Ui3dObjectInspectScreen" method="inspect_object"]
+[connection signal="request_plant_inspect" from="Systems/InspectSystem" to="Menus/PlantDisplay" method="_set_display_data"]
 [connection signal="triggered" from="PixellatedLevelContainer/SubViewport/World/HomeInside/ShopTrigger" to="Menus/ShopUi" method="animate_in"]
 [connection signal="trigger" from="PixellatedLevelContainer/SubViewport/World/Situations/GameEndSituation/InventoryUpdatedTrigger" to="PixellatedLevelContainer/SubViewport/World/Situations/GameEndSituation" method="trigger_situation"]
 [connection signal="triggered" from="PixellatedLevelContainer/SubViewport/World/Spawners/Firefly/DayTimeDependentSpawnComponents" to="PixellatedLevelContainer/SubViewport/World/Spawners/Firefly/SpawnComponent" method="spawn_entity"]

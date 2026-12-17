@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://is2kjfao5nd8" path="res://assets/atlas/icons/health_icon.tres" id="9_64w7l"]
 [ext_resource type="Resource" uid="uid://brqkydn5xum3g" path="res://assets/resources/handbook_entry_text/keep_plant_alive_explain_icons.tres" id="10_64w7l"]
 [ext_resource type="Script" uid="uid://c1ddhu7kp1r78" path="res://entities/shared/custom_resources/handbook/text_types/image_table_text.gd" id="10_nsreb"]
+[ext_resource type="Resource" uid="uid://bp0psyucrir4n" path="res://assets/resources/handbook_entry_text/keep_plants_alive_inspect_icon.tres" id="11_k548y"]
+[ext_resource type="Resource" uid="uid://bhscqlq5mdh76" path="res://assets/resources/handbook_entry_text/keep_plants_alive_inspect.tres" id="11_um3ua"]
 [ext_resource type="Resource" uid="uid://b8ntbgmjf6k3r" path="res://assets/resources/handbook_identifier/keep_plant_alive_identifier.tres" id="12_nsreb"]
 [ext_resource type="Script" uid="uid://dv4ncw5yxqhil" path="res://entities/shared/custom_resources/handbook/unlock_conditions/unlock_condition.gd" id="15_q8gv4"]
 [ext_resource type="Resource" uid="uid://c0tmxnn2msk8p" path="res://assets/resources/items/upgrades/initial_pot_upgrade.tres" id="16_um3ua"]
@@ -37,7 +39,7 @@ metadata/_custom_type_script = "uid://dnjl6ma4qitci"
 
 [resource]
 script = ExtResource("2_2u2v4")
-handbook_parts = Array[ExtResource("1_v2o3b")]([ExtResource("4_iovfh"), SubResource("Resource_mwmy6"), ExtResource("10_64w7l")])
+handbook_parts = Array[ExtResource("1_v2o3b")]([ExtResource("4_iovfh"), SubResource("Resource_mwmy6"), ExtResource("10_64w7l"), ExtResource("11_k548y"), ExtResource("11_um3ua")])
 unlock_conditions = Array[ExtResource("15_q8gv4")]([SubResource("Resource_0oqqk")])
 identifier = ExtResource("12_nsreb")
 icon = ExtResource("2_nn8e7")

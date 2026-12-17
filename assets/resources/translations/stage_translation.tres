@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="TextTranslation" format=3 uid="uid://f2gx3d7p0sj5"]
+
+[ext_resource type="Script" uid="uid://bfvieosuddh6k" path="res://addons/resource_translation_plugin/resources/translation_resource.gd" id="1_wu763"]
+
+[resource]
+script = ExtResource("1_wu763")
+key = "STAGE"
+comment = "Related to the growth state, this is used in the UI to list the stage like \"{translation}: current_stage / max_stage\""
+metadata/_custom_type_script = "uid://bfvieosuddh6k"

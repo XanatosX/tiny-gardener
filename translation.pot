@@ -6,6 +6,7 @@
 # res://entities/game/ui_shop/scenes/shop_ui.tscn
 # res://entities/game/ui_debug/scenes/debug_ui.tscn
 # res://entities/game/ui_3d_object_inspect/scenes/UI3DObjectInspectScreen.tscn
+# res://entities/game/ui_plant_display/scenes/plant_display.tscn
 #
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
@@ -55,26 +56,6 @@ msgstr ""
 
 #: entities/game/ui_game/scenes/game_ui.tscn
 msgid "0.00"
-msgstr ""
-
-#: entities/game/ui_plant_health/scenes/ui_plant_health.tscn
-msgid "PLANT_DATA"
-msgstr ""
-
-#: entities/game/ui_plant_health/scenes/ui_plant_health.tscn
-msgid "NAME"
-msgstr ""
-
-#: entities/game/ui_plant_health/scenes/ui_plant_health.tscn
-msgid "PLANT NAME"
-msgstr ""
-
-#: entities/game/ui_plant_health/scenes/ui_plant_health.tscn
-msgid "WATER_STATUS_DESCRIPTION"
-msgstr ""
-
-#: entities/game/ui_plant_health/scenes/ui_plant_health.tscn
-msgid "NUTRITION_STATUS_DESCRIPTION"
 msgstr ""
 
 #: entities/game/ui_shop/scenes/shop_ui.tscn
@@ -129,6 +110,30 @@ msgstr ""
 msgid "ITEM_LABEL"
 msgstr ""
 
+#: entities/game/ui_plant_display/scenes/plant_display.tscn
+msgid "PLANT_NAME"
+msgstr ""
+
+#: entities/game/ui_plant_display/scenes/plant_display.tscn
+msgid "READY_IN"
+msgstr ""
+
+#: entities/game/ui_plant_display/scenes/plant_display.tscn
+msgid "CLOSE"
+msgstr ""
+
+#: assets/resources/handbook_entry_text/inspect/handbook_entry_inspect.tres
+msgid "HANDBOOK_ENTRY_INSPECT"
+msgstr ""
+
+#: assets/resources/handbook_entry_text/inspect/handbook_inspect_description.tres
+msgid "HANDBOOK_ENTRY_INSPECT_DESCRIPTION"
+msgstr ""
+
+#: assets/resources/handbook_entry_text/inspect/handbook_inspect_name.tres
+msgid "HANDBOOK_ENTRY_INSPECT_NAME"
+msgstr ""
+
 #: assets/resources/translations/buy.tres
 #: assets/resources/translations/shop_buy_tab.tres
 msgid "BUY"
@@ -147,6 +152,14 @@ msgstr ""
 msgid "DOOR_HOUSE_NAME"
 msgstr ""
 
+#: assets/resources/translations/growth_state.tres
+msgid "GROWTH_STATE"
+msgstr ""
+
+#: assets/resources/translations/health.tres
+msgid "HEALTH"
+msgstr ""
+
 #: assets/resources/translations/initial_pot_amount_description.tres
 msgid "INITIAL_POT_AMOUNT_DESCRIPTION"
 msgstr ""
@@ -157,6 +170,10 @@ msgstr ""
 
 #: assets/resources/translations/missing_plant.tres
 msgid "NO_PLANT_EXISTING"
+msgstr ""
+
+#: assets/resources/translations/nutrition.tres
+msgid "NUTRITION"
 msgstr ""
 
 #: assets/resources/translations/poor_quality_name.tres
@@ -175,6 +192,11 @@ msgstr ""
 #: assets/resources/translations/shop_upgrade_tab.tres
 #: assets/resources/translations/handbook/upgrades_group.tres
 msgid "UPGRADES"
+msgstr ""
+
+#. TRANSLATORS: Related to the growth state, this is used in the UI to list the stage like "{translation}: current_stage / max_stage"
+#: assets/resources/translations/stage_translation.tres
+msgid "STAGE"
 msgstr ""
 
 #: assets/resources/translations/standard_quality_name.tres
@@ -240,6 +262,14 @@ msgstr ""
 
 #: assets/resources/translations/actions/inspect_action_name.tres
 msgid "ACTION_INSPECT_NAME"
+msgstr ""
+
+#: assets/resources/translations/actions/inspect_plant_description.tres
+msgid "ACTION_INSPECT_PLANT_DESCRIPTION"
+msgstr ""
+
+#: assets/resources/translations/actions/inspect_plant_name.tres
+msgid "ACTION_INSPECT_PLANT_NAME"
 msgstr ""
 
 #: assets/resources/translations/actions/plant_action_description.tres
@@ -470,6 +500,10 @@ msgstr ""
 msgid "BASIC_PLANT_ICON_EXPLANATION"
 msgstr ""
 
+#: assets/resources/translations/handbook/keep_plants_alive_inspect.tres
+msgid "HANDBOOK_KEEP_PLANTS_ALIVE_INSPECT"
+msgstr ""
+
 #: assets/resources/translations/handbook/plants_groups.tres
 msgid "PLANTS_GROUP"
 msgstr ""
@@ -616,6 +650,10 @@ msgstr ""
 
 #: assets/resources/translations/tags/rare_tag_name.tres
 msgid "TAG_RARE_NAME"
+msgstr ""
+
+#: assets/resources/translations/tags/trash_name.tres
+msgid "TAG_TRASH_NAME"
 msgstr ""
 
 #: assets/resources/translations/teleport/house_front_description.tres

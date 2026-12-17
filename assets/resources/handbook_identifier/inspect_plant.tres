@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="HandbookEntryIdentifier" format=3 uid="uid://c6nijmh3lat8t"]
+
+[ext_resource type="Script" uid="uid://bcy6272pdeang" path="res://entities/shared/custom_resources/handbook/handbook_entry_identifier.gd" id="1_cgc5m"]
+
+[resource]
+script = ExtResource("1_cgc5m")
+key = "InspectPlant"
+metadata/_custom_type_script = "uid://bcy6272pdeang"

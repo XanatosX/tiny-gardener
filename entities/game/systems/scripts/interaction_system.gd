@@ -1,9 +1,7 @@
 class_name InteractionSystem extends System
 
-signal show_pot_information_ui(pot_component: PotComponent)
-signal hide_pot_information_ui()
-
 signal update_actions(available_actions: Array[Action])
+signal no_interactions_left()
 
 @export var tracked_player: PlayerController
 
@@ -24,7 +22,6 @@ func trigger_interaction(action: Action, item: Item) -> void:
 		return
 
 	if interaction_target.execute_action(action, item):
-		_update_pot_information()
 		_action_update_requested()
 
 func _has_interactable_object(interactable_object: ObjectInteraction) -> bool:
@@ -34,21 +31,15 @@ func add_active_area(interactable_object: ObjectInteraction) -> void:
 	if not _has_interactable_object(interactable_object):
 		_nearby_interactable_objects.append(interactable_object)
 		_nearby_interactable_objects.sort_custom(_distance_sort)
-		_update_pot_information()
 		interactable_object.update_available_actions.connect(_action_update_requested)
 		_action_update_requested()
-
-func _update_pot_information() -> void:
-	var _nearest: ObjectInteraction = _get_nearest_interactable_object()
-	if _nearest.controlled_entity is PotVisuals:
-		show_pot_information_ui.emit(_nearest.controlled_entity.get_pot_data())
 
 func remove_active_area(intractable_object: ObjectInteraction) -> void:
 	_nearby_interactable_objects.erase(intractable_object)
 	_nearby_interactable_objects.sort_custom(_distance_sort)
 	intractable_object.update_available_actions.disconnect(_action_update_requested)
-	if _nearby_interactable_objects.filter(func(object: ObjectInteraction) -> bool: return object.controlled_entity is PotVisuals).size() == 0:
-		hide_pot_information_ui.emit()
+	if _nearby_interactable_objects.is_empty():
+		no_interactions_left.emit()
 	_action_update_requested()
 
 func _action_update_requested() -> void:

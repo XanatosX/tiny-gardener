@@ -75,6 +75,18 @@ func get_save_state() -> Dictionary[StringName, Variant]:
 		return {}
 	return super()
 
+func get_total_growth_percentage() -> float:
+	var max_growth_points: float = 0
+	var base_completed: float = 0
+	for stage: int in _max_grow_stage:
+		if stage < _current_stage:
+			base_completed += _plant.get_growth_point_for_stage(stage)
+		max_growth_points += _plant.get_growth_point_for_stage(stage)
+	
+	if max_growth_points > 0.0:
+		return (base_completed + _growth_point) / max_growth_points
+	return 0.0
+
 func apply_save_state(state: Dictionary) -> void:
 	if state.is_empty():
 		return

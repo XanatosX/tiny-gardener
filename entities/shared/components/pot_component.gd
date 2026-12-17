@@ -87,6 +87,9 @@ func get_save_state() -> Dictionary[StringName, Variant]:
 
 	return state
 
+func get_display_stats() -> UiPlantStats:
+	return UiPlantStats.new(plant_component, water_component, nutrition_component, health_component)
+
 func apply_save_state(state: Dictionary) -> void:
 	super(state)
 	if state.has(&"plant_component"):

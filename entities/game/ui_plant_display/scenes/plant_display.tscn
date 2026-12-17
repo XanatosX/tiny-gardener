@@ -1,0 +1,201 @@
+[gd_scene format=3 uid="uid://kq0rlfej7syx"]
+
+[ext_resource type="Material" uid="uid://kwmwaahv82da" path="res://assets/resources/materials/frosted_ui_material.tres" id="1_x2475"]
+[ext_resource type="Script" uid="uid://btq1v5alhu6vm" path="res://entities/game/ui_plant_display/scripts/plant_display.gd" id="2_r81tu"]
+[ext_resource type="PackedScene" uid="uid://vf8a5le7pk4" path="res://entities/game/ui_tag/scenes/ui_tag.tscn" id="4_5lv0u"]
+[ext_resource type="Texture2D" uid="uid://0bkyfxdm577g" path="res://assets/atlas/actions/planting_icon.tres" id="4_277fk"]
+[ext_resource type="Resource" uid="uid://f2gx3d7p0sj5" path="res://assets/resources/translations/stage_translation.tres" id="4_a07yd"]
+[ext_resource type="PackedScene" uid="uid://bt1kyn7mkph0t" path="res://entities/game/ui_plant_display/scenes/ui_stat.tscn" id="5_hgcxc"]
+[ext_resource type="Resource" uid="uid://chrek87cctaxs" path="res://assets/resources/translations/handbook/water.tres" id="6_40jpn"]
+[ext_resource type="Resource" uid="uid://da33lj5fcbxgy" path="res://assets/resources/translations/nutrition.tres" id="7_5lv0u"]
+[ext_resource type="Texture2D" uid="uid://bg2ubgonp2gq2" path="res://assets/atlas/icons/water_icon.tres" id="7_oql4o"]
+[ext_resource type="Resource" uid="uid://qx534w1xviq2" path="res://assets/resources/translations/health.tres" id="8_rshsm"]
+[ext_resource type="Texture2D" uid="uid://cw07gr7nk1h8l" path="res://assets/atlas/icons/nutrition_icon.tres" id="9_r2ols"]
+[ext_resource type="Texture2D" uid="uid://is2kjfao5nd8" path="res://assets/atlas/icons/health_icon.tres" id="11_r81tu"]
+[ext_resource type="Resource" uid="uid://4b78w45itqq3" path="res://assets/resources/translations/growth_state.tres" id="13_277fk"]
+[ext_resource type="Shortcut" uid="uid://ovus7gnb525j" path="res://assets/button_shortcuts/close_shortkey.tres" id="14_a07yd"]
+[ext_resource type="Script" uid="uid://duk3ngb6f2sgo" path="res://entities/game/ui_plant_display/scripts/ui_warning_container.gd" id="14_nv11x"]
+[ext_resource type="Resource" uid="uid://bthnrrsl5mmvx" path="res://assets/resources/warnings_thresholds/resource_warning.tres" id="15_i0rg3"]
+[ext_resource type="Texture2D" uid="uid://wkag68ui3453" path="res://assets/atlas/icons/warn_icons/water_warning_icon.tres" id="15_q16c5"]
+[ext_resource type="Texture2D" uid="uid://dxtk67oikldsf" path="res://assets/atlas/icons/warn_icons/nutrition_warning_icon.tres" id="16_nhnh0"]
+[ext_resource type="Texture2D" uid="uid://b4xftc7ejrrbk" path="res://assets/atlas/icons/warn_icons/health_warning_icon.tres" id="17_bf1ch"]
+[ext_resource type="Script" uid="uid://bikccrwfymb87" path="res://entities/shared/components/ui/continous_ui_animation.gd" id="18_nhnh0"]
+[ext_resource type="Script" uid="uid://dgvyyfsniiday" path="res://entities/game/ui_plant_display/scripts/ui_warning_texture.gd" id="18_popdf"]
+[ext_resource type="Resource" uid="uid://biei5woivkkd5" path="res://assets/resources/continous_animation_data/warning_loop.tres" id="19_bf1ch"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_x2475"]
+color = Color(0.79283667, 0.5800629, 0, 1)
+grow_begin = -5.0
+grow_end = -5.0
+thickness = 5
+
+[node name="PlantDisplay" type="PanelContainer" unique_id=714683361]
+process_mode = 4
+material = ExtResource("1_x2475")
+offset_right = 646.0
+offset_bottom = 332.0
+script = ExtResource("2_r81tu")
+stage_translation = ExtResource("4_a07yd")
+metadata/_custom_type_script = "uid://btq1v5alhu6vm"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=368186894]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1991781541]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=361465815]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 10
+
+[node name="Title" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=205999040]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="PlantIcon" type="TextureRect" parent="MarginContainer/VBoxContainer/MarginContainer/Title" unique_id=1797863652]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("4_277fk")
+
+[node name="PlantLabel" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/Title" unique_id=2069584984]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "PLANT_NAME"
+
+[node name="UiTag" parent="MarginContainer/VBoxContainer/MarginContainer/Title" unique_id=334056096 instance=ExtResource("4_5lv0u")]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1662501592]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+theme_override_styles/separator = SubResource("StyleBoxLine_x2475")
+
+[node name="Stats" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1999682616]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Water" parent="MarginContainer/VBoxContainer/Stats" unique_id=2147013295 instance=ExtResource("5_hgcxc")]
+layout_mode = 2
+stat_name = ExtResource("6_40jpn")
+bar_color = Color(0.15686275, 0.36078432, 0.76862746, 1)
+icon = ExtResource("7_oql4o")
+
+[node name="Nutritions" parent="MarginContainer/VBoxContainer/Stats" unique_id=546967555 instance=ExtResource("5_hgcxc")]
+layout_mode = 2
+stat_name = ExtResource("7_5lv0u")
+bar_color = Color(0.101960786, 0.47843137, 0.24313726, 1)
+icon = ExtResource("9_r2ols")
+
+[node name="Health" parent="MarginContainer/VBoxContainer/Stats" unique_id=478417329 instance=ExtResource("5_hgcxc")]
+layout_mode = 2
+stat_name = ExtResource("8_rshsm")
+bar_color = Color(0.7058824, 0.1254902, 0.16470589, 1)
+icon = ExtResource("11_r81tu")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Stats" unique_id=901882319]
+layout_mode = 2
+theme_override_constants/margin_top = 50
+
+[node name="Growth" parent="MarginContainer/VBoxContainer/Stats/MarginContainer" unique_id=2033024675 instance=ExtResource("5_hgcxc")]
+layout_mode = 2
+stat_name = ExtResource("13_277fk")
+bar_color = Color(0.71085584, 0.526631, 0.112289615, 1)
+icon = ExtResource("4_277fk")
+
+[node name="ReadyIn" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1711365112]
+visible = false
+layout_mode = 2
+text = "READY_IN"
+
+[node name="WarningContainer" type="FlowContainer" parent="MarginContainer/VBoxContainer" unique_id=221325192 node_paths=PackedStringArray("water_icon", "nutrition_icon", "health_icon")]
+layout_mode = 2
+alignment = 1
+script = ExtResource("14_nv11x")
+warning_threshold = ExtResource("15_i0rg3")
+water_icon = NodePath("WaterWarning")
+nutrition_icon = NodePath("NutritionWarning")
+health_icon = NodePath("HealthWarning")
+metadata/_custom_type_script = "uid://duk3ngb6f2sgo"
+
+[node name="WaterWarning" type="TextureRect" parent="MarginContainer/VBoxContainer/WarningContainer" unique_id=2032191317]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("15_q16c5")
+script = ExtResource("18_popdf")
+metadata/_custom_type_script = "uid://dgvyyfsniiday"
+
+[node name="ContinuousUiAnimation" type="Node" parent="MarginContainer/VBoxContainer/WarningContainer/WaterWarning" unique_id=308564923 node_paths=PackedStringArray("controlled_node")]
+script = ExtResource("18_nhnh0")
+controlled_node = NodePath("..")
+animation_setup = ExtResource("19_bf1ch")
+metadata/_custom_type_script = "uid://bikccrwfymb87"
+
+[node name="NutritionWarning" type="TextureRect" parent="MarginContainer/VBoxContainer/WarningContainer" unique_id=940061052]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("16_nhnh0")
+script = ExtResource("18_popdf")
+metadata/_custom_type_script = "uid://dgvyyfsniiday"
+
+[node name="ContinuousUiAnimation" type="Node" parent="MarginContainer/VBoxContainer/WarningContainer/NutritionWarning" unique_id=101398090 node_paths=PackedStringArray("controlled_node")]
+script = ExtResource("18_nhnh0")
+controlled_node = NodePath("..")
+animation_setup = ExtResource("19_bf1ch")
+metadata/_custom_type_script = "uid://bikccrwfymb87"
+
+[node name="HealthWarning" type="TextureRect" parent="MarginContainer/VBoxContainer/WarningContainer" unique_id=820284565]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("17_bf1ch")
+script = ExtResource("18_popdf")
+metadata/_custom_type_script = "uid://dgvyyfsniiday"
+
+[node name="ContinuousUiAnimation" type="Node" parent="MarginContainer/VBoxContainer/WarningContainer/HealthWarning" unique_id=1120554829 node_paths=PackedStringArray("controlled_node")]
+script = ExtResource("18_nhnh0")
+controlled_node = NodePath("..")
+animation_setup = ExtResource("19_bf1ch")
+metadata/_custom_type_script = "uid://bikccrwfymb87"
+
+[node name="Close" type="Button" parent="MarginContainer/VBoxContainer" unique_id=440407933]
+layout_mode = 2
+size_flags_horizontal = 4
+shortcut = ExtResource("14_a07yd")
+text = "CLOSE"
+
+[connection signal="change_tag_visibility" from="." to="MarginContainer/VBoxContainer/MarginContainer/Title/UiTag" method="set_visible"]
+[connection signal="growth_additional_text_updated" from="." to="MarginContainer/VBoxContainer/Stats/MarginContainer/Growth" method="set_additional_text"]
+[connection signal="health_additional_text_updated" from="." to="MarginContainer/VBoxContainer/Stats/Health" method="set_additional_text"]
+[connection signal="health_percentage_updated" from="." to="MarginContainer/VBoxContainer/Stats/Health" method="set_progress"]
+[connection signal="health_percentage_updated" from="." to="MarginContainer/VBoxContainer/WarningContainer" method="health_percentage_changed"]
+[connection signal="nutrition_additional_text_updated" from="." to="MarginContainer/VBoxContainer/Stats/Nutritions" method="set_additional_text"]
+[connection signal="nutrition_percentage_updated" from="." to="MarginContainer/VBoxContainer/Stats/Nutritions" method="set_progress"]
+[connection signal="nutrition_percentage_updated" from="." to="MarginContainer/VBoxContainer/WarningContainer" method="nutrition_percentage_changed"]
+[connection signal="plant_icon_changed" from="." to="MarginContainer/VBoxContainer/MarginContainer/Title/PlantIcon" method="set_texture"]
+[connection signal="plant_name_changed" from="." to="MarginContainer/VBoxContainer/MarginContainer/Title/PlantLabel" method="set_text"]
+[connection signal="update_growth_state" from="." to="MarginContainer/VBoxContainer/Stats/MarginContainer/Growth" method="set_progress"]
+[connection signal="update_tag" from="." to="MarginContainer/VBoxContainer/MarginContainer/Title/UiTag" method="set_tag"]
+[connection signal="water_additional_text_updated" from="." to="MarginContainer/VBoxContainer/Stats/Water" method="set_additional_text"]
+[connection signal="water_percentage_updated" from="." to="MarginContainer/VBoxContainer/Stats/Water" method="set_progress"]
+[connection signal="water_percentage_updated" from="." to="MarginContainer/VBoxContainer/WarningContainer" method="water_percentage_changed"]
+[connection signal="start_animation" from="MarginContainer/VBoxContainer/WarningContainer/WaterWarning" to="MarginContainer/VBoxContainer/WarningContainer/WaterWarning/ContinuousUiAnimation" method="start_animation"]
+[connection signal="stop_animation" from="MarginContainer/VBoxContainer/WarningContainer/WaterWarning" to="MarginContainer/VBoxContainer/WarningContainer/WaterWarning/ContinuousUiAnimation" method="stop_animation"]
+[connection signal="start_animation" from="MarginContainer/VBoxContainer/WarningContainer/NutritionWarning" to="MarginContainer/VBoxContainer/WarningContainer/NutritionWarning/ContinuousUiAnimation" method="start_animation"]
+[connection signal="stop_animation" from="MarginContainer/VBoxContainer/WarningContainer/NutritionWarning" to="MarginContainer/VBoxContainer/WarningContainer/NutritionWarning/ContinuousUiAnimation" method="stop_animation"]
+[connection signal="start_animation" from="MarginContainer/VBoxContainer/WarningContainer/HealthWarning" to="MarginContainer/VBoxContainer/WarningContainer/HealthWarning/ContinuousUiAnimation" method="start_animation"]
+[connection signal="stop_animation" from="MarginContainer/VBoxContainer/WarningContainer/HealthWarning" to="MarginContainer/VBoxContainer/WarningContainer/HealthWarning/ContinuousUiAnimation" method="stop_animation"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Close" to="." method="hide"]

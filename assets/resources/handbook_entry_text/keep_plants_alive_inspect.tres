@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="HandbookBasicText" format=3 uid="uid://bhscqlq5mdh76"]
+
+[ext_resource type="Script" uid="uid://bc0gqca4fgqti" path="res://entities/shared/custom_resources/handbook/text_types/handbook_basic_text.gd" id="1_4tfml"]
+[ext_resource type="Resource" uid="uid://dwgjqaux7lfco" path="res://assets/resources/translations/handbook/keep_plants_alive_inspect.tres" id="2_cdsdx"]
+
+[resource]
+script = ExtResource("1_4tfml")
+translation = ExtResource("2_cdsdx")
+metadata/_custom_type_script = "uid://bc0gqca4fgqti"

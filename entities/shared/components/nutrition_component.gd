@@ -19,6 +19,9 @@ func get_nutrition_modifier() -> float:
 func add_nutrition(value: float) -> void:
 	nutrition += value
 
+func get_as_percentage() -> float:
+	return nutrition / max_nutrition
+
 func get_unique_identifier() -> StringName:
 	return &""
 

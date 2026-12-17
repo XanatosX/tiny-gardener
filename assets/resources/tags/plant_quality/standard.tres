@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Tag" format=3 uid="uid://cih5t62sgfihh"]
+
+[ext_resource type="Resource" uid="uid://bfi6nkjxdyjsn" path="res://assets/resources/translations/standard_quality_name.tres" id="1_vgtte"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="2_dlaow"]
+
+[resource]
+script = ExtResource("2_dlaow")
+show_in_handbook = false
+display_name = ExtResource("1_vgtte")
+background_color = Color(1, 0.8352941, 0.25490198, 1)
+metadata/_custom_type_script = "uid://q6wl73snqd3t"

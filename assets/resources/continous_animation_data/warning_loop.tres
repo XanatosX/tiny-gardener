@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ContinuousAnimateData" format=3 uid="uid://biei5woivkkd5"]
+
+[ext_resource type="Script" uid="uid://c3kcm4m74djac" path="res://entities/shared/custom_resources/continuous_animate_data/continuous_animate_data.gd" id="1_jolxp"]
+
+[resource]
+script = ExtResource("1_jolxp")
+animation_time = 0.3
+scale = Vector2(0.3, 0.3)
+metadata/_custom_type_script = "uid://c3kcm4m74djac"

@@ -27,4 +27,5 @@ group = 1
 display_name = ExtResource("2_2j72u")
 description = ExtResource("1_aiv4i")
 scene_template = ExtResource("6_2j72u")
+order_number = 50
 metadata/_custom_type_script = "uid://dtab4ex7bechl"

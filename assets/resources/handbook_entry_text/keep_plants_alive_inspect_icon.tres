@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="HandbookImageType" format=3 uid="uid://bp0psyucrir4n"]
+
+[ext_resource type="Texture2D" uid="uid://c8g1mu2oa1vxd" path="res://assets/atlas/actions/inspect_action_icon.tres" id="1_iju3f"]
+[ext_resource type="Script" uid="uid://h07yfs2s63oe" path="res://entities/shared/custom_resources/handbook/text_types/handbook_image_type.gd" id="1_jfibt"]
+
+[resource]
+script = ExtResource("1_jfibt")
+image = ExtResource("1_iju3f")
+metadata/_custom_type_script = "uid://h07yfs2s63oe"

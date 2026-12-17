@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Action" format=3 uid="uid://cr8h86saeemwx"]
+
+[ext_resource type="Resource" uid="uid://dwkif5l7pfb7" path="res://assets/resources/translations/actions/inspect_plant_description.tres" id="1_gb1b4"]
+[ext_resource type="Script" uid="uid://dgo34mflxca2j" path="res://entities/shared/object_interaction/action.gd" id="1_h3kj3"]
+[ext_resource type="Resource" uid="uid://bxlfli05m5u04" path="res://assets/resources/translations/actions/inspect_plant_name.tres" id="2_6d1v7"]
+[ext_resource type="Texture2D" uid="uid://c8g1mu2oa1vxd" path="res://assets/atlas/actions/inspect_action_icon.tres" id="3_6d1v7"]
+
+[resource]
+script = ExtResource("1_h3kj3")
+order_number = -10
+action_name = ExtResource("2_6d1v7")
+action_description = ExtResource("1_gb1b4")
+icon = ExtResource("3_6d1v7")
+metadata/_custom_type_script = "uid://dgo34mflxca2j"

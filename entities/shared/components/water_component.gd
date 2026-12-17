@@ -20,6 +20,9 @@ func get_water_modifier() -> float:
 func add_water(amount: float) -> void:
 	water_level += amount
 
+func get_as_percentage() -> float:
+	return water_level / max_water_level
+
 func get_unique_identifier() -> StringName:
 	return &""
 

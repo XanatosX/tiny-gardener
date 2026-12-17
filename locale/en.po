@@ -80,26 +80,6 @@ msgstr "This is your current money, you will need it to buy new stuff"
 msgid "0.00"
 msgstr ""
 
-#: entities/game/ui_plant_health/scenes/ui_plant_health.tscn
-msgid "PLANT_DATA"
-msgstr "Plant Data"
-
-#: entities/game/ui_plant_health/scenes/ui_plant_health.tscn
-msgid "NAME"
-msgstr "Name:"
-
-#: entities/game/ui_plant_health/scenes/ui_plant_health.tscn
-msgid "PLANT NAME"
-msgstr "Plant Name"
-
-#: entities/game/ui_plant_health/scenes/ui_plant_health.tscn
-msgid "WATER_STATUS_DESCRIPTION"
-msgstr "The watering state of the pot"
-
-#: entities/game/ui_plant_health/scenes/ui_plant_health.tscn
-msgid "NUTRITION_STATUS_DESCRIPTION"
-msgstr "The nutrition state of the pot"
-
 #: entities/game/ui_shop/scenes/shop_ui.tscn
 msgid "SHOP"
 msgstr "Shop"
@@ -152,6 +132,40 @@ msgstr "Reset object"
 msgid "ITEM_LABEL"
 msgstr ""
 
+#: entities/game/ui_plant_display/scenes/plant_display.tscn
+msgid "PLANT_NAME"
+msgstr "Plant Name"
+
+#: entities/game/ui_plant_display/scenes/plant_display.tscn
+msgid "READY_IN"
+msgstr "Ready in"
+
+#: entities/game/ui_plant_display/scenes/plant_display.tscn
+msgid "CLOSE"
+msgstr "Close"
+
+#: assets/resources/handbook_entry_text/inspect/handbook_entry_inspect.tres
+msgid "HANDBOOK_ENTRY_INSPECT"
+msgstr ""
+"Walk up to a planted pot and its status will appear.\n"
+"\n"
+"[b]Water[/b] drains over time. If it runs out, the plant takes damage.\n"
+"[b]Nutrition[/b] is the fertilizer left in the soil. Low nutrition makes plants grow much slower.\n"
+"[b]Health[/b] drops when water or nutrition run out. If it reaches zero, your plant will die\n"
+"[b]Growth state[/b] shows how close the plant is to harvest.\n"
+"\n"
+"The badge next to the name shows the plant's quality — better seeds grow into plants worth more.\n"
+"\n"
+"See [url={\"entry\":\"KeepPlantAlive\"}]keep plants alive[/url] for how water and fertilizer works together"
+
+#: assets/resources/handbook_entry_text/inspect/handbook_inspect_description.tres
+msgid "HANDBOOK_ENTRY_INSPECT_DESCRIPTION"
+msgstr "How to inspect a plant and what does the information mean?"
+
+#: assets/resources/handbook_entry_text/inspect/handbook_inspect_name.tres
+msgid "HANDBOOK_ENTRY_INSPECT_NAME"
+msgstr "Inspect Plant"
+
 #: assets/resources/translations/buy.tres
 #: assets/resources/translations/shop_buy_tab.tres
 msgid "BUY"
@@ -170,6 +184,14 @@ msgstr "Farm"
 msgid "DOOR_HOUSE_NAME"
 msgstr "House"
 
+#: assets/resources/translations/growth_state.tres
+msgid "GROWTH_STATE"
+msgstr "Growth state"
+
+#: assets/resources/translations/health.tres
+msgid "HEALTH"
+msgstr "Health"
+
 #: assets/resources/translations/initial_pot_amount_description.tres
 msgid "INITIAL_POT_AMOUNT_DESCRIPTION"
 msgstr "Unlock the first plant pot for your farm, this allows you to start planting."
@@ -181,6 +203,10 @@ msgstr "Unlock first plant pot"
 #: assets/resources/translations/missing_plant.tres
 msgid "NO_PLANT_EXISTING"
 msgstr "No plant present"
+
+#: assets/resources/translations/nutrition.tres
+msgid "NUTRITION"
+msgstr "Nutrition"
 
 #: assets/resources/translations/poor_quality_name.tres
 msgid "POOR_QUALITY_NAME"
@@ -199,6 +225,11 @@ msgstr "Sell"
 #: assets/resources/translations/handbook/upgrades_group.tres
 msgid "UPGRADES"
 msgstr "Upgrades"
+
+#. TRANSLATORS: Related to the growth state, this is used in the UI to list the stage like "{translation}: current_stage / max_stage"
+#: assets/resources/translations/stage_translation.tres
+msgid "STAGE"
+msgstr "Stage"
 
 #: assets/resources/translations/standard_quality_name.tres
 msgid "STANDARD_QUALITY_NAME"
@@ -264,6 +295,14 @@ msgstr "Inspect the item"
 #: assets/resources/translations/actions/inspect_action_name.tres
 msgid "ACTION_INSPECT_NAME"
 msgstr "Inspect"
+
+#: assets/resources/translations/actions/inspect_plant_description.tres
+msgid "ACTION_INSPECT_PLANT_DESCRIPTION"
+msgstr "Inspect the state of the plant"
+
+#: assets/resources/translations/actions/inspect_plant_name.tres
+msgid "ACTION_INSPECT_PLANT_NAME"
+msgstr "Inspect Plant"
 
 #: assets/resources/translations/actions/plant_action_description.tres
 msgid "PLANT_ACTION_DESCRIPTION"
@@ -509,9 +548,13 @@ msgstr "Explanation how to keep your plants alive"
 #: assets/resources/translations/handbook/keep_plants_alive_explain_icons.tres
 msgid "BASIC_PLANT_ICON_EXPLANATION"
 msgstr ""
-"The water icon tells you that your plant is thirsty, go and give it some water\n"
-"The fertilize icon will tell you that you need to add more fertilizer to your plant\n"
+"The [url={\"entry\":\"Water\"}]water[/url] icon tells you that your plant is thirsty, go and give it some water\n"
+"The [url={\"entry\":\"Fertilizer\"}]fertilize[/url] icon will tell you that you need to add more fertilizer to your plant\n"
 "The hearth icon tells you that the plant is about to die, fix the other two icons to prevent this, you can also harvest the plant if it is already fully grown."
+
+#: assets/resources/translations/handbook/keep_plants_alive_inspect.tres
+msgid "HANDBOOK_KEEP_PLANTS_ALIVE_INSPECT"
+msgstr "Walk up to a planted pot to [url={\"entry\":\"InspectPlant\"}]inspect[/url] its status. The badge shows the plant's quality — better seeds grow into better plants. This action is only available if there is a plant in the pot already."
 
 #: assets/resources/translations/handbook/plants_groups.tres
 msgid "PLANTS_GROUP"
@@ -804,6 +847,10 @@ msgstr "You found a rare item, those are special as you won't get that often"
 msgid "TAG_RARE_NAME"
 msgstr "Rare"
 
+#: assets/resources/translations/tags/trash_name.tres
+msgid "TAG_TRASH_NAME"
+msgstr "Trash"
+
 #: assets/resources/translations/teleport/house_front_description.tres
 msgid "FARM_HOUSE_FRONT_DESCRIPTION"
 msgstr "A door leading to the farm, get through there, its beautiful."
@@ -873,3 +920,15 @@ msgstr ""
 #: assets/resources/translations/upgrades/watering_system_upgrade_name.tres
 msgid "WATERING_SYSTEM_UPGRADE_NAME"
 msgstr "Watering System"
+
+#~ msgid "PLANT_DATA"
+#~ msgstr "Plant Data"
+
+#~ msgid "NAME"
+#~ msgstr "Name:"
+
+#~ msgid "WATER_STATUS_DESCRIPTION"
+#~ msgstr "The watering state of the pot"
+
+#~ msgid "NUTRITION_STATUS_DESCRIPTION"
+#~ msgstr "The nutrition state of the pot"

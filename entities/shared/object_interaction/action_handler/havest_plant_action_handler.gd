@@ -30,4 +30,7 @@ func execute(_item: Item) -> bool:
 	var harvest: Dictionary[Item, int] = plant_component.plant.get_yield()
 	game_data_system.add_multiple_items(harvest)
 	plant_component.plant = null
+	var inspect_system: InspectSystem = systems.get_system("InspectSystem")
+	if inspect_system != null:
+		inspect_system.close_plant_inspect()
 	return true

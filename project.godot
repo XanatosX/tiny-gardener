@@ -13,7 +13,7 @@ config_version=5
 config/name="tiny-gardener"
 config/version="p0.0.12"
 config/tags=PackedStringArray("experiment")
-run/main_scene="uid://d17tvhhp1oyco"
+run/main_scene="uid://dugfxearldgy2"
 config/use_custom_user_dir=true
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="uid://xd2bv4sy21ha"
@@ -31,6 +31,7 @@ SettingsService="*uid://b2i8s8cxxcg7t"
 GraphicService="*uid://qv3ln5vc1wed"
 MusicPlayer="*uid://e7nbaujqqsjg"
 SurfaceRegistry="*uid://bkask8p8wh6h1"
+SaveGameService="*uid://e1tbwyusfg6l"
 
 [debug]
 

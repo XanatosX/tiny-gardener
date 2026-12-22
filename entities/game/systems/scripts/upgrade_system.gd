@@ -49,7 +49,6 @@ func get_valid_updates_for_shop() -> Array[UpgradeItem]:
 func injection_completed() -> void:
 	assert(_inject_game_data_system != null, "Missing game data system")
 	_inject_game_data_system.items_updated.connect(_inform_about_update)
-	_inject_save_game_system.loaded.connect(_inform_about_update)
 	signal_initialize_finish()
 
 func _inform_about_update() -> void:

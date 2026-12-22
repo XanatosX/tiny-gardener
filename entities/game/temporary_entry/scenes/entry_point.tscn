@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dugfxearldgy2"]
+
+[ext_resource type="Script" uid="uid://c73onro88g56j" path="res://entities/game/temporary_entry/scripts/entry_point.gd" id="1_d3prd"]
+[ext_resource type="PackedScene" uid="uid://d17tvhhp1oyco" path="res://entities/game/main_game/scenes/main_game.tscn" id="2_3tnax"]
+
+[node name="EntryPoint" type="Control" unique_id=1275461021]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EntryPoint" type="Node" parent="." unique_id=1332623243]
+script = ExtResource("1_d3prd")
+game_scene = ExtResource("2_3tnax")
+metadata/_custom_type_script = "uid://c73onro88g56j"

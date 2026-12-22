@@ -30,6 +30,7 @@ growing_water_requirement = 0.1
 growing_nutrition_requirement = 0.06
 sustainable_water_requirement = 0.05
 sustainable_nutrition_requirement = 0.03
+unique_id = &"poor_rose_plant"
 display_name = ExtResource("5_svtoh")
 description = ExtResource("4_ja5da")
 icon = ExtResource("9_mtgpn")

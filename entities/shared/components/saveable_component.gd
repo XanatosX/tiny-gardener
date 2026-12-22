@@ -9,6 +9,20 @@ func get_unique_identifier() -> StringName
 @abstract
 func _get_saved_properties() -> Array[StringName]
 
+func _ready() -> void:
+	if not SaveGameService.has_save():
+		push_error("Missing world, something is wrong!")
+		return
+	var world: WorldData = SaveGameService.get_save()
+	_restore_self_state(world)
+
+func _restore_self_state(world_data: WorldData) -> void:
+	if world_data == null:
+		push_error("Missing game data, something is wrong!")
+		return
+	if world_data.component_states.has(get_unique_identifier()):
+		apply_save_state(world_data.component_states[get_unique_identifier()])
+
 func claim_save_ownership(component: SaveableComponent) -> void:
 	if component._save_owner != null:
 		push_error("Component '%s' is already claimed by '%s'" % [

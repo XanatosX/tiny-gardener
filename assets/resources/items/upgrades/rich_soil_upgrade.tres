@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://bskh2rbl5p38q" path="res://entities/shared/custom_resources/upgrades/upgrade_requirements.gd" id="11_y3xy7"]
 [ext_resource type="Resource" uid="uid://c0tmxnn2msk8p" path="res://assets/resources/items/upgrades/initial_pot_upgrade.tres" id="12_u6b1u"]
 [ext_resource type="Script" uid="uid://dw8uv3t0dtref" path="res://entities/shared/custom_resources/item/upgrade_item.gd" id="13_jbn3o"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="14_6h4bo"]
 [ext_resource type="Resource" uid="uid://dkcu7hkdtii0n" path="res://assets/resources/upgrade/actions/rich_soil_stats_action.tres" id="15_myc6b"]
 [ext_resource type="Script" uid="uid://8ofmhstsv2nx" path="res://entities/shared/custom_resources/upgrades/actions/upgrade_action.gd" id="16_6h4bo"]
 
@@ -29,6 +30,7 @@ price_modifier_per_level = 0.25
 has_max_amount = true
 maximal_buyable_amount = 25
 upgrade_behavior = Array[ExtResource("16_6h4bo")]([ExtResource("15_myc6b")])
+unique_id = &"rich_soil_upgrade"
 display_name = ExtResource("8_u3mpe")
 description = ExtResource("7_bwkfr")
 long_description = ExtResource("10_7ap4b")

@@ -15,10 +15,6 @@ func _ready() -> void:
 	var upgrade_system: UpgradeSystem = _game_systems.get_system("UpgradeSystem")
 	upgrade_system.shop_items_changed.connect(shop_items_changed)
 
-	await _game_systems.wait_for_system_ready_up("SaveGameSystem")
-	var save_game_system: SaveGameSystem = _game_systems.get_system("SaveGameSystem")
-	await save_game_system.loaded
-
 	await _game_systems.wait_for_system_ready_up("PotManagerSystem")
 	await _game_systems.wait_for_system_ready_up("GameDataSystem")
 
@@ -33,6 +29,7 @@ func shop_items_changed(items: Array[UpgradeItem]) -> void:
 	valid_items.clear()
 	for item: UpgradeItem in items:
 		valid_items.append(item.get_instance_id())
+	rebuild()
 
 func rebuild() -> void:
 	_send_upgrade_list()

@@ -26,6 +26,7 @@ func _ready() -> void:
 	claim_save_ownership(health_component)
 	claim_save_ownership(water_component)
 	claim_save_ownership(nutrition_component)
+	super()
 
 func set_id(id: int) -> void:
 	if id_is_set():

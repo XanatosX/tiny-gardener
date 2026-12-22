@@ -16,9 +16,9 @@ var _game_sequences: Sequences:
 			_game_sequences = Sequences.new()
 		return _game_sequences
 
-var _available_situations: Array[Situation] = []:
+var _available_situations: Dictionary[StringName, Situation] = {}:
 	get():
-		if _available_situations.size() == 0:
+		if _available_situations.is_empty():
 			_available_situations = _load_situations()
 		return _available_situations
 
@@ -26,20 +26,39 @@ var _loaded: bool = false
 
 func _ready() -> void:
 	super()
+	if not SaveGameService.has_save():
+		push_error("Missing save to load")
+		return
+	var save: WorldData = SaveGameService.get_save()
+	for situation: StringName in save.seen_situations:
+		var loaded_situation: Situation = _available_situations[situation]
+		if loaded_situation == null:
+			push_warning("Tried to append non existing situation with id %s" % situation)
+			continue
+		_game_sequences.seen_situations.append(loaded_situation)
+	_loaded = true
 	signal_initialize_finish()
 
-func _load_situations() -> Array[Situation]:
-	var situations: Array[Situation] = []
+func _load_situations() -> Dictionary[StringName, Situation]:
+	var situations: Dictionary[StringName, Situation] = {}
 	for file: String in DirAccess.get_files_at(SITUATION_ROOT):
 		var path: String = "%s/%s" % [SITUATION_ROOT, file]
 		var data: Situation = load(path) as Situation
 		assert(data != null, "Wrong data in situation folder")
-		situations.append(data)
+		if data.get_identifier() == &"":
+			assert(false, "Situation %s is missing an identifier" % data.resource_path)
+			continue
+		if situations.has(data.get_identifier()):
+			assert(false, "Situation %s reuses the %s identifier, make it unique" % [data.resource_path, data.get_identifier()])
+			continue
+
+		
+		situations.set(data.get_identifier(), data)
 			
 	return situations
 
 func get_all_situations() -> Array[Situation]:
-	return _available_situations
+	return _available_situations.values()
 
 func get_all_seen_situations() -> Array[Situation]:
 	return _game_sequences.get_all_seen_situations()
@@ -65,10 +84,9 @@ func play_situation(situation: Situation, situation_objects: Array[SituationObje
 func _situation_finished() -> void:
 	pass
 
-func game_save(save: SaveGame) -> void:
-	save.sequences = _game_sequences
-
-func game_loaded(save: SaveGame) -> void:
-	_game_sequences = save.sequences
-	_loaded = true
-	_game_load_ready.emit()
+func collect_save(world_data: WorldData) -> void:
+	world_data.seen_situations.clear()
+	for situation: Situation in _game_sequences.get_all_seen_situations():
+		if situation == null:
+			continue
+		world_data.seen_situations.append(situation.get_identifier())

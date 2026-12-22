@@ -17,6 +17,7 @@
 script = ExtResource("10_tdoty")
 water_level = 0.0
 max_storable_water = 150.0
+unique_id = &"old_water_can"
 display_name = ExtResource("8_kxkwq")
 description = ExtResource("7_t0vcp")
 long_description = ExtResource("10_oxu3c")

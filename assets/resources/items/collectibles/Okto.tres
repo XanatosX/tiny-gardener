@@ -18,6 +18,7 @@
 [resource]
 script = ExtResource("7_nye86")
 representation = ExtResource("11_yf0jb")
+unique_id = &"okto"
 display_name = ExtResource("8_yf0jb")
 description = ExtResource("7_vmy0l")
 long_description = ExtResource("10_5cfnn")

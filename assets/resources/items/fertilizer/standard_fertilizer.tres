@@ -15,6 +15,7 @@
 [resource]
 script = ExtResource("7_b3cb2")
 amount = 50.0
+unique_id = &"standard_fertilizer"
 display_name = ExtResource("5_rswoe")
 description = ExtResource("4_bhiia")
 icon = ExtResource("9_b3cb2")

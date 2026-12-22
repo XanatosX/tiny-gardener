@@ -19,6 +19,7 @@
 script = ExtResource("7_gjkoh")
 representation = ExtResource("11_uj7bb")
 view_offset = Vector3(0, 0.006, 0)
+unique_id = &"building_block_minja"
 display_name = ExtResource("8_gjkoh")
 description = ExtResource("7_uj7bb")
 long_description = ExtResource("10_xtv8q")

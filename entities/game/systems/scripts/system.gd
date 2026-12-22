@@ -54,6 +54,9 @@ func _node_entered_tree(node: Node) -> void:
 func _new_component(_node: Node) -> void:
 	pass
 
+func collect_save(world_data: WorldData) -> void:
+	pass
+
 func _component_leaving(node: Node) -> void:
 	if node.tree_exiting.is_connected(_component_leaving):
 			node.tree_exiting.disconnect(_component_leaving.bind(node))

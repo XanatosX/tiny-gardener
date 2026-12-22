@@ -24,9 +24,9 @@ func _ready() -> void:
 
 	if collectable_item_component != null:
 		collectable_item_component.item_to_collect = item_data
-
 	if make_initial_item_data_check:
 		_game_data_system.items_updated.connect(_check_if_item_present)
+		_check_if_item_present()
 
 func _items_updated() -> void:
 	if is_queued_for_deletion():

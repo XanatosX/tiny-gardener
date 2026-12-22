@@ -10,9 +10,11 @@
 [ext_resource type="Resource" uid="uid://bolfj0e2f4jq7" path="res://assets/resources/translations/premium_quality_name.tres" id="4_q34hu"]
 [ext_resource type="Texture2D" uid="uid://belsym78tksjc" path="res://assets/atlas/quality/standard_quality_icon.tres" id="5_qhbdd"]
 [ext_resource type="Resource" uid="uid://bfi6nkjxdyjsn" path="res://assets/resources/translations/standard_quality_name.tres" id="6_qhbdd"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="11_q34hu"]
 
 [resource]
 script = ExtResource("2_4vknn")
+unique_id = &"corn_drop"
 display_name = ExtResource("2_70xjc")
 description = ExtResource("1_4vknn")
 icon = ExtResource("3_70xjc")

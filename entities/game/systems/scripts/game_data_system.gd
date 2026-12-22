@@ -8,6 +8,8 @@ signal money_changed(amount: float)
 signal money_delta_change(amount: float)
 
 @export var max_storable_water: float = 250
+@export var starter_money: float = 250
+
 
 @export_group("Debug")
 @export var debug_seeds: Array[Item]
@@ -18,9 +20,45 @@ var game_data: GameData = null
 func _ready() -> void:
 	super()
 	game_data = GameData.new()
+	game_data.money = starter_money
+	if not SaveGameService.has_save():
+		push_error("Missing game save")
+		return
+	_restore_game_data()
+
 	tree_exited.connect(_unregister_commands)
 	_register_commands()
 	signal_initialize_finish()
+	items_updated.emit()
+	money_changed.emit(game_data.money)
+
+func _restore_game_data() -> void:
+	if SaveGameService.is_new_save():
+		return
+	var world: WorldData = SaveGameService.get_save()
+
+	game_data.money = world.money
+	for item_id: StringName in world.items:
+		var item: Item = ItemService.get_item(item_id)
+		if item == null:
+			push_warning("Item with id %s is not existing anymore" % item_id)
+			continue
+			
+		var loaded_data: Dictionary = world.items[item_id]
+		for quality: Item.QUALITY in loaded_data.keys():
+			var stack_item: Item = item.duplicate_deep()
+			stack_item.quality = quality
+			var amount: int = loaded_data[quality]
+			game_data.items.set(stack_item, amount)
+
+	for item_id: StringName in world.known_items:
+		var item: Item = ItemService.get_item(item_id)
+		if item == null:
+			push_warning("Item with id %s is not existing anymore" % item_id)
+			continue
+		game_data.known_items.append(item)
+
+	game_data.component_states = world.component_states
 
 func _register_commands() -> void:
 	Console.register_command(Command.create("give_money")
@@ -108,13 +146,19 @@ func change_money(change_amount: float) -> bool:
 		money_delta_change.emit(change_amount)
 	return result
 
-func game_loaded(save: SaveGame) -> void:
-	game_data = save.game_data
-	for item: Item in game_data.get_items():
-		item_added_to_inventory.emit(item, game_data.get_item_amount(item))
-	game_data.rebuild_known_database()
-	money_changed.emit(game_data.money)
-	items_updated.emit()
+func collect_save(world_data: WorldData) -> void:
+	world_data.known_items.clear()
+	for known: Item in game_data.known_items:
+		world_data.known_items.append(known.get_identifier())
+	world_data.items.clear()
+	for item: Item in game_data.items:
+		var data: Dictionary[Item.QUALITY, int] = {}
+		if world_data.items.has(item.get_identifier()):
+			data = world_data.items[item.get_identifier()]
+		data.set(item.quality, game_data.items[item])
+		world_data.items.set(item.get_identifier(), data)
+
+	world_data.money = game_data.money
 
 func item_is_known(item: Item) -> bool:
 	return game_data.item_is_known(item)

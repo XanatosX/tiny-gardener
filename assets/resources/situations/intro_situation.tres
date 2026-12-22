@@ -51,5 +51,6 @@ metadata/_custom_type_script = "uid://f1w74xqxt3n3"
 
 [resource]
 script = ExtResource("9_p6bas")
+situation_id = &"intro"
 situation_steps = Array[ExtResource("10_pbqfr")]([SubResource("Resource_8rpam"), SubResource("Resource_d8rej"), SubResource("Resource_2bonu"), SubResource("Resource_js1os"), SubResource("Resource_3fjc0"), SubResource("Resource_jg6ut"), SubResource("Resource_xsexf"), SubResource("Resource_7fclo")])
 metadata/_custom_type_script = "uid://cf0kw8sdb3t6h"

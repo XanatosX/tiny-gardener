@@ -29,6 +29,7 @@ growing_water_requirement = 0.12
 growing_nutrition_requirement = 0.022
 sustainable_water_requirement = 0.08
 sustainable_nutrition_requirement = 0.01
+unique_id = &"poor_corn_plant"
 display_name = ExtResource("2_lvea4")
 description = ExtResource("1_mr5an")
 icon = ExtResource("3_gh5oi")

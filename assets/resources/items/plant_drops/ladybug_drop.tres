@@ -15,6 +15,7 @@
 
 [resource]
 script = ExtResource("4_chngl")
+unique_id = &"ladybug_drop"
 display_name = ExtResource("5_chngl")
 description = ExtResource("4_o7brh")
 icon = ExtResource("6_chngl")

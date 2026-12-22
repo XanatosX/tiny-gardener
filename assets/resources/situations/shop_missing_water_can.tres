@@ -23,6 +23,7 @@ metadata/_custom_type_script = "uid://bhjycglythlp8"
 
 [resource]
 script = ExtResource("1_l0q0p")
+situation_id = &"shop_missing_water_can"
 requirements = Array[ExtResource("1_l0q0p")]([ExtResource("2_jn24a")])
 situation_steps = Array[ExtResource("2_n2xrm")]([SubResource("Resource_jn24a"), SubResource("Resource_wv0m8"), SubResource("Resource_3adbj")])
 metadata/_custom_type_script = "uid://cf0kw8sdb3t6h"

@@ -30,6 +30,7 @@ metadata/_custom_type_script = "uid://f1w74xqxt3n3"
 
 [resource]
 script = ExtResource("1_6kslv")
+situation_id = &"explain_pot"
 requirements = Array[ExtResource("1_6kslv")]([ExtResource("2_4winu")])
 situation_steps = Array[ExtResource("3_lyx1o")]([SubResource("Resource_lfjt5"), SubResource("Resource_uuf0v"), SubResource("Resource_p0u3h"), SubResource("Resource_12d6t")])
 metadata/_custom_type_script = "uid://cf0kw8sdb3t6h"

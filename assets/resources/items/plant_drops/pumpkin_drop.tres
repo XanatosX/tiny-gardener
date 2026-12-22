@@ -10,9 +10,11 @@
 [ext_resource type="Script" uid="uid://kqg1s7cii32o" path="res://entities/shared/custom_resources/plant/plant_drop.gd" id="7_enka6"]
 [ext_resource type="Resource" uid="uid://d6ayy0uxiu8e" path="res://assets/resources/translations/drops/pumpkin_drop_name.tres" id="8_yhk4c"]
 [ext_resource type="Texture2D" uid="uid://bvrolhvjoi5ro" path="res://assets/atlas/drops/pumpkin_item.tres" id="9_yhk4c"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="11_sa6w5"]
 
 [resource]
 script = ExtResource("7_enka6")
+unique_id = &"pumpkin_drop"
 display_name = ExtResource("8_yhk4c")
 description = ExtResource("7_7ku0q")
 icon = ExtResource("9_yhk4c")

@@ -15,6 +15,7 @@
 [ext_resource type="Resource" uid="uid://dcs1urs64t5l5" path="res://assets/resources/items/upgrades/watering_system_upgrade.tres" id="9_vk6wa"]
 [ext_resource type="Resource" uid="uid://ugt0qc8rj0me" path="res://assets/resources/translations/upgrades/auto_pot_care_upgrade_long_description.tres" id="10_dtfjj"]
 [ext_resource type="Resource" uid="uid://ctauo632388rq" path="res://assets/resources/items/upgrades/rich_soil_upgrade.tres" id="10_if8v4"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="16_jf4se"]
 [ext_resource type="Resource" uid="uid://12m07gmmnyul" path="res://assets/resources/upgrade/actions/auto_pot_nutrition_action.tres" id="17_ifot4"]
 [ext_resource type="Resource" uid="uid://b0dmd38pr8j4c" path="res://assets/resources/upgrade/actions/auto_pot_water_action.tres" id="18_jf4se"]
 [ext_resource type="Script" uid="uid://8ofmhstsv2nx" path="res://entities/shared/custom_resources/upgrades/actions/upgrade_action.gd" id="19_jf4se"]
@@ -44,6 +45,7 @@ price_modifier_per_level = 0.2
 has_max_amount = true
 maximal_buyable_amount = 10
 upgrade_behavior = Array[ExtResource("19_jf4se")]([ExtResource("17_ifot4"), ExtResource("18_jf4se")])
+unique_id = &"auto_pot_care_upgrade"
 display_name = ExtResource("8_jf4se")
 description = ExtResource("7_ifot4")
 long_description = ExtResource("10_dtfjj")

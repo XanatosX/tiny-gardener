@@ -2,20 +2,18 @@ extends Node
 
 const ITEMS_PATH: String = "res://assets/resources/items/"
 
-var _game_items: Array[Item]:
-	get():
-		if _game_items.size() == 0:
-			_game_items = _load_items(ITEMS_PATH)
-		return _game_items
+var _item_database: Dictionary[StringName, Item]
 
 func _ready() -> void:
 	assert(DirAccess.dir_exists_absolute(ITEMS_PATH), "Missing item path")
+	_item_database = _load_items(ITEMS_PATH)
 
 func _reload_items() -> void:
-	_game_items = []
+	_item_database.clear()
+	_item_database = _load_items(ITEMS_PATH)
 
-func _load_items(root_path: String) -> Array[Item]:
-	var return_data: Array[Item] = []
+func _load_items(root_path: String) -> Dictionary[StringName, Item]:
+	var return_data: Dictionary[StringName, Item] = {}
 	for file: String in DirAccess.get_files_at(root_path):
 		var path: String = "%s%s" % [root_path, file]
 		if path.ends_with(".remap"):
@@ -23,15 +21,23 @@ func _load_items(root_path: String) -> Array[Item]:
 		var item: Item = load(path) as Item
 		if item == null:
 			continue
-		return_data.append(item)
+		
+		if item.get_identifier() == &"":
+			assert(false, "item %s is missing a unique ID" % item.resource_path)
+			return {}
+		if _item_database.has(item.get_identifier()):
+			assert(false, "The id %s in item %s is already used!" % [item.get_identifier(), item.resource_path])
+			return {}
+
+		return_data.set(item.get_identifier(), item)
 	
 	for directory: String in DirAccess.get_directories_at(root_path):
-		return_data.append_array(_load_items("%s%s/" % [root_path, directory]))
+		return_data.merge(_load_items("%s%s/" % [root_path, directory]))
 	
 	return return_data
 
 func get_all_items() -> Array[Item]:
-	return _game_items
+	return _item_database.values()
 
 func get_item_by_type(type: Script) -> Array[Item]:
 	if type == null:
@@ -51,7 +57,17 @@ func get_items_with_tag_by_id(id: StringName) -> Array[Item]:
 	var return_data: Array[Item] = []
 	for item: Item in get_all_items():
 		if item.tags.map(func(tag: Tag) -> StringName: return tag.id) \
-		            .any(func(tag_id: StringName) -> bool: return tag_id == id ):
+					.any(func(tag_id: StringName) -> bool: return tag_id == id ):
 			return_data.append(item)
 
 	return return_data
+
+func get_item(id: StringName) -> Item:
+	if not _item_database.has(id):
+		return null
+	return _item_database[id]
+
+func get_id_for(item: Item) -> StringName:
+	if item == null:
+		return &""
+	return item.get_identifier()

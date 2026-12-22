@@ -29,6 +29,10 @@ func _ready() -> void:
 	_pivot = $"%CameraPivot"
 	if _pivot == null:
 		_pivot = self
+	if not SaveGameService.has_save() or SaveGameService.is_new_save():
+		return
+	var world_data: WorldData = SaveGameService.get_save()
+	global_position = world_data.player_position
 
 func _physics_process(delta: float) -> void:
 	_handle_movement(delta)
@@ -66,9 +70,6 @@ func _handle_movement(delta: float) -> void:
 	
 	velocity = _pivot.global_transform.basis * direction * movement_speed * delta
 	move_and_slide()
-
-func game_loaded(save: SaveGame) -> void:
-	global_position = save.player_position
 
 func toggle_movement(new_state: bool) -> void:
 	velocity = Vector3.ZERO

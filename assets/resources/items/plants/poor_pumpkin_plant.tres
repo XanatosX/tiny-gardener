@@ -30,6 +30,7 @@ growing_water_requirement = 0.19
 growing_nutrition_requirement = 0.05
 sustainable_water_requirement = 0.09
 sustainable_nutrition_requirement = 0.02
+unique_id = &"poor_pumpkin_plant"
 display_name = ExtResource("8_0a6ha")
 description = ExtResource("7_thql4")
 icon = ExtResource("9_0lcuo")

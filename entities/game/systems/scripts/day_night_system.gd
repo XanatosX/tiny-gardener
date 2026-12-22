@@ -36,8 +36,17 @@ func _ready() -> void:
 	signal_initialize_finish()
 	_set_initial_time()
 	
-	_on_tick()
-	_current_day_tick -= 1
+	if not SaveGameService.has_save():
+		push_error("Missing save data to restore day night system")
+		return
+	
+	if not SaveGameService.is_new_save():
+		var save: WorldData = SaveGameService.get_save()
+		_current_day = save.current_day
+		_current_day_tick = save.day_time_tick
+
+		_on_tick()
+		_current_day_tick -= 1
 
 func _new_component(node: Node) -> void:
 	if node is DayNightComponent and not _tracked_components.has(node):
@@ -115,16 +124,6 @@ func _change_day_time(day_time: DayTime) -> void:
 func get_current_day_time() -> DayTime:
 	return _current_day_phase
 
-func game_saving(save_game: SaveGame) -> void:
-	save_game.day_time_tick = _current_day_tick
-	save_game.current_day = _current_day
-
-func game_loaded(save_game: SaveGame) -> void:
-	if save_game.last_save_date_unix_time == 0:
-		return
-	_current_day_tick = save_game.day_time_tick
-	_loaded_day_tick = save_game.day_time_tick
-	
-	_on_tick()
-	_current_day_tick -= 1
-	_current_day = save_game.current_day
+func collect_save(world_data: WorldData) -> void:
+	world_data.day_time_tick = _current_day_tick
+	world_data.current_day = _current_day

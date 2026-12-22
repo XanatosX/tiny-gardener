@@ -13,6 +13,7 @@
 [ext_resource type="Resource" uid="uid://c0tmxnn2msk8p" path="res://assets/resources/items/upgrades/initial_pot_upgrade.tres" id="8_l0pf6"]
 [ext_resource type="Texture2D" uid="uid://juflmcuu8ha6" path="res://assets/atlas/actions/water_action.tres" id="8_tsccp"]
 [ext_resource type="Resource" uid="uid://cn8uvar7ua0ym" path="res://assets/resources/translations/upgrades/watering_system_upgrade_long_description.tres" id="10_4bog4"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="14_7dbwy"]
 [ext_resource type="Resource" uid="uid://c7v736fw6eqgi" path="res://assets/resources/upgrade/actions/watering_system_stats_action.tres" id="15_ffcx8"]
 [ext_resource type="Script" uid="uid://8ofmhstsv2nx" path="res://entities/shared/custom_resources/upgrades/actions/upgrade_action.gd" id="16_7dbwy"]
 
@@ -29,6 +30,7 @@ price_modifier_per_level = 0.25
 has_max_amount = true
 maximal_buyable_amount = 25
 upgrade_behavior = Array[ExtResource("16_7dbwy")]([ExtResource("15_ffcx8")])
+unique_id = &"watering_system_upgrade"
 display_name = ExtResource("8_732dc")
 description = ExtResource("7_7dbwy")
 long_description = ExtResource("10_4bog4")

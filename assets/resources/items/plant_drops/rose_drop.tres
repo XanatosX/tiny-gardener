@@ -10,9 +10,11 @@
 [ext_resource type="Resource" uid="uid://bi4a2kn725xm2" path="res://assets/resources/translations/drops/rose_drop_name.tres" id="5_wny3r"]
 [ext_resource type="Resource" uid="uid://bfi6nkjxdyjsn" path="res://assets/resources/translations/standard_quality_name.tres" id="6_3fp3r"]
 [ext_resource type="Texture2D" uid="uid://ctl8cremu7l7n" path="res://assets/atlas/drops/rose_item.tres" id="6_wny3r"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="11_l8dr5"]
 
 [resource]
 script = ExtResource("4_wny3r")
+unique_id = &"rose_drop"
 display_name = ExtResource("5_wny3r")
 description = ExtResource("4_7axg1")
 icon = ExtResource("6_wny3r")

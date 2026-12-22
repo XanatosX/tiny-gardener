@@ -8,6 +8,7 @@ enum QUALITY
 	PREMIUM
 }
 
+@export var unique_id: StringName = &""
 
 @export_group("Common")
 @export var display_name: TextTranslation
@@ -37,6 +38,9 @@ enum QUALITY
 @export var _poor_quality_name: TextTranslation = preload("res://assets/resources/translations/poor_quality_name.tres")
 @export var _standard_quality_name: TextTranslation = preload("res://assets/resources/translations/standard_quality_name.tres")
 @export var _premium_quality_name: TextTranslation = preload("res://assets/resources/translations/premium_quality_name.tres")
+
+func get_identifier() -> StringName:
+	return unique_id
 
 func get_sell_price() -> float:
 	return price * sell_modifier * _get_quality_modifier()

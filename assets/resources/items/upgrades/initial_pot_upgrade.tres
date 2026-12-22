@@ -12,12 +12,14 @@
 [ext_resource type="Script" uid="uid://dw8uv3t0dtref" path="res://entities/shared/custom_resources/item/upgrade_item.gd" id="10_4r4r8"]
 [ext_resource type="Script" uid="uid://bskh2rbl5p38q" path="res://entities/shared/custom_resources/upgrades/upgrade_requirements.gd" id="10_84pq6"]
 [ext_resource type="Script" uid="uid://8ofmhstsv2nx" path="res://entities/shared/custom_resources/upgrades/actions/upgrade_action.gd" id="12_w67dj"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="12_y61wf"]
 [ext_resource type="Resource" uid="uid://dyxwtsgw7h3xf" path="res://assets/resources/upgrade/actions/pot_unlock_action.tres" id="13_w67dj"]
 
 [resource]
 script = ExtResource("10_4r4r8")
 has_max_amount = true
 upgrade_behavior = Array[ExtResource("12_w67dj")]([ExtResource("13_w67dj")])
+unique_id = &"initial_pot_upgrade"
 display_name = ExtResource("8_84pq6")
 description = ExtResource("7_84pq6")
 icon = ExtResource("9_84pq6")

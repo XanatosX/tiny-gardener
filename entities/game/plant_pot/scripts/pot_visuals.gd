@@ -2,8 +2,6 @@ class_name PotVisuals extends DynamicActionObject
 
 signal active_state_changed(new_state: bool)
 
-@export var dead_plant_data: PlantData = preload("res://entities/game/plant_pot/resources/dead_plant.tres")
-
 @onready var interaction_area: Area3D = $"%InteractionArea"
 @onready var _pot_component: PotComponent = $"%PotComponent"
 

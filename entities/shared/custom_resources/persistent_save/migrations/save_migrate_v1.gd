@@ -1,5 +1,9 @@
 class_name SaveMigrationV1 extends SaveMigration
 
+const _LEGACY_PLANT_PATHS: Dictionary[String, StringName] = {
+    "res://entities/game/plant_pot/resources/dead_plant.tres": &"dead_plant",
+}
+
 func migrate(save: Resource) -> PersistentSaveGame:
 	var migration_base: SaveGame = save as SaveGame
 	if migration_base == null:
@@ -22,6 +26,30 @@ func migrate(save: Resource) -> PersistentSaveGame:
 	world.money = migration_base.game_data.money
 
 	world.component_states = migration_base.game_data.component_states
+	for key: StringName in world.component_states.keys():
+		var entry: Dictionary = world.component_states[key]
+		if entry.is_empty() or not entry.has("plant_component"):
+			_emit_log(LogSeverity.INFO, "No plant data for %s, skipping" % key)
+			continue
+		var plant_data: Dictionary = entry["plant_component"]
+		if plant_data.is_empty() or not plant_data.has("_plant_path"):
+			continue
+		var path: String = plant_data["_plant_path"]
+
+		if _LEGACY_PLANT_PATHS.has(path):
+			plant_data.erase("_plant_path")
+			plant_data.set(&"_plant_identifier", _LEGACY_PLANT_PATHS[path])
+			_emit_log(LogSeverity.INFO, "Remapped legacy plant path %s to id %s " % [path, _LEGACY_PLANT_PATHS[path]])
+			continue
+
+		var item: Resource = load(path)
+		if item == null:
+			_emit_log(LogSeverity.ERROR, "Could not load plant data for %s" % path)
+			continue
+		if item is PlantData:
+			plant_data.erase("_plant_path")
+			plant_data.set(&"_plant_identifier", item.get_identifier())
+			_emit_log(LogSeverity.INFO, "Replaced plant path %s with id %s" % [path, item.get_identifier()])
 	for item: Item in migration_base.game_data.known_items:
 		_emit_log(LogSeverity.INFO, "Transfer known item \"%s\"" % [item.get_identifier()])
 		world.known_items.append(item.get_identifier())

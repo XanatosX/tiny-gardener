@@ -32,6 +32,7 @@ GraphicService="*uid://qv3ln5vc1wed"
 MusicPlayer="*uid://e7nbaujqqsjg"
 SurfaceRegistry="*uid://bkask8p8wh6h1"
 SaveGameService="*uid://e1tbwyusfg6l"
+LogService="*res://addons/log_service/service/singleton_log_service.gd"
 
 [debug]
 
@@ -48,7 +49,7 @@ window/vsync/vsync_mode=0
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/gameconsole/plugin.cfg", "res://addons/resource_translation_plugin/plugin.cfg")
+enabled=PackedStringArray("res://addons/gameconsole/plugin.cfg", "res://addons/log_service/plugin.cfg", "res://addons/resource_translation_plugin/plugin.cfg")
 
 [file_customization]
 

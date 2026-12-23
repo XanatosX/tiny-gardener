@@ -34,16 +34,24 @@ func load_into_store() -> bool:
 	if not FileAccess.file_exists(_get_save_path()):
 		return false
 	var data: Resource = load(_get_save_path())
+	var was_migrated: bool = false
 	if data is SaveGame:
 		if not ensure_pre_migration(_get_save_path()):
-			push_error("Could not ensure pre migration, aborting")
+			LogService.error(self, "Could not ensure pre migration, aborting")
 			return false
-
-		var migration: SaveMigration = SaveMigrationV1.new()
+		LogService.info(self, "Migrate save from V1 to V2")
+		var migration: SaveMigration = SaveMigrationV1.new(_migration_log_hook)
 		data = migration.migrate(data)
+		LogService.enforce_flush()
+		was_migrated = true
 
 	if data is PersistentSaveGame:
 		_current_save = data
+	if was_migrated and has_save():
+		LogService.info(self, "Save game after migration")
+		persist_world(get_save())
+		LogService.enforce_flush()
+
 	return has_save()
 
 func get_save() -> WorldData:
@@ -94,6 +102,19 @@ func ensure_pre_migration(path: String) -> bool:
 		return true
 	
 	if DirAccess.copy_absolute(path, backup_path) != OK:
-		push_error("Failed to create pre-migration backup")
+		LogService.error(self, "Failed to create pre-migration backup")
 		return false
+	LogService.info(self, "Save backup created at %s " % backup_path)
 	return true
+
+func _migration_log_hook(severity: int, message: String) -> void:
+	severity = clampi(severity, 0, 3)
+	var service_severity: LogService.Severity = LogService.Severity.values()[severity]
+	if service_severity == LogService.Severity.DEBUG:
+		LogService.debug(self, message)
+	if service_severity == LogService.Severity.INFO:
+		LogService.info(self, message)
+	if service_severity == LogService.Severity.WARNING:
+		LogService.warning(self, message)
+	if service_severity == LogService.Severity.ERROR:
+		LogService.error(self, message)

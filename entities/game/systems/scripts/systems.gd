@@ -55,12 +55,12 @@ func inject_into_system(system: System) -> void:
 			continue
 		var class_name_to_find: String = property.class_name
 		if not _systems.has(property.class_name):
-			print_debug("Wait for %s to register and ready up" % class_name_to_find )
+			LogService.debug(self, "Wait for %s to register and ready up" % class_name_to_find)
 			await wait_for_system_ready_up(class_name_to_find)
-			print_debug("continue inject")
+			LogService.debug(self, "continue inject")
 		
 		system.set(property.name, get_system(class_name_to_find))
-		print_debug("Injected %s into %s field on %s" % [class_name_to_find, property.name, system.name])
+		LogService.debug(self, "Injected %s into %s field on %s" % [class_name_to_find, property.name, system.name])
 	
 	system.injection_completed()
 

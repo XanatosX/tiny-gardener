@@ -43,13 +43,21 @@ func _restore_game_data() -> void:
 		if item == null:
 			push_warning("Item with id %s is not existing anymore" % item_id)
 			continue
-			
-		var loaded_data: Dictionary = world.items[item_id]
-		for quality: Item.QUALITY in loaded_data.keys():
-			var stack_item: Item = item.duplicate_deep()
-			stack_item.quality = quality
-			var amount: int = loaded_data[quality]
-			game_data.items.set(stack_item, amount)
+		if item.quality == Item.QUALITY.NONE:
+			var loaded_data: Dictionary = world.items[item_id]
+			for quality: Item.QUALITY in loaded_data.keys():
+				var stack_item: Item = item.duplicate_deep()
+				stack_item.resource_path = item.resource_path
+				stack_item.quality = quality
+				var amount: int = loaded_data[quality]
+				game_data.items.set(stack_item, amount)
+		else:
+			var loaded_data: Dictionary = world.items[item_id]
+			var amount: int = loaded_data.get(item.quality, 0)
+			if amount <= 0:
+				LogService.warning(self, "No saved amount for %s quantity %s " % [item_id, item.quality])
+				continue
+			game_data.items.set(item.duplicate_deep(), amount)
 
 	for item_id: StringName in world.known_items:
 		var item: Item = ItemService.get_item(item_id)

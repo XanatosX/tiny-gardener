@@ -7,10 +7,10 @@ signal growth_state_changed(state: int)
 @export var plant: PlantData = null:
 		set(value):
 			if value != null:
-				_plant_path = value.resource_path
+				_plant_identifier = value.get_identifier()
 				_plant = value.duplicate_deep()
 			else:
-				_plant_path = ""
+				_plant_identifier = ""
 				_plant = null
 			_current_stage = 0
 			_growth_point = 0.0
@@ -24,10 +24,10 @@ signal growth_state_changed(state: int)
 
 @export var health_component: HealthComponent
 
-@onready var dead_plant: PlantData = preload("res://entities/game/plant_pot/resources/dead_plant.tres")
+@export var dead_plant_identifier: StringName = &"dead_plant"
 
 var _plant: PlantData = null
-var _plant_path: String
+var _plant_identifier: String
 
 var _current_stage: int = 0
 var _growth_point: float = 0.0
@@ -43,6 +43,10 @@ func _ready() -> void:
 	health_component.died.connect(_set_dead_plant)
 
 func _set_dead_plant() -> void:
+	var dead_plant: Item = ItemService.get_item(dead_plant_identifier)
+	if dead_plant == null or not dead_plant is PlantData:
+		assert(false, "Dead plant not found")
+		return
 	plant = dead_plant
 
 func has_plant() -> bool:
@@ -91,10 +95,12 @@ func apply_save_state(state: Dictionary) -> void:
 	if state.is_empty():
 		return
 	super(state)
-	if _plant_path != "":
-		var data: PlantData = load(_plant_path)
+
+
+	if _plant_identifier != "":
+		var data: PlantData = ItemService.get_item(_plant_identifier)
 		if data == null:
-			push_error("Tried to restore non existing resource %s" % _plant_path)
+			push_error("Tried to restore non existing item id %s" % _plant_identifier)
 			return
 		_plant = data.duplicate_deep()
 		plant_changed.emit(_plant)
@@ -103,4 +109,4 @@ func apply_save_state(state: Dictionary) -> void:
 			fully_grown.emit()
 
 func _get_saved_properties() -> Array[StringName]:
-	return [ "_plant_path", "_current_stage",  "_growth_point"]
+	return [ "_plant_identifier", "_current_stage",  "_growth_point"]

@@ -97,6 +97,8 @@ func apply_save_state(state: Dictionary) -> void:
 		plant_component.apply_save_state(state[&"plant_component"])
 	if state.has(&"health_component"):
 		health_component.apply_save_state(state[&"health_component"])
+	if plant_component.plant == null:
+		health_component.reset()
 	if state.has(&"water_component"):
 		water_component.apply_save_state(state[&"water_component"])
 	if state.has(&"nutrition_component"):

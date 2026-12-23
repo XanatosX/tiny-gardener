@@ -59,6 +59,12 @@ func _restore_game_data() -> void:
 		game_data.known_items.append(item)
 
 	game_data.component_states = world.component_states
+	_restore_item_state(world)
+
+func _restore_item_state(world: WorldData) -> void:
+	for item: Item in game_data.items.keys():
+		if item is SaveableItem:
+			item.apply_save_state(world)
 
 func _register_commands() -> void:
 	Console.register_command(Command.create("give_money")
@@ -159,6 +165,14 @@ func collect_save(world_data: WorldData) -> void:
 		world_data.items.set(item.get_identifier(), data)
 
 	world_data.money = game_data.money
+	world_data.item_states = _collect_item_state()
+
+func _collect_item_state() -> Dictionary[StringName, Dictionary]:
+	var return_state: Dictionary[StringName, Dictionary]
+	for item: Item in game_data.items:
+		if item is SaveableItem:
+			return_state[item.get_identifier()] = item.get_save_state()
+	return return_state
 
 func item_is_known(item: Item) -> bool:
 	return game_data.item_is_known(item)

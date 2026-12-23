@@ -1,4 +1,4 @@
-class_name WaterCan extends Item
+class_name WaterCan extends SaveableItem
 
 @export var water_level: float = 40
 @export var max_storable_water: float = 200
@@ -28,4 +28,13 @@ func use_water(amount: float) -> float:
 	
 func fill_water(amount: float) -> void:
 	water_level += amount
-	water_level = clampf(amount, 0, max_storable_water)
+	water_level = clampf(water_level, 0, max_storable_water)
+
+func _get_saved_properties() -> Array[StringName]:
+	return [
+		&"water_level"
+	]
+
+func apply_save_state(world: WorldData) -> void:
+	super(world)
+	water_level = clamp(water_level, 0, max_storable_water)

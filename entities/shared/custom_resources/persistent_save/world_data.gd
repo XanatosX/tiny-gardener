@@ -9,6 +9,7 @@ class_name WorldData extends Resource
 @export var items: Dictionary[StringName, Dictionary]
 @export var known_items: Array[StringName]
 @export var component_states: Dictionary[StringName, Dictionary]
+@export var item_states: Dictionary[StringName, Dictionary]
 
 @export_group("Player")
 @export var seen_situations: Array[StringName] = []

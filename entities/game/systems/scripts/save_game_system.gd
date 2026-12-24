@@ -84,7 +84,6 @@ func save_game() -> void:
 				continue
 			component_state.set(identifier, data)
 	world_data.component_states = component_state
-	world_data.player_position = player.global_position
 
 	for node: Node in get_tree().get_nodes_in_group("system"):
 		if node is System:

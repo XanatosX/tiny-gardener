@@ -1,11 +1,14 @@
 class_name UpgradeUi extends MarginContainer
 
+signal change_side_visibility(state: bool)
 signal clear_items()
 signal add_items(items: Array[Item])
 signal item_was_clicked(item: Item, selling: bool)
+signal buy_item(identifier: StringName, amount: int)
 signal active(state: bool)
 
 @onready var _game_systems: Systems = $"/root/MainGame/%Systems"
+@onready var item_container: UpgradeItemContainer = $"%UpgradeItemContainer"
 
 var _my_id: int = 0
 var valid_items: Array[int]
@@ -22,6 +25,14 @@ func _ready() -> void:
 	_send_upgrade_list()
 	var index: int = get_parent().get_children().find(self)
 	_my_id = index
+	active.connect(_active_changed)
+	assert(item_container != null, "Item container cannot be null")
+	var game_data_system: GameDataSystem = _game_systems.get_system("GameDataSystem")
+	item_container.initialize(game_data_system, game_data_system.get_money())
+	
+
+func _active_changed(state: bool) -> void:
+	change_side_visibility.emit(not state)
 
 func shop_items_changed(items: Array[UpgradeItem]) -> void:
 	if items.is_empty():
@@ -47,3 +58,8 @@ func item_clicked(item: Item) -> void:
 
 func selection_changed(id: int) -> void:
 	active.emit(id == _my_id)
+
+func item_bought(item: Item) -> void:
+	if item == null:
+		return
+	buy_item.emit(item.get_identifier(), 1)

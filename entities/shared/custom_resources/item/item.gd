@@ -99,9 +99,6 @@ func get_quality_name() -> String:
 			return _premium_quality_name.get_text()
 	return ""
 
-func bought() -> void:
-	pass
-
 func get_item_handbook_key() -> String:
 	return "%s_%s" % [display_name.key, Item.QUALITY.keys()[quality]]
 

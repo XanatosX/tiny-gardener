@@ -6,6 +6,9 @@ signal show_ui()
 signal close_ui()
 signal animation_done()
 
+signal sell_items(item: Item, amount: int)
+signal buy_items(identifier: StringName, amount: int)
+
 var _silent_close: bool = false
 
 func animate_in() -> void:
@@ -34,3 +37,9 @@ func _hide_shop_ui() -> void:
 
 func _trigger_animation_done() -> void:
 	animation_done.emit()
+
+func trigger_item_sell(item: Item, amount: int) -> void:
+	sell_items.emit(item, amount)
+
+func trigger_buy_item(identifier: StringName, amount: int) -> void:
+	buy_items.emit(identifier, amount)

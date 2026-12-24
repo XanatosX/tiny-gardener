@@ -40,6 +40,13 @@ func _init() -> void:
 
 	_active_player = _players[0]
 	_passive_player = _players[1]
+	EventBus.broadcast.connect(_handle_broadcast_message)
+
+func _handle_broadcast_message(message: BroadcastMessage) -> void:
+	if message is DialogStartedMessage:
+		_dialog_changed(true)
+	elif message is DialogEndedMessage:
+		_dialog_changed(false)
 
 func _ready() -> void:
 	switch_location(AudioLocation.GAME)
@@ -122,7 +129,7 @@ func _get_volume_multiplier() -> float:
 		return DIALOG_MULTIPLIER
 	return 1.0
 
-func dialog_changed(in_dialog: bool) -> void:
+func _dialog_changed(in_dialog: bool) -> void:
 	_in_dialog = in_dialog
 	if _transition:
 		return

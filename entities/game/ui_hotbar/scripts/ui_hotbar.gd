@@ -14,6 +14,7 @@ var _can_interact: bool = true
 var _dirty: bool = false
 
 func _ready() -> void:
+	EventBus.broadcast.connect(_handle_broadcast_message)
 	assert(actions_node != null, "Missing actions node")
 	assert(simple_action_template != null, "Missing simple action template")
 	assert(simple_action_template is InstancePlaceholder, "Is not a instance placeholder")
@@ -28,6 +29,12 @@ func _ready() -> void:
 		return
 	_actions[_action_index].change_active(true)
 	available_actions_changed([])
+
+func _handle_broadcast_message(message: BroadcastMessage) -> void:
+	if message is DialogStartedMessage:
+		disable_interaction()
+	elif  message is DialogEndedMessage:
+		enable_interaction()
 
 func available_actions_changed(actions: Array[Action]) -> void:
 	_cleanup_actions()

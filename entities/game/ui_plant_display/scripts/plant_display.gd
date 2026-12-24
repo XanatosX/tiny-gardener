@@ -39,6 +39,11 @@ func _ready() -> void:
 		return
 	visible = false
 	_update_plant_data()
+	EventBus.broadcast.connect(_handle_broadcast_message)
+
+func _handle_broadcast_message(message: BroadcastMessage) -> void:
+	if message is DialogStartedMessage:
+		hide()
 
 func _set_display_data(data: UiPlantStats) -> void:
 	_display_data = data

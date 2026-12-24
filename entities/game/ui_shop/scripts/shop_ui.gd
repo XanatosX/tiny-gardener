@@ -11,6 +11,13 @@ signal buy_items(identifier: StringName, amount: int)
 
 var _silent_close: bool = false
 
+func _ready() -> void:
+	EventBus.broadcast.connect(_handle_broadcast_message)
+
+func _handle_broadcast_message(message: BroadcastMessage) -> void:
+	if message is DialogStartedMessage:
+		silent_close()
+
 func animate_in() -> void:
 	visible = true
 	show_ui.emit()

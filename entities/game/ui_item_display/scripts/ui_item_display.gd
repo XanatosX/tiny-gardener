@@ -26,16 +26,10 @@ func _ready() -> void:
 	EventBus.broadcast.connect(_received_broadcast)
 
 func _received_broadcast(message: BroadcastMessage) -> void:
-	if message is ItemBoughtMessage:
-		var item: Item = ItemService.get_item(message.item_identifier)
-		if item == null:
+	if message is ItemAmountChangedMessage:
+		if message.item == null:
 			return
-		add_new_item(item, message.amount)
-	elif message is ItemSoldMessage:
-		var item: Item = ItemService.get_item(message.item_identifier)
-		if item == null:
-			return
-		add_new_item(item, -message.amount)
+		add_new_item(message.item, message.delta)
 
 func add_new_item(item: Item, amount: int) -> void:
 	if not is_node_ready():

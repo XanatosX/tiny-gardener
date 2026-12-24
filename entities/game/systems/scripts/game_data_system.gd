@@ -99,15 +99,17 @@ func add_item_without_notification(item: Item, amount: int) -> void:
 	item_added_to_inventory.emit(item, amount)
 	items_updated.emit()
 
-func add_item(type: Item, amount: int) -> void:
-	add_item_without_notification(type, amount)
-	item_amount_changed.emit(type, amount)
+func add_item(item: Item, amount: int) -> void:
+	add_item_without_notification(item, amount)
+	item_amount_changed.emit(item, amount)
+	EventBus.send_message(ItemAmountChangedMessage.new(item, amount))
 
-func use_item(type: Item, amount: int = 1) -> bool:
-	if get_item_count(type) <= 0:
+func use_item(item: Item, amount: int = 1) -> bool:
+	if get_item_count(item) <= 0:
 		return false
-	if game_data.remove_item(type):
-		item_amount_changed.emit(type, -amount)
+	if game_data.remove_item(item):
+		EventBus.send_message(ItemAmountChangedMessage.new(item, -amount))
+		item_amount_changed.emit(item, -amount)
 		return true
 	return false
 
@@ -130,6 +132,8 @@ func get_available_fertilizer() -> Array[Fertilizer]:
 func sell_item(item_to_sell: Item, amount: int) -> float:
 	var income: float = game_data.sell_item(item_to_sell, amount)
 	EventBus.send_message(MoneyChangedMessage.new(game_data.get_money(), income))
+	EventBus.send_message(ItemAmountChangedMessage.new(item_to_sell, -amount))
+	items_updated.emit()
 	return income
 
 func get_money() -> float:

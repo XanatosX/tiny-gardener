@@ -1300,7 +1300,6 @@ size_flags_horizontal = 0
 size_flags_vertical = 4
 
 [connection signal="item_added_to_inventory" from="Systems/GameDataSystem" to="Systems/UpgradeSystem" method="item_added"]
-[connection signal="item_amount_changed" from="Systems/GameDataSystem" to="UI/GameUi" method="show_item"]
 [connection signal="items_updated" from="Systems/GameDataSystem" to="Menus/UiHandbook" method="data_changed"]
 [connection signal="money_changed" from="Systems/GameDataSystem" to="UI/GameUi" method="update_money"]
 [connection signal="money_delta_change" from="Systems/GameDataSystem" to="UI/GameUi" method="money_delta_change"]

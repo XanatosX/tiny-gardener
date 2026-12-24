@@ -87,23 +87,6 @@ func sell_item(item_to_sell: Item, amount: int) -> float:
 	money += income
 	return income
 
-func sell_plant_drops() -> float:
-	var income: float = 0
-	for drop: Item in items:
-		if drop is PlantDrop:
-			income += sell_item(drop, items.get(drop))
-
-	_clean_empty_items()
-	money += income
-	return income
-
-func _clean_empty_items() -> void:
-	for i: int in items.size():
-		var index: int = items.size() - 1
-		var item: Item = items.keys().get(index)
-		if items.get(item) <= 0:
-			items.erase(item)
-
 func change_money(amount: float) -> bool:
 	var result: float = money + amount
 	if result < 0:

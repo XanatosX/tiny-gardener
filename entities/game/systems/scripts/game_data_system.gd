@@ -4,8 +4,6 @@ signal items_updated()
 
 signal item_amount_changed(item: Item, amount: int)
 signal item_added_to_inventory(item: Item, amount: int)
-signal money_changed(amount: float)
-signal money_delta_change(amount: float)
 
 @export var max_storable_water: float = 250
 @export var starter_money: float = 250
@@ -30,7 +28,6 @@ func _ready() -> void:
 	_register_commands()
 	signal_initialize_finish()
 	items_updated.emit()
-	money_changed.emit(game_data.money)
 	EventBus.send_message(MoneyChangedMessage.new(game_data.get_money(), 0))
 
 func _restore_game_data() -> void:
@@ -132,8 +129,6 @@ func get_available_fertilizer() -> Array[Fertilizer]:
 
 func sell_item(item_to_sell: Item, amount: int) -> float:
 	var income: float = game_data.sell_item(item_to_sell, amount)
-	money_delta_change.emit(income)
-	money_changed.emit(game_data.get_money())
 	EventBus.send_message(MoneyChangedMessage.new(game_data.get_money(), income))
 	return income
 
@@ -151,8 +146,6 @@ func change_money(change_amount: float) -> bool:
 		return true
 	var result: bool = game_data.change_money(change_amount)
 	if result:
-		money_changed.emit(game_data.get_money())
-		money_delta_change.emit(change_amount)
 		EventBus.send_message(MoneyChangedMessage.new(game_data.get_money(), change_amount))
 	return result
 

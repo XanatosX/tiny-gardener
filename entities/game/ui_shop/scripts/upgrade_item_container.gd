@@ -15,12 +15,12 @@ func _ready() -> void:
 	assert(template != null, "Missing item template")
 	assert(template is InstancePlaceholder, "No instance placeholder")
 
-func initialize(game_data_system: GameDataSystem, money: float) -> void:
+func initialize(game_data_system: GameDataSystem) -> void:
 	if _game_data_system != null:
 		return
 	_game_data_system = game_data_system
 	assert(_game_data_system != null, "Missing game data system")
-	_initial_update(money)
+	_initial_update(_game_data_system.get_money())
 
 func clear_entries() -> void:
 	for entry: ShopEntryTemplate in _entries:

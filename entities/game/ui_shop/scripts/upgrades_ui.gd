@@ -28,7 +28,7 @@ func _ready() -> void:
 	active.connect(_active_changed)
 	assert(item_container != null, "Item container cannot be null")
 	var game_data_system: GameDataSystem = _game_systems.get_system("GameDataSystem")
-	item_container.initialize(game_data_system, game_data_system.get_money())
+	item_container.initialize(game_data_system)
 	
 
 func _active_changed(state: bool) -> void:

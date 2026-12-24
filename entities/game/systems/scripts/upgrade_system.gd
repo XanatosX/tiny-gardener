@@ -4,7 +4,6 @@ signal upgrades_changed(upgrades: Dictionary[UpgradeItem, int])
 signal shop_items_changed(items: Array[UpgradeItem])
 
 var _inject_game_data_system: GameDataSystem
-var _inject_save_game_system: SaveGameSystem
 
 func _ready() -> void:
 	super()

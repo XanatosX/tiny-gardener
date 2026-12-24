@@ -1,27 +1,46 @@
 class_name ShopEntryTemplate extends PanelContainer
 
 signal was_clicked(item: Item)
+signal bought_directly(item: Item)
+signal buying_disabled(new_state: bool)
 
 signal texture_changed(texture: Texture)
 signal quality_changed(texture: Texture)
 signal quality_text_changed(quality_name: String)
 signal name_changed(name: String)
+signal description_changed(name: String)
 signal update_quantity(amount: String)
 signal price_changed(amount: String)
 
-var _item: Item = null
-@onready var _trigger: BaseButton = $"%Trigger"
-
 @export var max_display_amount: int = 99
+@export var disable_trigger: bool = false
+
+var _item: Item = null
+var _trigger: BaseButton
+var _selling: bool = false
 
 func _ready() -> void:
+	if _trigger == null and disable_trigger:
+		return
+	_trigger = $"%Trigger"
+	if _trigger == null:
+		push_error("Missing trigger button")
+		return
 	_trigger.pressed.connect(func() -> void: was_clicked.emit(_item))
+
+func validate_if_available(money: float) -> void:
+	if _item == null or _selling:
+		return
+	var state: bool = _item.get_price() > money
+	buying_disabled.emit(state)
 
 func setup(item: Item, sell_mode: bool, available_amount: int) -> void:
 	_item = item
+	_selling = sell_mode
 	texture_changed.emit(_item.icon)
 	var display_name: String = _item.get_display_name()
-	name_changed.emit(display_name)	
+	name_changed.emit(display_name)
+	description_changed.emit(item.description.get_text())
 
 	quality_changed.emit(_item.get_quality_icon())
 	quality_text_changed.emit(_item.get_quality_name())
@@ -46,3 +65,6 @@ func get_item() -> Item:
 
 func select() -> void:
 	was_clicked.emit(_item)
+
+func instant_buy() -> void:
+	bought_directly.emit(_item)

@@ -13,6 +13,9 @@ signal amount_changed(new_amount: int)
 signal buy_sell_changed(text: String)
 signal item_amount_changed()
 
+signal sell_items(item: Item, amount: int)
+signal buy_items(identifier: StringName, amount: int)
+
 @export var buy_text: TextTranslation = null
 @export var sell_text: TextTranslation = null
 
@@ -108,17 +111,18 @@ func button_clicked() -> void:
 	_buy_item()
 
 func _sell_item() -> void:
-	_game_data_system.sell_item(_item, _interaction_amount)
+	sell_items.emit(_item, _interaction_amount)
 	_communicate_price()
 	item_amount_changed.emit()
 
 func _buy_item() -> void:
-	var price: float = _get_item_price() * _interaction_amount
-	if price > _game_data_system.get_money():
+	if _item == null:
 		return
-	if _game_data_system.change_money(-price):
-		_game_data_system.add_item(_item, _interaction_amount)
-		_communicate_price()
-		_item.bought()
-		item_amount_changed.emit()
+	buy_items.emit(_item.get_identifier(), _interaction_amount)
+	_communicate_price()
+	item_amount_changed.emit()
 	
+func change_visibility(state: bool) -> void:
+	for child: Node in get_children():
+		if child is Control:
+			child.visible = state

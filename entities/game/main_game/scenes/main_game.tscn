@@ -24,7 +24,6 @@
 [ext_resource type="PackedScene" uid="uid://btv45jvvsv7m7" path="res://assets/objects/fence/fence.gltf" id="11_me13u"]
 [ext_resource type="Script" uid="uid://cf42xx3h83347" path="res://entities/game/systems/scripts/teleport_system.gd" id="13_ognp4"]
 [ext_resource type="Script" uid="uid://dmt1n02jb0l8y" path="res://entities/game/systems/scripts/save_game_system.gd" id="15_o2wdg"]
-[ext_resource type="Resource" uid="uid://cjima86eutrvh" path="res://assets/resources/game_data/initial_save.tres" id="16_15ye6"]
 [ext_resource type="Script" uid="uid://b7l1k1mh2341l" path="res://entities/game/systems/scripts/day_night_system.gd" id="20_m01cm"]
 [ext_resource type="PackedScene" uid="uid://d332r5anhh7q3" path="res://entities/teleport_door/scenes/teleport_door.tscn" id="21_04il6"]
 [ext_resource type="PackedScene" uid="uid://k0r0iddgkv82" path="res://entities/game/home_inside/scenes/home_inside.tscn" id="21_7fim8"]
@@ -46,6 +45,7 @@
 [ext_resource type="Script" uid="uid://2udybjys5ehv" path="res://entities/game/street_lantern/scripts/lantern_generator.gd" id="30_ky8g2"]
 [ext_resource type="PackedScene" uid="uid://btvwb20g08py5" path="res://entities/game/street_lantern/scenes/street_double_lantern.tscn" id="31_lxnwm"]
 [ext_resource type="PackedScene" uid="uid://dctqy6sds8cd5" path="res://assets/objects/streets/city_street_speed_sign/european_speed_sign.gltf" id="32_d0hkx"]
+[ext_resource type="Script" uid="uid://1uh68kvx8cat" path="res://entities/game/systems/scripts/shop_system.gd" id="32_j4mty"]
 [ext_resource type="Script" uid="uid://cawhi4nutx2r7" path="res://entities/game/systems/scripts/sun_system.gd" id="32_ldnkd"]
 [ext_resource type="PackedScene" uid="uid://cc0v2qp0gqmxj" path="res://entities/game/situation_trigger/scenes/area_situation_trigger.tscn" id="33_t6gop"]
 [ext_resource type="Resource" uid="uid://npim2ekidbye" path="res://assets/resources/situations/explain_plant_pot.tres" id="34_6o3hq"]
@@ -190,7 +190,6 @@ metadata/_custom_type_script = "uid://cf42xx3h83347"
 
 [node name="SaveGameSystem" type="Node" parent="Systems" unique_id=1050991123 node_paths=PackedStringArray("player")]
 script = ExtResource("15_o2wdg")
-initial_game_state = ExtResource("16_15ye6")
 player = NodePath("../../PixellatedLevelContainer/SubViewport/World/Player")
 metadata/_custom_type_script = "uid://dmt1n02jb0l8y"
 
@@ -231,6 +230,10 @@ metadata/_custom_type_script = "uid://d0ruylhq2rnxm"
 [node name="SunSystem" type="Node" parent="Systems" unique_id=1365735621]
 script = ExtResource("32_ldnkd")
 metadata/_custom_type_script = "uid://cawhi4nutx2r7"
+
+[node name="ShopSystem" type="Node" parent="Systems" unique_id=651905534]
+script = ExtResource("32_j4mty")
+metadata/_custom_type_script = "uid://1uh68kvx8cat"
 
 [node name="PixellatedLevelContainer" type="SubViewportContainer" parent="." unique_id=1601396261]
 anchors_preset = 15
@@ -1325,7 +1328,9 @@ size_flags_vertical = 4
 [connection signal="completed" from="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Back/SmoothPathFollower/TickProgressionComponent" to="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Back/MovementSpawnAnchorComponent" method="complete"]
 [connection signal="entity_attached" from="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Back/MovementSpawnAnchorComponent" to="PixellatedLevelContainer/SubViewport/World/Spawners/Routes/Kylie/Back/SmoothPathFollower/TickProgressionComponent" method="enable"]
 [connection signal="trigger_action" from="UI/GameUi" to="Systems/InteractionSystem" method="trigger_interaction"]
+[connection signal="buy_items" from="Menus/ShopUi" to="Systems/ShopSystem" method="buy_item"]
 [connection signal="close_ui" from="Menus/ShopUi" to="PixellatedLevelContainer/SubViewport/World/Player" method="enable_movement"]
+[connection signal="sell_items" from="Menus/ShopUi" to="Systems/ShopSystem" method="sell_item"]
 [connection signal="show_ui" from="Menus/ShopUi" to="PixellatedLevelContainer/SubViewport/World/Player" method="disable_movement"]
 [connection signal="dialog_started" from="Menus/UiSpeakBubble" to="PixellatedLevelContainer/SubViewport/World/Player" method="disable_movement"]
 [connection signal="hidden" from="Menus/Ui3dObjectInspectScreen" to="PixellatedLevelContainer/SubViewport/World/Player" method="enable_movement"]

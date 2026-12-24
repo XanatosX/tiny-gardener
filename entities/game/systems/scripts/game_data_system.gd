@@ -31,6 +31,7 @@ func _ready() -> void:
 	signal_initialize_finish()
 	items_updated.emit()
 	money_changed.emit(game_data.money)
+	EventBus.send_message(MoneyChangedMessage.new(game_data.get_money(), 0))
 
 func _restore_game_data() -> void:
 	if SaveGameService.is_new_save():
@@ -129,17 +130,11 @@ func get_available_seeds() -> Array[PlantData]:
 func get_available_fertilizer() -> Array[Fertilizer]:
 	return game_data.get_fertilizer()
 
-func add_plant_drop(drop: Dictionary[PlantDrop, int]) -> void:
-	for plant_drop: PlantDrop in drop:
-		item_amount_changed.emit(plant_drop, drop.get(plant_drop))
-		game_data.add_item(plant_drop, drop.get(plant_drop))
-	money_delta_change.emit(game_data.sell_plant_drops())
-	money_changed.emit(game_data.get_money())
-
 func sell_item(item_to_sell: Item, amount: int) -> float:
 	var income: float = game_data.sell_item(item_to_sell, amount)
 	money_delta_change.emit(income)
 	money_changed.emit(game_data.get_money())
+	EventBus.send_message(MoneyChangedMessage.new(game_data.get_money(), income))
 	return income
 
 func get_money() -> float:
@@ -158,6 +153,7 @@ func change_money(change_amount: float) -> bool:
 	if result:
 		money_changed.emit(game_data.get_money())
 		money_delta_change.emit(change_amount)
+		EventBus.send_message(MoneyChangedMessage.new(game_data.get_money(), change_amount))
 	return result
 
 func collect_save(world_data: WorldData) -> void:

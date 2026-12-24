@@ -10,7 +10,7 @@ func set_value(value: float) -> void:
 		prefix = "+"
 	else:
 		prefix = "-"
-	text = value_template % [prefix, value]
+	text = value_template % [prefix, absf(value)]
 	visible = true
 	modulate = Color.WHITE
 	await get_tree().create_timer(animation_time).timeout

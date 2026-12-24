@@ -11,14 +11,17 @@ signal dialog_end()
 signal game_saving()
 signal saving_done()
 
+func _init() -> void:
+	EventBus.broadcast.connect(_handle_broadcast_events)
+
+func _handle_broadcast_events(message: BroadcastMessage) -> void:
+	if message is MoneyChangedMessage:
+		money_changed.emit(message.money)
+		if message.delta_change != 0:
+			delta_money_changed.emit(message.delta_change)
+
 func forward_trigger_action(action: Action, item: Item) -> void:
 	trigger_action.emit(action, item)
-
-func update_money(amount: float) -> void:
-	money_changed.emit(amount)
-
-func money_delta_change(amount: float) -> void:
-	delta_money_changed.emit(amount)
 
 func actions_update(actions: Array[Action]) -> void:
 	available_actions.emit(actions)

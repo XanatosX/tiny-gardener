@@ -1301,8 +1301,6 @@ size_flags_vertical = 4
 
 [connection signal="item_added_to_inventory" from="Systems/GameDataSystem" to="Systems/UpgradeSystem" method="item_added"]
 [connection signal="items_updated" from="Systems/GameDataSystem" to="Menus/UiHandbook" method="data_changed"]
-[connection signal="money_changed" from="Systems/GameDataSystem" to="UI/GameUi" method="update_money"]
-[connection signal="money_delta_change" from="Systems/GameDataSystem" to="UI/GameUi" method="money_delta_change"]
 [connection signal="no_interactions_left" from="Systems/InteractionSystem" to="Menus/PlantDisplay" method="hide"]
 [connection signal="update_actions" from="Systems/InteractionSystem" to="UI/GameUi" method="actions_update"]
 [connection signal="upgrades_changed" from="Systems/UpgradeSystem" to="Systems/PotManagerSystem" method="upgrades_changed"]

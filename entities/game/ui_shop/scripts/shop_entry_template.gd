@@ -19,6 +19,13 @@ var _item: Item = null
 var _trigger: BaseButton
 var _selling: bool = false
 
+func _init() -> void:
+	EventBus.broadcast.connect(_handle_broadcast)
+
+func _handle_broadcast(message: BroadcastMessage) -> void:
+	if message is MoneyChangedMessage:
+		validate_if_available(message.money)
+
 func _ready() -> void:
 	if _trigger == null and disable_trigger:
 		return

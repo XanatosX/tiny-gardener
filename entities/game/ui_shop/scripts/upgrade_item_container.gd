@@ -20,8 +20,7 @@ func initialize(game_data_system: GameDataSystem, money: float) -> void:
 		return
 	_game_data_system = game_data_system
 	assert(_game_data_system != null, "Missing game data system")
-	_game_data_system.money_changed.connect(_on_money_changed)
-	_on_money_changed(money)
+	_initial_update(money)
 
 func clear_entries() -> void:
 	for entry: ShopEntryTemplate in _entries:
@@ -55,7 +54,7 @@ func _get_template() -> ShopEntryTemplate:
 	entry.bought_directly.connect(func(item: Item) -> void: instant_buy.emit(item))
 	return entry
 
-func _on_money_changed(available_money: float) -> void:
+func _initial_update(available_money: float) -> void:
 	for entry: ShopEntryTemplate in _entries:
 		if entry == null or entry.is_queued_for_deletion():
 			continue

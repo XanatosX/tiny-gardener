@@ -33,6 +33,7 @@ MusicPlayer="*uid://e7nbaujqqsjg"
 SurfaceRegistry="*uid://bkask8p8wh6h1"
 SaveGameService="*uid://e1tbwyusfg6l"
 LogService="*res://addons/log_service/service/singleton_log_service.gd"
+EventBus="*uid://b5jtvrruge0ln"
 
 [debug]
 

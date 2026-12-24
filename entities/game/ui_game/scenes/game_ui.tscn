@@ -125,5 +125,4 @@ spawn_offset = Vector2(450, 0)
 [connection signal="game_saving" from="." to="TopPanel/AutoSaveMargin/AutoSaveIcon" method="show_icon"]
 [connection signal="money_changed" from="." to="TopPanel/TopBar/MarginContainer/HBoxContainer/Label" method="set_value"]
 [connection signal="saving_done" from="." to="TopPanel/AutoSaveMargin/AutoSaveIcon" method="hide_icon"]
-[connection signal="show_item_off" from="." to="BottomRightContainer/UiItemDisplay" method="add_new_item"]
 [connection signal="trigger_action" from="BottomCenterPanel/UiHotbar" to="." method="forward_trigger_action"]

@@ -58,13 +58,14 @@ func _scan_directory_for_tracks(root: String, depth: int = 0) -> void:
 		root = root + "/"
 	if not DirAccess.dir_exists_absolute(root):
 		return
-	for file: String in DirAccess.get_files_at(root):
-		if file.ends_with(".remap"):
-			file = file.trim_suffix(".remap")
+	for file: String in ResourceLoader.list_directory(root):
 		if not file.ends_with("tres"):
 			continue
 		var path: String = "%s%s" % [root, file]
 		var loaded: Resource = load(path)
+		if loaded == null:
+			LogService.warning(self, "Failed to load music file with path %s" % path)
+			continue
 		if loaded is MusicTrack:
 			_tracks.append(loaded)
 

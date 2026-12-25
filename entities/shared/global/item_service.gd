@@ -14,11 +14,15 @@ func _reload_items() -> void:
 
 func _load_items(root_path: String) -> Dictionary[StringName, Item]:
 	var return_data: Dictionary[StringName, Item] = {}
-	for file: String in DirAccess.get_files_at(root_path):
+	for file: String in ResourceLoader.list_directory(root_path):
 		var path: String = "%s%s" % [root_path, file]
-		if path.ends_with(".remap"):
-			path = path.trim_suffix(".remap")
-		var item: Item = load(path) as Item
+		if not path.ends_with("tres"):
+			continue
+		var data: Resource = load(path)
+		if data == null:
+			LogService.warning(self, "Failed to load item with path %s" % path)
+			continue
+		var item: Item = data as Item
 		if item == null:
 			continue
 		
@@ -31,8 +35,11 @@ func _load_items(root_path: String) -> Dictionary[StringName, Item]:
 
 		return_data.set(item.get_identifier(), item)
 	
-	for directory: String in DirAccess.get_directories_at(root_path):
-		return_data.merge(_load_items("%s%s/" % [root_path, directory]))
+	for directory: String in ResourceLoader.list_directory(root_path):
+		var path: String = "%s%s/" % [root_path, directory]
+		if not DirAccess.dir_exists_absolute(path):
+			continue
+		return_data.merge(_load_items(path))
 	
 	return return_data
 

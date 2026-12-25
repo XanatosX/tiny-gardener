@@ -649,6 +649,18 @@ msgstr "I got this water can gifted as a child, I kept it for years now. It's in
 msgid "OLD_WATER_CAN_NAME"
 msgstr "Old Water Can"
 
+#: assets/resources/translations/items/running_shoe_description.tres
+msgid "RUNNING_SHOE_DESCRIPTION"
+msgstr "A comfy pair of shoes that makes you move a little faster."
+
+#: assets/resources/translations/items/running_shoe_long_description.tres
+msgid "RUNNING_SHOE_LONG_DESCRIPTION"
+msgstr "A comfortable pair of running shoes, perfect for long walks through the garden. Whether you're tending to your plants or exploring your surroundings, these shoes will keep your feet happy."
+
+#: assets/resources/translations/items/running_shoe_name.tres
+msgid "RUNNING_SHOE_NAME"
+msgstr "Running Shoe"
+
 #: assets/resources/translations/items/the_enchanted_animal_forest_book_description.tres
 msgid "COLLECTABLE_THE_ENCHANTED_ANIMAL_FOREST_BOOK_DESCRIPTION"
 msgstr "A small book containing a story about a enchanted animal forest. It seems like this was written by young kids"

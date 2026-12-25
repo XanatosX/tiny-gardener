@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="TextTranslation" format=3 uid="uid://6l66t11a8t3l"]
+
+[ext_resource type="Script" uid="uid://bfvieosuddh6k" path="res://addons/resource_translation_plugin/resources/translation_resource.gd" id="1_i5d57"]
+
+[resource]
+script = ExtResource("1_i5d57")
+key = "RUNNING_SHOE_LONG_DESCRIPTION"
+metadata/_custom_type_script = "uid://bfvieosuddh6k"

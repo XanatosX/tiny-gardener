@@ -45,7 +45,6 @@ func _restore_game_data() -> void:
 			var loaded_data: Dictionary = world.items[item_id]
 			for quality: Item.QUALITY in loaded_data.keys():
 				var stack_item: Item = item.duplicate_deep()
-				stack_item.resource_path = item.resource_path
 				stack_item.quality = quality
 				var amount: int = loaded_data[quality]
 				game_data.items.set(stack_item, amount)

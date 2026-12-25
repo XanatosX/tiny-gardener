@@ -80,6 +80,8 @@ func play_situation(situation: Situation, situation_objects: Array[SituationObje
 	if situation.can_be_completed:
 		_game_sequences.add_known_situations(situation)
 	for step: SituationStep in situation.situation_steps:
+		## This is ignored as some situations will await something inside. Without the await this would not work
+		@warning_ignore("redundant_await")
 		await step.execute(_situation_finished, _systems, _main_game, situation_objects)
 	
 

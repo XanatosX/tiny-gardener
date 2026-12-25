@@ -5,7 +5,7 @@ class_name AlwaysVisible extends VisibleCondition
 var _game_data_system: GameDataSystem
 var _item: Item
 
-func hook_up(systems: Systems, controlled_node: Conditional3DObject) -> void:
+func hook_up(_systems: Systems, controlled_node: Conditional3DObject) -> void:
 	if controlled_node.item_data == null:
 		return
 	_add_item_silent()

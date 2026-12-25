@@ -9,5 +9,9 @@ class_name Situation extends Resource
 func get_identifier() -> StringName:
 	return situation_id
 
+func is_identically(other_situation: Situation) -> bool:
+	return get_identifier() == other_situation.get_identifier()
+
+
 func can_show() -> void:
 	pass

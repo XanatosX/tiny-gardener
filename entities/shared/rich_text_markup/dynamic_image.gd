@@ -46,20 +46,21 @@ func _search_path(root: String, asset_name: String) -> String:
 		return ""
 	if not root.ends_with("/"):
 		root = root + "/"
-	for file: String in DirAccess.get_files_at(root):
+	for file: String in ResourceLoader.list_directory(root):
 		if file.ends_with(".import"):
 			continue
 		var name: String = file.replace(".%s" % file.get_extension(), "")
-		if name == asset_name:
+		if name != asset_name:
+			continue
+		return "%s%s" % [root, file]
 
-			var absolute: String = "%s%s" % [root, file]
-			return absolute
+	for directory: String in ResourceLoader.list_directory(root):
+		var absolute: String = "%s/%s" % [root, directory]
+		if not DirAccess.dir_exists_absolute(absolute):
+			continue
 
-	for directory: String in DirAccess.get_directories_at(root):
-			var absolute: String = "%s/%s" % [root, directory]
-
-			var file_match: String = _search_path(absolute, asset_name)
-			if file_match != "":
-				return file_match
+		var file_match: String = _search_path(absolute, asset_name)
+		if file_match != "":
+			return file_match
 
 	return ""

@@ -14,7 +14,8 @@ func apply_save_state(world: WorldData) -> void:
 	if world == null or world.item_states == null or not world.item_states.has(get_identifier()):
 		return
 	
-	var state: Dictionary[StringName, Variant] = world.item_states[get_identifier()]
+	var state: Dictionary = world.item_states[get_identifier()]
+	
 	for prop: StringName in state.keys():
 		if not prop in self:
 			push_warning("Tried to restore property %s which does not exist" % prop)

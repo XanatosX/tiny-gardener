@@ -56,7 +56,6 @@ func _ready() -> void:
 	var keys: Array[HandbookEntry.Group] = _entries.keys()
 	keys.sort()
 	for key: HandbookEntry.Group in keys:
-		print_debug(key)
 		var group: TreeItem = create_item(_tree_root)
 		var text: String = HandbookEntry.Group.find_key(key)
 		if translations.has(key):
@@ -141,14 +140,15 @@ func _load_entries(root: String, level: int = 0) -> Dictionary[HandbookEntry.Gro
 	if level > scan_depth:
 		return {}
 	var return_data: Dictionary[HandbookEntry.Group, Array] = {}
-	for file: String in DirAccess.get_files_at(root):
-		if file.ends_with(".remap"):
-			file = file.trim_suffix(".remap")
+	for file: String in ResourceLoader.list_directory(root):
 		if not file.ends_with("tres"):
 			continue
 		var path: String = "%s/%s" % [root, file]
 		
 		var data: Resource = load(path)
+		if data == null:
+			LogService.warning(self, "Failed to handbook entry with path %s" % path)
+			continue
 		if data is HandbookEntry:
 			data.set_unlock_bridge(handbook_ui.get_unlock_bridge())
 			if return_data.has(data.get_group()):

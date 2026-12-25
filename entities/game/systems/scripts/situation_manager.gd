@@ -41,7 +41,9 @@ func _ready() -> void:
 
 func _load_situations() -> Dictionary[StringName, Situation]:
 	var situations: Dictionary[StringName, Situation] = {}
-	for file: String in DirAccess.get_files_at(SITUATION_ROOT):
+	for file: String in ResourceLoader.list_directory(SITUATION_ROOT):
+		if not file.ends_with("tres"):
+			continue
 		var path: String = "%s/%s" % [SITUATION_ROOT, file]
 		var data: Situation = load(path) as Situation
 		assert(data != null, "Wrong data in situation folder")

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dwqxysg443pig" path="res://assets/textures/farmer.png" id="2_65c4w"]
 [ext_resource type="Script" uid="uid://dqarlxcn5em3h" path="res://entities/game/camera/scripts/moveable_camera.gd" id="3_65c4w"]
 [ext_resource type="Script" uid="uid://bqt68ahr1bb5o" path="res://entities/shared/custom_resources/sun_light_sprite/sun_light_sprite.gd" id="3_n82pc"]
+[ext_resource type="Resource" uid="uid://ygsrqcjr6770" path="res://assets/resources/upgrade/category/player_speed.tres" id="4_68wgt"]
 [ext_resource type="AudioStream" uid="uid://3vani0rvsqw5" path="res://assets/audio/effects/kenney_nl/footstep09.ogg" id="4_b2jui"]
 [ext_resource type="Script" uid="uid://40gao2bmkkln" path="res://entities/shared/components/day_night/sun_light_component.gd" id="4_l8fxl"]
 [ext_resource type="Script" uid="uid://nd0cgwox3ilr" path="res://entities/shared/components/day_night/local_light_component.gd" id="5_l8fxl"]
@@ -175,7 +176,7 @@ metadata/_custom_type_script = "uid://be1sowjysbwxb"
 
 [node name="PlayerStatsComponent" type="Node" parent="Components" unique_id=486912686]
 script = ExtResource("17_iv88s")
-base_movement_speed = 0.83
+speed_upgrade_category = ExtResource("4_68wgt")
 metadata/_custom_type_script = "uid://cqb25s0m4244q"
 
 [node name="MovementComponent" type="Node" parent="Components" unique_id=1681374465 node_paths=PackedStringArray("player", "pivot", "player_stats")]

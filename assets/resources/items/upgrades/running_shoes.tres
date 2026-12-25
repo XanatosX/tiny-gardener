@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3 uid="uid://b1nqimlsw6hxn"]
+
+[ext_resource type="Texture2D" uid="uid://b7c7w61xinf2p" path="res://assets/atlas/quality/poor_quality_icon.tres" id="1_e8un8"]
+[ext_resource type="Resource" uid="uid://ig48bf4ppqv1" path="res://assets/resources/translations/poor_quality_name.tres" id="2_yon8p"]
+[ext_resource type="Texture2D" uid="uid://0g7l66uffglq" path="res://assets/atlas/quality/premium_quality_icon.tres" id="3_x0udn"]
+[ext_resource type="Resource" uid="uid://bolfj0e2f4jq7" path="res://assets/resources/translations/premium_quality_name.tres" id="4_gdl5l"]
+[ext_resource type="Texture2D" uid="uid://belsym78tksjc" path="res://assets/atlas/quality/standard_quality_icon.tres" id="5_cqxav"]
+[ext_resource type="Resource" uid="uid://bfi6nkjxdyjsn" path="res://assets/resources/translations/standard_quality_name.tres" id="6_p4a3i"]
+[ext_resource type="Resource" uid="uid://x2wx0sft74hn" path="res://assets/resources/translations/items/running_shoe_description.tres" id="7_cqxav"]
+[ext_resource type="Script" uid="uid://bskh2rbl5p38q" path="res://entities/shared/custom_resources/upgrades/upgrade_requirements.gd" id="7_ua1pg"]
+[ext_resource type="Texture2D" uid="uid://co6v3oiaubtor" path="res://assets/atlas/upgrades/running_shoes.tres" id="7_yon8p"]
+[ext_resource type="Script" uid="uid://dw8uv3t0dtref" path="res://entities/shared/custom_resources/item/upgrade_item.gd" id="8_6aehj"]
+[ext_resource type="Resource" uid="uid://buakt3n3jed0u" path="res://assets/resources/translations/items/running_shoe_name.tres" id="8_p4a3i"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="9_ceknn"]
+[ext_resource type="Script" uid="uid://8ofmhstsv2nx" path="res://entities/shared/custom_resources/upgrades/actions/upgrade_action.gd" id="10_hsk5g"]
+[ext_resource type="Resource" uid="uid://6l66t11a8t3l" path="res://assets/resources/translations/items/running_shoe_long_description.tres" id="10_ua1pg"]
+[ext_resource type="Resource" uid="uid://c0tmxnn2msk8p" path="res://assets/resources/items/upgrades/initial_pot_upgrade.tres" id="12_ua1pg"]
+[ext_resource type="Resource" uid="uid://btxpye087l4et" path="res://assets/resources/upgrade/actions/running_shoe_action.tres" id="15_p4a3i"]
+
+[sub_resource type="Resource" id="Resource_4bog4"]
+script = ExtResource("7_ua1pg")
+upgrade = ExtResource("12_ua1pg")
+amount = 1
+metadata/_custom_type_script = "uid://bskh2rbl5p38q"
+
+[resource]
+script = ExtResource("8_6aehj")
+requirements = Array[ExtResource("7_ua1pg")]([SubResource("Resource_4bog4")])
+price_modifier_per_level = 0.05
+has_max_amount = true
+maximal_buyable_amount = 6
+upgrade_behavior = Array[ExtResource("10_hsk5g")]([ExtResource("15_p4a3i")])
+unique_id = &"running_shoes"
+display_name = ExtResource("8_p4a3i")
+description = ExtResource("7_cqxav")
+long_description = ExtResource("10_ua1pg")
+icon = ExtResource("7_yon8p")
+can_sell = false
+price = 75.0
+show_quality_in_name = false
+metadata/_custom_type_script = "uid://dw8uv3t0dtref"

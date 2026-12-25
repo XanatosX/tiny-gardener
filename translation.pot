@@ -576,6 +576,18 @@ msgstr ""
 msgid "OLD_WATER_CAN_NAME"
 msgstr ""
 
+#: assets/resources/translations/items/running_shoe_description.tres
+msgid "RUNNING_SHOE_DESCRIPTION"
+msgstr ""
+
+#: assets/resources/translations/items/running_shoe_long_description.tres
+msgid "RUNNING_SHOE_LONG_DESCRIPTION"
+msgstr ""
+
+#: assets/resources/translations/items/running_shoe_name.tres
+msgid "RUNNING_SHOE_NAME"
+msgstr ""
+
 #: assets/resources/translations/items/the_enchanted_animal_forest_book_description.tres
 msgid "COLLECTABLE_THE_ENCHANTED_ANIMAL_FOREST_BOOK_DESCRIPTION"
 msgstr ""

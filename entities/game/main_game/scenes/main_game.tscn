@@ -1313,6 +1313,7 @@ size_flags_vertical = 4
 [connection signal="request_close_plant_inspect" from="Systems/InspectSystem" to="Menus/PlantDisplay" method="hide"]
 [connection signal="request_item_inspect" from="Systems/InspectSystem" to="Menus/Ui3dObjectInspectScreen" method="inspect_object"]
 [connection signal="request_plant_inspect" from="Systems/InspectSystem" to="Menus/PlantDisplay" method="_set_display_data"]
+[connection signal="movement_state_changed" from="PixellatedLevelContainer/SubViewport/World/Player" to="PixellatedLevelContainer/SubViewport/World/Player/CameraPivot/CameraStick/Camera3D" method="movement_state_changed"]
 [connection signal="triggered" from="PixellatedLevelContainer/SubViewport/World/HomeInside/ShopTrigger" to="Menus/ShopUi" method="animate_in"]
 [connection signal="trigger" from="PixellatedLevelContainer/SubViewport/World/Situations/GameEndSituation/InventoryUpdatedTrigger" to="PixellatedLevelContainer/SubViewport/World/Situations/GameEndSituation" method="trigger_situation"]
 [connection signal="triggered" from="PixellatedLevelContainer/SubViewport/World/Spawners/Firefly/DayTimeDependentSpawnComponents" to="PixellatedLevelContainer/SubViewport/World/Spawners/Firefly/SpawnComponent" method="spawn_entity"]

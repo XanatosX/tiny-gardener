@@ -5,6 +5,8 @@ signal system_initialized()
 var _systems: Systems
 var _system_is_ready: bool = false
 
+var _marker_name: StringName = &""
+
 func _init() -> void:
 	add_to_group("system")
 	tree_exiting.connect(_unloading)
@@ -46,10 +48,25 @@ func _unloading() -> void:
 	pass
 
 func _node_entered_tree(node: Node) -> void:
-	if node.is_in_group("component"):
-		_new_component(node)
-		if not node.tree_exiting.is_connected(_component_leaving):
-			node.tree_exiting.connect(_component_leaving.bind(node))
+	if not node.is_in_group("component"):
+		return
+	if _is_component_seen(node):
+		return
+	_new_component(node)
+	_mark_component_as_seen(node)
+	if not node.tree_exiting.is_connected(_component_leaving):
+		node.tree_exiting.connect(_component_leaving.bind(node))
+
+func _get_marker() -> StringName:
+	if _marker_name == &"":
+		_marker_name = &"_seen_by_system_%s" % get_script().get_global_name()
+	return _marker_name
+
+func _mark_component_as_seen(node: Node) -> void:
+	node.set_meta(_get_marker(), true)
+
+func _is_component_seen(node: Node) -> bool:
+	return node.has_meta(_get_marker())
 
 func _new_component(_node: Node) -> void:
 	pass

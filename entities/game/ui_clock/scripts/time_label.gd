@@ -8,7 +8,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var total_minutes: int = int(day_night_component.day_percentage * 24 * 60)
 
-	var hours: int = total_minutes / 60
+	var hours: int = int(total_minutes / 60.0)
 	var minutes: int = total_minutes % 60
 
 

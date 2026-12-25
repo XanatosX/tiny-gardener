@@ -39,7 +39,7 @@ func spawn_entity() -> void:
 		for child: Node in get_tree().get_nodes_in_group("anchor"):
 			if child is MovementSpawnAnchorComponent and child.is_target and child.can_take_new_entity():
 				possible_amount += 1
-		amount = mini(possible_amount, spawn_amount) * randf_range(min_percentage_to_use, max_percentage_to_use)
+		amount = int(mini(possible_amount, spawn_amount) * randf_range(min_percentage_to_use, max_percentage_to_use))
 
 	var amount_left: int = amount
 	while amount_left > 0:

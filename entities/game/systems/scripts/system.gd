@@ -71,7 +71,7 @@ func _is_component_seen(node: Node) -> bool:
 func _new_component(_node: Node) -> void:
 	pass
 
-func collect_save(world_data: WorldData) -> void:
+func collect_save(_world_data: WorldData) -> void:
 	pass
 
 func _component_leaving(node: Node) -> void:

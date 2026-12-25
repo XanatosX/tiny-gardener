@@ -1,5 +1,6 @@
 class_name TransitionState extends RefCounted
 
+@warning_ignore("unused_signal")
 signal finished()
 
 var target_enabled: bool

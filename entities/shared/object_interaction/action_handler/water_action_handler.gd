@@ -16,26 +16,26 @@ func is_available() -> bool:
 		return false
 	if water_component.water_level >= water_component.max_water_level:
 		return false
-	var water_can: WaterCan = _get_water_can(systems)
+	var water_can: WaterCan = _get_water_can()
 	return water_can != null and water_can.has_water()
 
 func can_execute(_item: Item) -> bool:
 	if game_data_system == null:
 		return false
 	
-	var water_can: WaterCan = _get_water_can(systems)
+	var water_can: WaterCan = _get_water_can()
 	return water_can != null and water_can.has_water()
 
 func execute(item: Item) -> bool:
 	if not can_execute(item):
 		return false
-	var water_can: WaterCan = _get_water_can(systems)
+	var water_can: WaterCan = _get_water_can()
 
 	var amount: float = water_can.use_water(water_amount)
 	water_component.add_water(amount)
 	return true
 
-func _get_water_can(systems: Systems) -> WaterCan:
+func _get_water_can() -> WaterCan:
 	for item: Item in game_data_system.get_items():
 		if item is WaterCan:
 			return item

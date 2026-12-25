@@ -58,9 +58,9 @@ func _component_leaving(node: Node) -> void:
 	_tracked_components.erase(node)
 
 func _set_initial_time() -> void:
-	_sunrise_tick = configuration.day_length * 0.25
-	_midday_tick = configuration.day_length * 0.5
-	_sunset_tick = configuration.day_length * 0.75
+	_sunrise_tick = int(configuration.day_length * 0.25)
+	_midday_tick = int(configuration.day_length * 0.5)
+	_sunset_tick = int(configuration.day_length * 0.75)
 	_midnight_tick = configuration.day_length
 
 	if _loaded_day_tick != -1:

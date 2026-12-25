@@ -49,7 +49,7 @@ func _destroy_instance(instance: UiItemDisplayTemplate) -> void:
 	instance.disable()
 	instance.timeout.disconnect(_destroy_instance)
 	instance_pool.append(instance)
-	instance.reparent(_park_node)
+	instance.reparent.call_deferred(_park_node)
 	_check_for_queued_items()
 
 func _check_for_queued_items() -> void:
@@ -67,6 +67,6 @@ func _get_display_count() -> int:
 func _get_new_instance() -> UiItemDisplayTemplate:
 	if instance_pool.size() > 0:
 		var instance: UiItemDisplayTemplate = instance_pool.pop_front()
-		instance.reparent(template_root_node)
+		instance.reparent.call_deferred(template_root_node)
 		return instance
 	return template_placeholder.create_instance() as UiItemDisplayTemplate

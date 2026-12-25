@@ -118,7 +118,7 @@ func _entry_selected() -> void:
 	var data: Variant = entry.get_metadata(0)
 	if data is HandbookEntry:
 		for child: Node in target.get_children():
-			target.remove_child(child)
+			target.remove_child.call_deferred(child)
 			
 		var control: HandbookTemplate = data.get_entry_data()
 		if not control == null:

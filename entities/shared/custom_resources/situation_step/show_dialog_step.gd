@@ -18,3 +18,6 @@ func execute(on_finished: Callable,
 func _dialog_finished(player_dialog: Dialog) -> void:
 	if player_dialog == dialog:
 		_dialog_played.emit()
+
+func is_awaitable() -> bool:
+	return true

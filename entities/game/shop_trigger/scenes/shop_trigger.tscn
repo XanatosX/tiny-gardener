@@ -4,14 +4,50 @@
 [ext_resource type="Script" uid="uid://blhollt6byxtt" path="res://entities/shared/special_objects/signal_trigger.gd" id="1_gx36r"]
 [ext_resource type="PackedScene" uid="uid://d0ptludcs66nb" path="res://assets/objects/desk/desk.gltf" id="2_2r7nv"]
 [ext_resource type="PackedScene" uid="uid://cxs85olycbdxf" path="res://assets/objects/notebook/notebook.gltf" id="3_dk4av"]
+[ext_resource type="PackedScene" uid="uid://cc0v2qp0gqmxj" path="res://entities/game/situation_trigger/scenes/area_situation_trigger.tscn" id="10_2ii3l"]
 [ext_resource type="Script" uid="uid://8636433qp20w" path="res://entities/shared/special_objects/device_state.gd" id="10_dk4av"]
 [ext_resource type="Script" uid="uid://d23u0gky6dewp" path="res://entities/shared/object_interaction/action_handler/trigger_action_handler.gd" id="10_o4ae8"]
 [ext_resource type="Resource" uid="uid://f814a548lv6u" path="res://assets/resources/actions/shop_action.tres" id="11_2ii3l"]
 [ext_resource type="Script" uid="uid://dyfcg0hydxsh7" path="res://entities/shared/special_objects/state_watcher/area_state_watcher.gd" id="11_74wtk"]
+[ext_resource type="Script" uid="uid://cbljygcqcts88" path="res://entities/game/situation_trigger/scripts/validation/multi_step_validation.gd" id="11_83ysj"]
+[ext_resource type="Resource" uid="uid://b3npt8f3gg8a" path="res://assets/resources/situations/prevent_soft_lock_situation.tres" id="11_uwr5u"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://cab8rrxn5idq2" path="res://assets/objects/notebook/open_close_tree.tres" id="12_3ch61"]
+[ext_resource type="Script" uid="uid://1kthfg4vkhb8" path="res://entities/game/situation_trigger/scripts/situation_validation.gd" id="12_uwr5u"]
+[ext_resource type="Script" uid="uid://dbnew7vesqgd1" path="res://entities/game/situation_trigger/scripts/validation/situation_money_validation.gd" id="13_uymca"]
+[ext_resource type="Script" uid="uid://bsevesu0cw5ru" path="res://entities/shared/custom_resources/plant/plant_resource.gd" id="14_83ysj"]
+[ext_resource type="Script" uid="uid://bl31vn3qvjui4" path="res://entities/game/situation_trigger/scripts/validation/situation_item_type_validation.gd" id="15_uwr5u"]
+[ext_resource type="Script" uid="uid://kqg1s7cii32o" path="res://entities/shared/custom_resources/plant/plant_drop.gd" id="17_uymca"]
+[ext_resource type="Script" uid="uid://cmi1aebkh1sh8" path="res://entities/game/situation_trigger/scripts/validation/situation_pots_contain_plants_validation.gd" id="18_6qq72"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8rpam"]
 size = Vector3(1.25, 1.0820313, 1)
+
+[sub_resource type="Resource" id="Resource_0i8id"]
+script = ExtResource("13_uymca")
+money_target = 2.5
+metadata/_custom_type_script = "uid://dbnew7vesqgd1"
+
+[sub_resource type="Resource" id="Resource_f0tcc"]
+script = ExtResource("15_uwr5u")
+item_type = ExtResource("14_83ysj")
+has_item = false
+metadata/_custom_type_script = "uid://bl31vn3qvjui4"
+
+[sub_resource type="Resource" id="Resource_38rir"]
+script = ExtResource("15_uwr5u")
+item_type = ExtResource("17_uymca")
+has_item = false
+metadata/_custom_type_script = "uid://bl31vn3qvjui4"
+
+[sub_resource type="Resource" id="Resource_58kie"]
+script = ExtResource("18_6qq72")
+check_for_plant_existing = false
+metadata/_custom_type_script = "uid://cmi1aebkh1sh8"
+
+[sub_resource type="Resource" id="Resource_k11o2"]
+script = ExtResource("11_83ysj")
+validators = Array[ExtResource("12_uwr5u")]([SubResource("Resource_0i8id"), SubResource("Resource_f0tcc"), SubResource("Resource_38rir"), SubResource("Resource_58kie")])
+metadata/_custom_type_script = "uid://cbljygcqcts88"
 
 [node name="ShopTrigger" type="Node3D" unique_id=1987431433]
 script = ExtResource("1_gx36r")
@@ -59,6 +95,13 @@ root_node = NodePath("../../Visuals/Notebook")
 tree_root = ExtResource("12_3ch61")
 advance_expression_base_node = NodePath("../DeviceState")
 anim_player = NodePath("../../Visuals/Notebook/AnimationPlayer")
+
+[node name="Situations" type="Node3D" parent="." unique_id=859849832]
+
+[node name="AreaEnterSituationTrigger" parent="Situations" unique_id=2123274811 instance=ExtResource("10_2ii3l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3692507, 0, 0.07421559)
+situation = ExtResource("11_uwr5u")
+validation = SubResource("Resource_k11o2")
 
 [connection signal="body_entered" from="Area3D" to="Animation/AreaStateWatcher" method="body_entered"]
 [connection signal="body_exited" from="Area3D" to="Animation/AreaStateWatcher" method="body_left"]

@@ -420,6 +420,14 @@ msgstr "Why not make the money yourself? You do have a large backyard and you ar
 msgid "PLAYER_MISSING_WATER_CAN_1"
 msgstr "Alright, I bought a plant pot, now I should find my old water can. It might be on the well outside"
 
+#: assets/resources/translations/dialogs/prevent_soft_lock_situation/prevent_soft_lock_situation_1.tres
+msgid "DIALOG_PREVENT_SOFT_LOCK_SITUATION_1"
+msgstr "Hmm, seems like I mismanaged my income and I cannot afford anything anymore. Maybe I lost some coins in my pockets."
+
+#: assets/resources/translations/dialogs/prevent_soft_lock_situation/prevent_soft_lock_situation_2.tres
+msgid "DIALOG_PREVENT_SOFT_LOCK_SITUATION_2"
+msgstr "[wave amp=50.0 freq=5.0 connected=1]AWESOME[/wave], there are some, lucky me I don't check my pants regularly!"
+
 #: assets/resources/translations/dialogs/should_buy_pot/should_buy_pot_message_1.tres
 msgid "PLAYER_SHOULD_BUY_POT_FIRST"
 msgstr "[i]I should buy a pot first. I might find one on the internet by using my Notebook. Without a pot planting will be difficult[/i]"

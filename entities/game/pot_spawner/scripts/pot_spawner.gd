@@ -82,3 +82,13 @@ func upgrades_changed(upgrades: Dictionary[UpgradeItem, int]) -> void:
 				if unlock_counter > _current_pot_index:
 					unlock_pot()
 		
+func get_pot_components() -> Array[PotComponent]:
+	var return_data: Array[PotComponent] = []
+	for pot: PotVisuals in _pot_collection.values():
+		if not pot.is_active():
+			continue
+		var component: PotComponent = pot.get_pot_data()
+		if component == null:
+			continue
+		return_data.append(component)
+	return return_data

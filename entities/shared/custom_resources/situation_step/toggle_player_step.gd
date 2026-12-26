@@ -12,3 +12,6 @@ func execute(on_finished: Callable,
 		return
 	player.toggle_movement(not disable_player)
 	on_finished.call()
+
+func is_awaitable() -> bool:
+	return false

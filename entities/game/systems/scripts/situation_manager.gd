@@ -31,6 +31,9 @@ func _ready() -> void:
 		return
 	var save: WorldData = SaveGameService.get_save()
 	for situation: StringName in save.seen_situations:
+		if not _available_situations.has(situation):
+			LogService.warning(self, "Tried to load non existing situation \"%s\"" % situation)
+			continue
 		var loaded_situation: Situation = _available_situations[situation]
 		if loaded_situation == null:
 			push_warning("Tried to append non existing situation with id %s" % situation)
@@ -81,8 +84,13 @@ func play_situation(situation: Situation, situation_objects: Array[SituationObje
 		_game_sequences.add_known_situations(situation)
 	for step: SituationStep in situation.situation_steps:
 		## This is ignored as some situations will await something inside. Without the await this would not work
-		@warning_ignore("redundant_await")
-		await step.execute(_situation_finished, _systems, _main_game, situation_objects)
+		if step.is_awaitable():
+			@warning_ignore("redundant_await")
+			await step.execute(_situation_finished, _systems, _main_game, situation_objects)
+			continue
+		step.execute(_situation_finished, _systems, _main_game, situation_objects)
+		## Await a frame to let previous step reset
+		await get_tree().physics_frame
 	
 
 func _situation_finished() -> void:

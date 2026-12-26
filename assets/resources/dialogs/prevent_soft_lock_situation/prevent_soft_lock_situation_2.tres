@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Dialog" format=3 uid="uid://donfiua3utiox"]
+
+[ext_resource type="Script" uid="uid://n5nufi2bfu5d" path="res://entities/shared/custom_resources/dialog/dialog.gd" id="1_vaw43"]
+[ext_resource type="Script" uid="uid://clje66ucp3w4q" path="res://entities/shared/custom_resources/situations/spoken_message.gd" id="2_ukie7"]
+[ext_resource type="Resource" uid="uid://fdhlfp1scnuj" path="res://assets/resources/dialogs/prevent_soft_lock_situation/lines/prevent_soft_lock_inner_dialog_2.tres" id="3_vaw43"]
+
+[resource]
+script = ExtResource("1_vaw43")
+spoken_messages = Array[ExtResource("2_ukie7")]([ExtResource("3_vaw43")])
+metadata/_custom_type_script = "uid://n5nufi2bfu5d"

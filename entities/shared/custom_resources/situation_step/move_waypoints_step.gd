@@ -20,3 +20,5 @@ func execute(_on_finished: Callable,
 		player.move_to_node(waypoint)
 		await player.target_reached
 		
+func is_awaitable() -> bool:
+	return true

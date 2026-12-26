@@ -388,6 +388,14 @@ msgstr ""
 msgid "PLAYER_MISSING_WATER_CAN_1"
 msgstr ""
 
+#: assets/resources/translations/dialogs/prevent_soft_lock_situation/prevent_soft_lock_situation_1.tres
+msgid "DIALOG_PREVENT_SOFT_LOCK_SITUATION_1"
+msgstr ""
+
+#: assets/resources/translations/dialogs/prevent_soft_lock_situation/prevent_soft_lock_situation_2.tres
+msgid "DIALOG_PREVENT_SOFT_LOCK_SITUATION_2"
+msgstr ""
+
 #: assets/resources/translations/dialogs/should_buy_pot/should_buy_pot_message_1.tres
 msgid "PLAYER_SHOULD_BUY_POT_FIRST"
 msgstr ""

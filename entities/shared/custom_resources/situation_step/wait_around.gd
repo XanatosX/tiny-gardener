@@ -7,3 +7,6 @@ func execute(_on_finished: Callable,
 			 main_game: Node3D,
 			 _situation_objects: Array[SituationObject]) -> void:
 	await main_game.get_tree().create_timer(wait_time_seconds).timeout
+
+func is_awaitable() -> bool:
+	return true

@@ -82,6 +82,16 @@ func wait_for_system_ready_up(system_name: String) -> void:
 func get_system(system_name: String) -> System:
 	return _systems.get(system_name)
 
+func get_system_by_type(type: Script) -> System:
+	if type == null:
+		return null
+	if _systems.has(type.get_global_name()):
+		return _systems[type.get_global_name()]
+	for system: System in _systems.values():
+		if system.get_script() == type:
+			return system
+	return null
+
 func get_system_names() -> Array[String]:
 	return _systems.keys()
 

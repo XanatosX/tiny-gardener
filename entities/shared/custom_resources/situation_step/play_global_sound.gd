@@ -8,3 +8,6 @@ func execute(_on_finished: Callable,
 			_main_game: Node3D,
 			_situation_objects: Array[SituationObject]) -> void:
 	AudioService.play_global_audio_effect(sound_effect)
+
+func is_awaitable() -> bool:
+	return false

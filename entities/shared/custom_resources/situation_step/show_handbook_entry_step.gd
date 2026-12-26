@@ -12,3 +12,6 @@ func execute(on_finished: Callable,
 	handbook_service.open_handbook()
 	handbook_service.open_handbook_entry(entry_identifier)
 	on_finished.call()
+
+func is_awaitable() -> bool:
+	return false

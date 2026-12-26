@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="Situation" format=3 uid="uid://b3npt8f3gg8a"]
+
+[ext_resource type="Script" uid="uid://cf0kw8sdb3t6h" path="res://entities/shared/custom_resources/situations/situation.gd" id="1_7kfpg"]
+[ext_resource type="Resource" uid="uid://ij14rx80sfbc" path="res://assets/resources/situations/intro_situation.tres" id="2_n6rm4"]
+[ext_resource type="Resource" uid="uid://4rb5u6rjk7ld" path="res://assets/resources/situations/add_water_can_situation.tres" id="3_maxip"]
+[ext_resource type="Script" uid="uid://b2r5o8g18wx6g" path="res://entities/shared/custom_resources/situation_step/situation_step.gd" id="4_38rir"]
+[ext_resource type="Resource" uid="uid://becs66w0dl0s5" path="res://assets/resources/dialogs/prevent_soft_lock_situation/prevent_soft_lock_situation_1.tres" id="5_7kfpg"]
+[ext_resource type="Script" uid="uid://wljs35rlfnc8" path="res://entities/shared/custom_resources/situation_step/show_dialog_step.gd" id="6_1wqx5"]
+[ext_resource type="Script" uid="uid://dpyvv5m8bos23" path="res://entities/shared/custom_resources/item/item.gd" id="7_r4rsr"]
+[ext_resource type="Script" uid="uid://bjdrfykb1y1df" path="res://entities/shared/custom_resources/situation_step/add_item_step.gd" id="8_exnbr"]
+[ext_resource type="Resource" uid="uid://donfiua3utiox" path="res://assets/resources/dialogs/prevent_soft_lock_situation/prevent_soft_lock_situation_2.tres" id="9_n6rm4"]
+[ext_resource type="Script" uid="uid://bhjycglythlp8" path="res://entities/shared/custom_resources/situation_step/toggle_player_step.gd" id="10_maxip"]
+
+[sub_resource type="Resource" id="Resource_jfwvc"]
+script = ExtResource("6_1wqx5")
+dialog = ExtResource("5_7kfpg")
+metadata/_custom_type_script = "uid://wljs35rlfnc8"
+
+[sub_resource type="Resource" id="Resource_16am2"]
+script = ExtResource("8_exnbr")
+delta_money_add = true
+money_to_add = 2.5
+metadata/_custom_type_script = "uid://bjdrfykb1y1df"
+
+[sub_resource type="Resource" id="Resource_1br34"]
+script = ExtResource("6_1wqx5")
+dialog = ExtResource("9_n6rm4")
+metadata/_custom_type_script = "uid://wljs35rlfnc8"
+
+[sub_resource type="Resource" id="Resource_uwr5u"]
+script = ExtResource("10_maxip")
+metadata/_custom_type_script = "uid://bhjycglythlp8"
+
+[resource]
+script = ExtResource("1_7kfpg")
+situation_id = &"prevent_soft_lock_situation"
+can_be_completed = false
+requirements = Array[ExtResource("1_7kfpg")]([ExtResource("2_n6rm4"), ExtResource("3_maxip")])
+situation_steps = Array[ExtResource("4_38rir")]([SubResource("Resource_jfwvc"), SubResource("Resource_16am2"), SubResource("Resource_1br34"), SubResource("Resource_uwr5u")])
+metadata/_custom_type_script = "uid://cf0kw8sdb3t6h"

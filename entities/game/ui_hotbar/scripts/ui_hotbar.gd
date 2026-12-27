@@ -173,34 +173,57 @@ func _sort_ui_action_templates(a: UIActionTemplate, b: UIActionTemplate) -> bool
 func _process(_delta: float) -> void:
 	if _actions.size() == 0 or not _can_interact:
 		return
-	var _index_changed: bool = false
+	var index_changed: bool = false
 	_action_index = clampi(_action_index, 0, _actions.size() - 1)
 	var current_action: UIActionTemplate = _actions[_action_index]
+
+
+
 	if Input.is_action_just_pressed("interact"):
 		_enter_sub_action_or_trigger(current_action)
 	
+	for slot: int in 10:
+		if Input.is_action_just_pressed("select_hotbar_slot_%d" % (slot + 1)):
+			index_changed = _select_slot(slot)
+			break
+
 	if Input.is_action_just_pressed("next_action_slot"):
 		if current_action.is_available and current_action.is_in_sub_action_mode():
 			current_action.next_sub_action()
 			if current_action.is_in_sub_action_mode():
 				return
-		current_action.change_active(false)
 		_action_index = get_next_action_index()
-		_index_changed = true
+		index_changed = true
 	if Input.is_action_just_pressed("previous_action_slot"):
 		if current_action.is_available and current_action.is_in_sub_action_mode():
 			current_action.previous_sub_action()
 			if current_action.is_in_sub_action_mode():
 				return
-		current_action.change_active(false)
 		_action_index = get_previous_action_index()
-		_index_changed = true
+		index_changed = true
 
-	if not _index_changed:
+	if not index_changed:
 		return
+	current_action.change_active(false)
+	if current_action.has_sub_action_support():
+		current_action.disable_sub_action_mode()
 	_action_index = wrapi(_action_index, 0, _actions.size())
 
 	_actions[_action_index].change_active(true)
+
+func _select_slot(index: int) -> bool:
+	var available: int = -1
+	if index >= _actions.size():
+		return false
+	for i: int in _actions.size():
+		var action: UIActionTemplate = _actions[i]
+		if not action.is_available:
+			continue
+		available += 1
+		if available == index and i != _action_index:
+			_action_index = i
+			return true
+	return false
 
 func toggle_can_interact(new_state: bool) -> void:
 	_can_interact = new_state

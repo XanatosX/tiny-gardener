@@ -54,6 +54,7 @@ func available_actions_changed(actions: Array[Action]) -> void:
 		action_template.visible = active
 
 	visible = any_active
+	_action_index = wrapi(_action_index, 0, _actions.size())
 	for action: UIActionTemplate in _actions:
 		_actions[_action_index].change_active(false)
 	_action_index = _get_first_available_action()
@@ -102,15 +103,16 @@ func actions_changed(actions: Array[Action]) -> void:
 		return
 	var missing_actions: Array[Action] = []
 	for action: Action in actions:
-		var result: int = _actions.find_custom(func(c_action: UIActionTemplate) -> bool: return c_action.is_action(action))
-		if result == -1:
+		if not _check_if_template_action_exists(action):
 			missing_actions.append(action)
 
 	_add_missing_ui_buttons(missing_actions)
 	_update_ui_buttons(actions)
-	if missing_actions.size() > 0:
-		_order_ui_buttons()
+	_order_ui_buttons()
 	available_actions_changed(actions)
+
+func _check_if_template_action_exists(action: Action) -> bool:
+	return _actions.any(func(c_action: UIActionTemplate) -> bool: return c_action.is_action(action))
 
 func _add_missing_ui_buttons(missing: Array[Action]) -> void:
 	for action: Action in missing:
@@ -138,22 +140,35 @@ func _find_matching_action(action: Action) -> UIActionTemplate:
 	for template: UIActionTemplate in _actions:
 		if not template.is_valid():
 			template.queue_free()
+			_dirty = true
 			continue
 		if template.is_action(action):
 			return template
 	return null
 
 func _order_ui_buttons() -> void:
+	_cleanup_actions()
+	var action_nodes: Array[UIActionTemplate]
 	for child: Node in actions_node.get_children():
-		if child is UIActionTemplate:
-			var action: Action = child.get_action()
-			if action == null:
-				child.queue_free()
-				continue
-			var index: int = action.order_number
-			## @TODO fix issue with move child, sometimes the index is larger than
-			## The number of available positions, this need to be fixed!
-			actions_node.move_child(child, index)
+		if child == null or child.is_queued_for_deletion():
+			continue
+		if child is UIActionTemplate and child.get_action() != null:
+			action_nodes.append(child)
+
+	action_nodes.sort_custom(_sort_ui_action_templates)
+	_actions.sort_custom(_sort_ui_action_templates)
+	var index: int = 0
+	for action: UIActionTemplate in action_nodes:
+		actions_node.move_child(action, index)
+		index += 1
+
+func _sort_ui_action_templates(a: UIActionTemplate, b: UIActionTemplate) -> bool:
+	var a_order: int = a.get_action().order_number
+	var b_order: int = b.get_action().order_number
+	if a_order == b_order:
+		## Fallback to ensure consistent order
+		return a.get_action().action_name.key < b.get_action().action_name.key
+	return a.get_action().order_number < b.get_action().order_number
 
 func _process(_delta: float) -> void:
 	if _actions.size() == 0 or not _can_interact:
@@ -183,10 +198,7 @@ func _process(_delta: float) -> void:
 
 	if not _index_changed:
 		return
-	if _action_index >= _actions.size():
-		_action_index = 0
-	if _action_index < 0:
-		_action_index = _actions.size() - 1
+	_action_index = wrapi(_action_index, 0, _actions.size())
 
 	_actions[_action_index].change_active(true)
 
@@ -204,6 +216,7 @@ func _get_first_available_action() -> int:
 	for action: UIActionTemplate in _actions:
 		if action == null:
 			_dirty = true
+			continue
 		if action.is_available:
 			return index
 		index += 1

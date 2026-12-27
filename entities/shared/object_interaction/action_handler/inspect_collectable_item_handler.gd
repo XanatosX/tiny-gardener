@@ -5,7 +5,7 @@ class_name InspectCollectibleItemHandler extends ActionHandler
 var inspect_system: InspectSystem:
 	get():
 		if _inspect_system == null:
-			_inspect_system = systems.get_system("InspectSystem")
+			_inspect_system = systems.get_system_by_type(InspectSystem)
 		return _inspect_system
 
 var _inspect_system: InspectSystem

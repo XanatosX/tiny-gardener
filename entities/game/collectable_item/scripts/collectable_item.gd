@@ -19,8 +19,8 @@ func _ready() -> void:
 		push_error("Missing system")
 		return
 
-	await systems.wait_for_system_register("GameDataSystem")
-	_game_data_system = systems.get_system("GameDataSystem")
+	await systems.wait_for_system_register_by_type(GameDataSystem)
+	_game_data_system = systems.get_system_by_type(GameDataSystem)
 
 	if collectable_item_component != null:
 		collectable_item_component.item_to_collect = item_data

@@ -29,7 +29,7 @@ func _ready() -> void:
 	super()
 	if not _systems.is_node_ready():
 		await _systems.ready
-	await get_systems().wait_for_system_ready_up("SaveGameSystem")
+	await get_systems().wait_for_system_ready_up_by_type(SaveGameSystem)
 	signal_initialize_finish()
 
 func _process(delta: float) -> void:

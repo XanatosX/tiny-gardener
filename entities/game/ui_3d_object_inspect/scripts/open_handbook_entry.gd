@@ -9,7 +9,7 @@ var _game_systems: Systems:
 var _handbook_system: HandbookSystem:
 	get():
 		if _handbook_system == null:
-			_handbook_system = _game_systems.get_system("HandbookSystem")
+			_handbook_system = _game_systems.get_system_by_type(HandbookSystem)
 		return _handbook_system
 
 var _current_key: String = ""

@@ -7,14 +7,14 @@ signal collected()
 var game_data_system: GameDataSystem:
 	get():
 		if _game_data_system == null:
-			_game_data_system = systems.get_system("GameDataSystem")
+			_game_data_system = systems.get_system_by_type(GameDataSystem)
 		return _game_data_system
 var _game_data_system: GameDataSystem = null
 
 var handbook_system: HandbookSystem:
 	get():
 		if _handbook_system == null:
-			_handbook_system = systems.get_system("HandbookSystem")
+			_handbook_system = systems.get_system_by_type(HandbookSystem)
 		return _handbook_system
 var _handbook_system: HandbookSystem = null
 

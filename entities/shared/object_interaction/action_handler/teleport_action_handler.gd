@@ -5,7 +5,7 @@ class_name TeleportActionHandler extends ActionHandler
 var _teleport_system: TeleportSystem:
 	get():
 		if _teleport_system == null:
-			_teleport_system = systems.get_system("TeleportSystem")
+			_teleport_system = systems.get_system_by_type(TeleportSystem)
 		return _teleport_system
 
 func _ready() -> void:

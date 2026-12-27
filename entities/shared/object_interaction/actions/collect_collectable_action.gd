@@ -1,7 +1,7 @@
 class_name CollectCollectableAction extends Action
 
 func controlled_node_has_valid_state(controlled_node: Node3D, systems: Systems) -> bool:
-	var inventory_system: GameDataSystem = systems.get_system("GameDataSystem")
+	var inventory_system: GameDataSystem = systems.get_system_by_type(GameDataSystem)
 	if inventory_system == null:
 		return false
 	if not controlled_node is CollectableItemTool:
@@ -27,11 +27,11 @@ func execute(controlled_node: Node3D, _item: Item, systems: Systems) -> bool:
 	if relevant_item == null:
 		return false
 
-	var inventory_system: GameDataSystem = systems.get_system("GameDataSystem")
+	var inventory_system: GameDataSystem = systems.get_system_by_type(GameDataSystem)
 	if inventory_system == null:
 		return false
 
-	var handbook_system: HandbookSystem = systems.get_system("HandbookSystem")
+	var handbook_system: HandbookSystem = systems.get_system_by_type(HandbookSystem)
 	if handbook_system == null:
 		return false
 

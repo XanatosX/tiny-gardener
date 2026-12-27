@@ -7,7 +7,7 @@ class_name UnlockBridge extends Node
 var _game_data_system: GameDataSystem:
 	get():
 		if _game_data_system == null:
-			_game_data_system = _systems.get_system("GameDataSystem")
+			_game_data_system = _systems.get_system_by_type(GameDataSystem)
 		return _game_data_system
 
 func _ready() -> void:

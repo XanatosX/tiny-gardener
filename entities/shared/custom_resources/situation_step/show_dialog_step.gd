@@ -8,7 +8,7 @@ func execute(on_finished: Callable,
 			systems: Systems,
 			_main_game: Node3D,
 			_situation_objects: Array[SituationObject]) -> void:
-	var dialog_system: DialogSystem = systems.get_system("DialogSystem")
+	var dialog_system: DialogSystem = systems.get_system_by_type(DialogSystem)
 	dialog_system.dialog_done.connect(_dialog_finished)
 	dialog_system.show_dialog(dialog)
 	await _dialog_played

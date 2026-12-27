@@ -5,7 +5,7 @@ class_name SituationMoneyValidation extends SituationValidation
 
 
 func is_valid(systems: Systems) -> bool:
-	var game_data_system: GameDataSystem = systems.get_system("GameDataSystem")
+	var game_data_system: GameDataSystem = systems.get_system_by_type(GameDataSystem)
 	if game_data_system == null:
 		return false
 	var money: float = game_data_system.get_money()

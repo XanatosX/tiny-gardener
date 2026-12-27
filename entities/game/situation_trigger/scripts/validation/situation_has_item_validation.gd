@@ -7,7 +7,7 @@ class_name SituationHasItemValidation extends SituationValidation
 @export var invert: bool = false
 
 func is_valid(systems: Systems) -> bool:
-	var game_data_system: GameDataSystem = systems.get_system("GameDataSystem")
+	var game_data_system: GameDataSystem = systems.get_system_by_type(GameDataSystem)
 	var result: bool = game_data_system.get_item_count(item) >= min_amount
 	if invert:
 		return not result

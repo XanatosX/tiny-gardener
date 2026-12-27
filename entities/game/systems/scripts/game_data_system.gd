@@ -138,12 +138,6 @@ func sell_item(item_to_sell: Item, amount: int) -> float:
 func get_money() -> float:
 	return game_data.get_money()
 
-func get_water() -> float:
-	return game_data.get_water()
-
-func add_water(amount: float) -> void:
-	game_data.fill_water(amount, max_storable_water)
-
 func change_money(change_amount: float) -> bool:
 	if change_amount == 0:
 		return true

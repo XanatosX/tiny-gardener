@@ -17,7 +17,7 @@ var _price_modifier: float = 0
 var _game_data_system: GameDataSystem:
 	get():
 		if _game_data_system == null and not _systems == null:
-			_game_data_system = _systems.get_system("GameDataSystem")
+			_game_data_system = _systems.get_system_by_type(GameDataSystem)
 		return _game_data_system
 
 func _init() -> void:

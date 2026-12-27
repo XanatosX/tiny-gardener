@@ -65,7 +65,7 @@ func inject_into_system(system: System) -> void:
 	system.injection_completed()
 
 func wait_for_system_register_by_type(type: Script) -> void:
-	await await_system_register(type.get_script().get_global_name())
+	await await_system_register(type.get_global_name())
 
 func wait_for_system_register(system_name: String) -> void:
 	await await_system_register(system_name)

@@ -12,6 +12,7 @@ metadata/_custom_type_script = "uid://bxx1evkpbdyou"
 
 [resource]
 script = ExtResource("5_kewk8")
+order_number = 1100
 action_name = ExtResource("3_obkk6")
 action_description = ExtResource("1_i7hlp")
 icon = ExtResource("4_wwhcn")

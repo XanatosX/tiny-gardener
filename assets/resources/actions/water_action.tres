@@ -7,7 +7,7 @@
 
 [resource]
 script = ExtResource("4_0hdlr")
-order_number = 100
+order_number = 1200
 action_name = ExtResource("2_kfcbk")
 action_description = ExtResource("1_hxbww")
 icon = ExtResource("3_dde21")

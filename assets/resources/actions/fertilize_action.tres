@@ -12,7 +12,7 @@ metadata/_custom_type_script = "uid://buib21gtueln4"
 
 [resource]
 script = ExtResource("5_lobl4")
-order_number = 200
+order_number = 1300
 action_name = ExtResource("3_yohom")
 action_description = ExtResource("1_tgwnk")
 icon = ExtResource("4_xf08u")

@@ -64,20 +64,34 @@ func inject_into_system(system: System) -> void:
 	
 	system.injection_completed()
 
+func wait_for_system_register_by_type(type: Script) -> void:
+	await await_system_register(type.get_script().get_global_name())
+
 func wait_for_system_register(system_name: String) -> void:
+	await await_system_register(system_name)
+
+func await_system_register(system_name: String) -> void:
 	while not _systems.has(system_name):
 		var registered_name: Array = await system_registered
-
 		if registered_name[0] == system_name:
 			return
+
+func wait_for_system_ready_up_by_type(type: Script) -> void:
+	await wait_for_system_register_by_type(type)
+	var system: System = get_system_by_type(type)
+	await await_system_ready_up(system)
 
 func wait_for_system_ready_up(system_name: String) -> void:
 	if not _systems.has(system_name):
 		await wait_for_system_register(system_name)
 	var system: System = get_system(system_name)
+	await await_system_ready_up(system)
+	
+func await_system_ready_up(system: System) -> void:
+	if system == null:
+		return
 	if not system.system_ready():
 		await system.system_initialized
-	return
 
 func get_system(system_name: String) -> System:
 	return _systems.get(system_name)

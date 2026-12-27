@@ -21,5 +21,5 @@ description = ExtResource("4_vh0nl")
 icon = ExtResource("9_l0y7m")
 quality = 1
 can_sell = false
-price = 5.0
+price = 2.5
 metadata/_custom_type_script = "uid://bkgirfsc6ehsl"

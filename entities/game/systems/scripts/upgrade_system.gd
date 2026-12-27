@@ -7,8 +7,8 @@ var _inject_game_data_system: GameDataSystem
 
 func _ready() -> void:
 	super()
-	await get_systems().wait_for_system_ready_up("GameDataSystem")
-	await get_systems().wait_for_system_ready_up("SaveGameSystem")
+	await get_systems().wait_for_system_ready_up_by_type(GameDataSystem)
+	await get_systems().wait_for_system_ready_up_by_type(SaveGameSystem)
 	upgrades_changed.connect(_calculate_valid_shop_items)
 
 	_calculate_valid_shop_items({})

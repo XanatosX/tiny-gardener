@@ -7,8 +7,8 @@ var _last_set: UiPlantStats
 
 func _ready() -> void:
 	assert(pot_component != null, "Missing pot component")
-	await systems.wait_for_system_register("InspectSystem")
-	_inspect_system = systems.get_system("InspectSystem")
+	await systems.wait_for_system_register_by_type(InspectSystem)
+	_inspect_system = systems.get_system_by_type(InspectSystem)
 	assert(_inspect_system != null, "Missing inspect system")
 
 func is_available() -> bool:

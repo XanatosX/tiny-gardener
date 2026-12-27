@@ -14,12 +14,12 @@ var _my_id: int = 0
 var valid_items: Array[int]
 
 func _ready() -> void:
-	await _game_systems.wait_for_system_ready_up("UpgradeSystem")
-	var upgrade_system: UpgradeSystem = _game_systems.get_system("UpgradeSystem")
+	await _game_systems.wait_for_system_ready_up_by_type(UpgradeSystem)
+	var upgrade_system: UpgradeSystem = _game_systems.get_system_by_type(UpgradeSystem)
 	upgrade_system.shop_items_changed.connect(shop_items_changed)
 
-	await _game_systems.wait_for_system_ready_up("PotManagerSystem")
-	await _game_systems.wait_for_system_ready_up("GameDataSystem")
+	await _game_systems.wait_for_system_ready_up_by_type(PotManagerSystem)
+	await _game_systems.wait_for_system_ready_up_by_type(GameDataSystem)
 
 
 	_send_upgrade_list()
@@ -27,7 +27,7 @@ func _ready() -> void:
 	_my_id = index
 	active.connect(_active_changed)
 	assert(item_container != null, "Item container cannot be null")
-	var game_data_system: GameDataSystem = _game_systems.get_system("GameDataSystem")
+	var game_data_system: GameDataSystem = _game_systems.get_system_by_type(GameDataSystem)
 	item_container.initialize(game_data_system)
 	
 

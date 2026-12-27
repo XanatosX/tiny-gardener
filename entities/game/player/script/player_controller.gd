@@ -27,8 +27,8 @@ func _ready() -> void:
 	_pivot = $"%CameraPivot"
 	if _pivot == null:
 		_pivot = self
-	await _systems.wait_for_system_register("UpgradeSystem")
-	var upgrade_system: UpgradeSystem = _systems.get_system("UpgradeSystem")
+	await _systems.wait_for_system_register_by_type(UpgradeSystem)
+	var upgrade_system: UpgradeSystem = _systems.get_system_by_type(UpgradeSystem)
 	assert(upgrade_system != null, "Missing upgrade system")
 
 	player_stats_component.initialize(upgrade_system)

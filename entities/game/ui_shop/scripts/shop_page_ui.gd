@@ -12,7 +12,7 @@ var _items: Dictionary[Item, int] = {}
 var _game_data_system: GameDataSystem:
 	get():
 		if _game_data_system == null:
-			_game_data_system = _game_systems.get_system("GameDataSystem")
+			_game_data_system = _game_systems.get_system_by_type(GameDataSystem)
 		return _game_data_system
 
 func _ready() -> void:

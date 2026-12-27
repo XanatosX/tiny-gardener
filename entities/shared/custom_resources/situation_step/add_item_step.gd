@@ -10,7 +10,7 @@ func execute(_on_finished: Callable,
 			systems: Systems,
 			_main_game: Node3D,
 			_situation_objects: Array[SituationObject]) -> void:
-	var game_data_system: GameDataSystem = systems.get_system("GameDataSystem")
+	var game_data_system: GameDataSystem = systems.get_system_by_type(GameDataSystem)
 	assert(game_data_system != null, "Missing game data system")
 	var money: float = money_to_add
 	if delta_money_add:

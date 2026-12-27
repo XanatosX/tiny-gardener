@@ -17,7 +17,7 @@ var _systems: Systems:
 var _situation_manager: SituationManager:
 	get():
 		if _situation_manager == null:
-			_situation_manager = _systems.get_system("SituationManager")
+			_situation_manager = _systems.get_system_by_type(SituationManager)
 		return _situation_manager
 
 func _ready() -> void:

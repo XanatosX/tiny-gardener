@@ -5,7 +5,7 @@ class_name HarvestPlantActionHandler extends ActionHandler
 var game_data_system: GameDataSystem:
 	get():
 		if _game_data_system == null:
-			_game_data_system = systems.get_system("GameDataSystem")
+			_game_data_system = systems.get_system_by_type(GameDataSystem)
 		return _game_data_system
 var _game_data_system: GameDataSystem = null
 
@@ -30,7 +30,7 @@ func execute(_item: Item) -> bool:
 	var harvest: Dictionary[Item, int] = plant_component.plant.get_yield()
 	game_data_system.add_multiple_items(harvest)
 	plant_component.plant = null
-	var inspect_system: InspectSystem = systems.get_system("InspectSystem")
+	var inspect_system: InspectSystem = systems.get_system_by_type(InspectSystem)
 	if inspect_system != null:
 		inspect_system.close_plant_inspect()
 	return true

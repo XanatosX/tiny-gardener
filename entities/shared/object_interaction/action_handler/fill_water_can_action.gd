@@ -5,7 +5,7 @@ class_name FillWaterCanActionHandler extends ActionHandler
 var game_data_system: GameDataSystem:
 	get():
 		if _game_data_system == null:
-			_game_data_system = systems.get_system("GameDataSystem")
+			_game_data_system = systems.get_system_by_type(GameDataSystem)
 		return _game_data_system
 var _game_data_system: GameDataSystem = null
 

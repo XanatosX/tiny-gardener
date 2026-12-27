@@ -10,7 +10,7 @@ signal sub_mode_inactive()
 var _game_state_system: GameDataSystem:
 	get():
 		if _game_state_system == null:
-			_game_state_system = _systems.get_system("GameDataSystem")
+			_game_state_system = _systems.get_system_by_type(GameDataSystem)
 		return _game_state_system
 
 func _ready() -> void:

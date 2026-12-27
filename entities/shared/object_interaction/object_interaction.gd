@@ -19,7 +19,7 @@ signal update_available_actions()
 var _interaction_system: InteractionSystem:
 	get():
 		if _interaction_system == null:
-			_interaction_system = systems.get_system("InteractionSystem")
+			_interaction_system = systems.get_system_by_type(InteractionSystem)
 		return _interaction_system
 
 var _actions: Array[AvailableAction] = []

@@ -17,13 +17,13 @@ var _auto_save_timer: Timer = null
 var _game_data_system: GameDataSystem:
 	get():
 		if _game_data_system == null:
-			_game_data_system = _systems.get_system("GameDataSystem")
+			_game_data_system = _systems.get_system_by_type(GameDataSystem)
 		return _game_data_system
 
 var _pot_management_system: PotManagerSystem:
 	get():
 		if _pot_management_system == null:
-			_pot_management_system = _systems.get_system("PotManagerSystem")
+			_pot_management_system = _systems.get_system_by_type(PotManagerSystem)
 		return _pot_management_system
 
 func _ready() -> void:
@@ -34,6 +34,7 @@ func _ready() -> void:
 
 	for required_system: String in DEPENDENCIES:
 		print_debug("Waiting for %s" % required_system)
+		## @Todo: Resolve those requirements with types
 		await get_systems().wait_for_system_register(required_system)
 		await get_systems().wait_for_system_ready_up(required_system)
 		print_debug("Wait is over %s" % required_system)

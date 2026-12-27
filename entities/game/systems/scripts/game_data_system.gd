@@ -6,7 +6,7 @@ signal item_amount_changed(item: Item, amount: int)
 signal item_added_to_inventory(item: Item, amount: int)
 
 @export var max_storable_water: float = 250
-@export var starter_money: float = 250
+@export var starter_money: float = 15
 
 
 @export_group("Debug")

@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://c7bwg1yqjheqd" path="res://assets/objects/sink_on_work_plate/sink_on_work_plate.gltf" id="5_eivnw"]
 [ext_resource type="PackedScene" uid="uid://cci6kaqinero6" path="res://assets/objects/kitchen_counter/scenes/kitchen_counter_open_top.tscn" id="6_fha77"]
 [ext_resource type="Script" uid="uid://dkpt3k8dkvmj3" path="res://entities/shared/object_interaction/object_interaction.gd" id="7_k7ete"]
-[ext_resource type="Script" uid="uid://dgo34mflxca2j" path="res://entities/shared/object_interaction/action.gd" id="8_wd4ly"]
 [ext_resource type="Resource" uid="uid://cn4mft05wtmhs" path="res://assets/resources/actions/fill_water_can_action.tres" id="9_bqu8k"]
 [ext_resource type="Script" uid="uid://d13tgg8l2be4j" path="res://entities/shared/object_interaction/action_handler/fill_water_can_action.gd" id="10_hb8gc"]
 
@@ -36,7 +35,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41259998, 0.1875, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2063, 0, 0.012500003)
 
 [node name="Part2" parent="." unique_id=268540393 instance=ExtResource("3_yuvff")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2063, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.206, 0, 0.013)
 
 [node name="Part3" parent="." unique_id=250929973 instance=ExtResource("3_yuvff")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41259998, 0, 0.012500003)
@@ -54,7 +53,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6189, 0.125, 0)
 script = ExtResource("7_k7ete")
 controlled_entity = NodePath("..")
 interaction_area = NodePath("../Area3D")
-actions = Array[ExtResource("8_wd4ly")]([ExtResource("9_bqu8k")])
 metadata/_custom_type_script = "uid://dkpt3k8dkvmj3"
 
 [node name="FillWaterCanActionHandler" type="Node" parent="ObjectInteraction" unique_id=473360656]

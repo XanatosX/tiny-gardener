@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://j8hr07oi45iy"]
+
+[ext_resource type="Texture2D" uid="uid://d1calqvfrpfun" path="res://assets/textures/xanatos/bath_wall.png" id="1_mm7sm"]
+
+[resource]
+albedo_texture = ExtResource("1_mm7sm")
+uv1_scale = Vector3(5, 5, 5)
+uv1_offset = Vector3(0, 0, -0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+billboard_keep_scale = true

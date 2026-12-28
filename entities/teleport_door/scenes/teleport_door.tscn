@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://d332r5anhh7q3"]
 
-[ext_resource type="PackedScene" uid="uid://dtux8ewqhs2ct" path="res://entities/game/home_inside/scenes/door.tscn" id="1_u0buf"]
 [ext_resource type="Script" uid="uid://dkpt3k8dkvmj3" path="res://entities/shared/object_interaction/object_interaction.gd" id="2_01itp"]
 [ext_resource type="Script" uid="uid://b6heusyhdg1l0" path="res://entities/teleport_door/scenes/auto_hide_object.gd" id="3_tidwt"]
+[ext_resource type="PackedScene" uid="uid://cigov6odnaarj" path="res://entities/game/wood_door/scenes/wood_door.tscn" id="9_s2xnf"]
 [ext_resource type="Script" uid="uid://cywbwung0jr5r" path="res://entities/shared/object_interaction/action_handler/teleport_action_handler.gd" id="10_7cxnh"]
 [ext_resource type="Resource" uid="uid://c7io1a6s8lkag" path="res://assets/resources/actions/teleport_action.tres" id="11_neu6y"]
 [ext_resource type="Script" uid="uid://ck1fr6y1d5u5c" path="res://entities/shared/components/teleport_target_component.gd" id="12_ejve8"]
@@ -16,14 +16,15 @@ size = Vector3(0.7, 1, 0.6003418)
 radius = 0.1
 height = 0.5
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_x3wri"]
+size = Vector3(0.19995117, 1, 0.6074219)
+
 [node name="Teleporter" type="Node3D" unique_id=1445977193 node_paths=PackedStringArray("target_component", "location_component", "action_handler")]
 script = ExtResource("15_owmvt")
 target_component = NodePath("TeleportTargetComponent")
 location_component = NodePath("TeleportLocationComponent")
 action_handler = NodePath("ObjectInteraction/TeleportActionHandler")
 metadata/_custom_type_script = "uid://dtqw37jgky1jh"
-
-[node name="Door" parent="." unique_id=1998837348 instance=ExtResource("1_u0buf")]
 
 [node name="SearchArea" type="Area3D" parent="." unique_id=1745111061]
 unique_name_in_owner = true
@@ -60,3 +61,14 @@ metadata/_custom_type_script = "uid://ck1fr6y1d5u5c"
 script = ExtResource("13_tgoku")
 teleport_target_location_node = NodePath("../Exit")
 metadata/_custom_type_script = "uid://c7gnf1r0e75o4"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1085222355]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=972661295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0010986328, 0, 0.0009765625)
+shape = SubResource("BoxShape3D_x3wri")
+
+[node name="WoodDoor" parent="." unique_id=354992801 instance=ExtResource("9_s2xnf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0.17505993)
+disable_inside_animation_names = Array[StringName]([])
+enable_inside_animation_names = Array[StringName]([])

@@ -41,6 +41,13 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
+"materials": {
+"material_0": {
+"use_external/enabled": false,
+"use_external/fallback_path": "res://assets/materials/all_black_wall_top.tres",
+"use_external/path": "uid://bx85jvsf7p7n0"
+}
+},
 "nodes": {
 "PATH:root/black_inside/deep_black": {
 "generate/physics": true

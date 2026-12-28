@@ -631,7 +631,6 @@ shape = SubResource("ConcavePolygonShape3D_np1l5")
 
 [node name="ShadowBlocker" type="MeshInstance3D" parent="Wall/Inner" unique_id=2040260070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021194458, 0.5099182, -0.030517578)
-visible = false
 cast_shadow = 3
 mesh = SubResource("BoxMesh_eao4u")
 
@@ -1042,7 +1041,6 @@ metadata/_custom_type_script = "uid://40gao2bmkkln"
 
 [node name="StreetSideWindows" type="Node3D" parent="." unique_id=296377904]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.119, 0.481, 1.5021402)
-visible = false
 
 [node name="DinningTableWindow" type="SpotLight3D" parent="StreetSideWindows" unique_id=2131405851 node_paths=PackedStringArray("component")]
 light_volumetric_fog_energy = 1.804

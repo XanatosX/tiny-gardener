@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bgtd78wts4slg"]
+
+[ext_resource type="Texture2D" uid="uid://ba84vrve2wy13" path="res://assets/textures/xanatos/wood_wall.png" id="1_s0i1u"]
+
+[resource]
+albedo_texture = ExtResource("1_s0i1u")
+uv1_scale = Vector3(4, 4, 4)
+uv1_offset = Vector3(0, 0, -0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+billboard_keep_scale = true

@@ -36,6 +36,7 @@ data = PackedVector3Array(0.099999994, 0, 0.099999994, -0.099999994, 0, 0.099999
 
 [node name="WoodDamaged" type="MeshInstance3D" parent="." unique_id=283449561]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+visible = false
 mesh = SubResource("PlaneMesh_8rpam")
 surface_material_override/0 = SubResource("StandardMaterial3D_2idhv")
 
@@ -51,6 +52,7 @@ metadata/_custom_type_script = "uid://bb4krglgrqw5w"
 
 [node name="WoodFlawless" type="MeshInstance3D" parent="." unique_id=2065361614]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+visible = false
 mesh = SubResource("PlaneMesh_8rpam")
 surface_material_override/0 = SubResource("StandardMaterial3D_4b1x7")
 

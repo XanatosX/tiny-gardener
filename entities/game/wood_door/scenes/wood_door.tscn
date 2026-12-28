@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://cigov6odnaarj"]
+
+[ext_resource type="PackedScene" uid="uid://cpkkhgt88vwm1" path="res://assets/objects/wood_door_with_frame/door_with_frame.gltf" id="1_qrmy3"]
+[ext_resource type="Script" uid="uid://c54q7k5gosl6" path="res://entities/game/wood_door/scripts/door_controller.gd" id="1_xy4d5"]
+[ext_resource type="Script" uid="uid://cypjbj46dbky5" path="res://entities/shared/components/state_toggle_component.gd" id="3_77bqq"]
+[ext_resource type="Script" uid="uid://nuuq4lspq2bb" path="res://entities/shared/components/player_proximity_component.gd" id="4_77bqq"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xy4d5"]
+animation = &"close_inside"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i84ou"]
+animation = &"close_outside"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_o2w61"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_77bqq"]
+animation = &"open_inside"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_risg3"]
+animation = &"open_outside"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i84ou"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xy4d5"]
+advance_mode = 2
+advance_expression = "not enabled"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_77bqq"]
+advance_mode = 2
+advance_expression = "enabled"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2mmeg"]
+advance_mode = 2
+advance_expression = "not enabled"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vchv7"]
+advance_mode = 2
+advance_expression = "enabled"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_risg3"]
+advance_mode = 2
+advance_expression = "enabled and direction == 1"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_o2w61"]
+advance_mode = 2
+advance_expression = "enabled and direction == 0"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_166eh"]
+states/close_inside/node = SubResource("AnimationNodeAnimation_xy4d5")
+states/close_inside/position = Vector2(776, 263)
+states/close_outside/node = SubResource("AnimationNodeAnimation_i84ou")
+states/close_outside/position = Vector2(776, -61)
+states/idle/node = SubResource("AnimationNodeAnimation_o2w61")
+states/idle/position = Vector2(375, 115)
+states/open_inside/node = SubResource("AnimationNodeAnimation_77bqq")
+states/open_inside/position = Vector2(776, 158)
+states/open_outside/node = SubResource("AnimationNodeAnimation_risg3")
+states/open_outside/position = Vector2(776, 44)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_i84ou"), "open_inside", "close_inside", SubResource("AnimationNodeStateMachineTransition_xy4d5"), "close_inside", "open_inside", SubResource("AnimationNodeStateMachineTransition_77bqq"), "open_outside", "close_outside", SubResource("AnimationNodeStateMachineTransition_2mmeg"), "close_outside", "open_outside", SubResource("AnimationNodeStateMachineTransition_vchv7"), "idle", "close_outside", SubResource("AnimationNodeStateMachineTransition_risg3"), "idle", "close_inside", SubResource("AnimationNodeStateMachineTransition_o2w61")]
+graph_offset = Vector2(-4, -142)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o2w61"]
+size = Vector3(0.39180076, 0.5938721, 1.1643066)
+
+[node name="WoodDoor" type="Node3D" unique_id=354992801 node_paths=PackedStringArray("animation_tree", "state_component")]
+script = ExtResource("1_xy4d5")
+disable_inside_animation_names = Array[StringName]([&"open_inside", &"open_outside"])
+enable_inside_animation_names = Array[StringName]([&"close_inside", &"close_outside"])
+animation_tree = NodePath("AnimationTree")
+state_component = NodePath("StateToggleComponent")
+metadata/_custom_type_script = "uid://c54q7k5gosl6"
+
+[node name="blockbench_export" parent="." unique_id=15519921 instance=ExtResource("1_qrmy3")]
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=201828540]
+root_node = NodePath("../blockbench_export")
+tree_root = SubResource("AnimationNodeStateMachine_166eh")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../blockbench_export/AnimationPlayer")
+
+[node name="StateToggleComponent" type="Node" parent="." unique_id=2122472520]
+script = ExtResource("3_77bqq")
+fire_initially = true
+metadata/_custom_type_script = "uid://cypjbj46dbky5"
+
+[node name="PlayerProximityComponent" type="Node" parent="." unique_id=1571872751 node_paths=PackedStringArray("watched_area")]
+script = ExtResource("4_77bqq")
+watched_area = NodePath("../Area3D")
+metadata/_custom_type_script = "uid://nuuq4lspq2bb"
+
+[node name="Area3D" type="Area3D" parent="." unique_id=617570388]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1318803951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17939039, 0.29656982, -0.012851253)
+shape = SubResource("BoxShape3D_o2w61")
+
+[connection signal="enable_mesh_visuals" from="." to="blockbench_export/root/black_inside" method="set_visible"]
+[connection signal="on_state_changed" from="StateToggleComponent" to="blockbench_export/root/black_inside/deep_black/StaticBody3D/CollisionShape3D" method="set_disabled"]
+[connection signal="player_state_changed" from="PlayerProximityComponent" to="StateToggleComponent" method="set_state"]
+
+[editable path="blockbench_export"]

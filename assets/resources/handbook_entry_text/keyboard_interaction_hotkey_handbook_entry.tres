@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ImageTableText" format=3 uid="uid://bprmnjn00n1i1"]
+
+[ext_resource type="Script" uid="uid://b3ffhlckbatm8" path="res://entities/shared/custom_resources/handbook/text_types/help_resources/cell_data.gd" id="1_w4fy0"]
+[ext_resource type="Texture2D" uid="uid://decm0s37fujf7" path="res://assets/atlas/input/keyboard/0_key.tres" id="2_50dp0"]
+[ext_resource type="Script" uid="uid://c1ddhu7kp1r78" path="res://entities/shared/custom_resources/handbook/text_types/image_table_text.gd" id="2_vofut"]
+[ext_resource type="Texture2D" uid="uid://dcl8db8uhs55x" path="res://assets/atlas/input/keyboard/dash.tres" id="3_ncbu6"]
+[ext_resource type="Texture2D" uid="uid://cxsvytmy2xjd2" path="res://assets/atlas/input/keyboard/1_key.tres" id="3_y0jpr"]
+
+[sub_resource type="Resource" id="Resource_50dp0"]
+script = ExtResource("1_w4fy0")
+images = Array[Texture2D]([ExtResource("3_y0jpr"), ExtResource("3_ncbu6"), ExtResource("2_50dp0")])
+metadata/_custom_type_script = "uid://b3ffhlckbatm8"
+
+[resource]
+script = ExtResource("2_vofut")
+columns = 3
+center = true
+rows = Array[ExtResource("1_w4fy0")]([SubResource("Resource_50dp0")])
+metadata/_custom_type_script = "uid://c1ddhu7kp1r78"

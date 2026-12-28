@@ -512,6 +512,10 @@ msgstr ""
 msgid "HANDBOOK_KEEP_PLANTS_ALIVE_INSPECT"
 msgstr ""
 
+#: assets/resources/translations/handbook/keyboard_selection_hotkey.tres
+msgid "HANDBOOK_KEYBOARD_SELECTION_HOTKEY"
+msgstr ""
+
 #: assets/resources/translations/handbook/plants_groups.tres
 msgid "PLANTS_GROUP"
 msgstr ""

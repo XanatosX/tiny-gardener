@@ -564,6 +564,12 @@ msgstr ""
 msgid "HANDBOOK_KEEP_PLANTS_ALIVE_INSPECT"
 msgstr "Walk up to a planted pot to [url={\"entry\":\"InspectPlant\"}]inspect[/url] its status. The badge shows the plant's quality — better seeds grow into better plants. This action is only available if there is a plant in the pot already."
 
+#: assets/resources/translations/handbook/keyboard_selection_hotkey.tres
+msgid "HANDBOOK_KEYBOARD_SELECTION_HOTKEY"
+msgstr ""
+"[b]Hotkey Selection[/b][/center]\n"
+"Use the number keys to quickly select an interaction from the action bar. The first entry is always[img=32]1_key[/img]"
+
 #: assets/resources/translations/handbook/plants_groups.tres
 msgid "PLANTS_GROUP"
 msgstr "Plants"

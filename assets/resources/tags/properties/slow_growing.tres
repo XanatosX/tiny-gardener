@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Tag" format=3 uid="uid://o8ke5it52p2u"]
+
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="1_0y13w"]
+[ext_resource type="Resource" uid="uid://hxuiuw0iefh0" path="res://assets/resources/translations/tags/slow_growing_tag_description.tres" id="1_yo1nt"]
+[ext_resource type="Resource" uid="uid://l8qt5iloan5e" path="res://assets/resources/translations/tags/slow_growing_tag_name.tres" id="2_rfuqy"]
+
+[resource]
+script = ExtResource("1_0y13w")
+id = &"slow_growing"
+order_priority = 50
+display_name = ExtResource("2_rfuqy")
+description = ExtResource("1_yo1nt")
+background_color = Color(0.7019608, 0.5764706, 0.3529412, 1)
+metadata/_custom_type_script = "uid://q6wl73snqd3t"

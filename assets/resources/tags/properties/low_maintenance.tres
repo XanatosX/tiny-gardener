@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Tag" format=3 uid="uid://t7ugc5u03an"]
+
+[ext_resource type="Resource" uid="uid://bbf4u853at60h" path="res://assets/resources/translations/tags/low_maintenance_tag_description.tres" id="1_13tkk"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="1_wepym"]
+[ext_resource type="Resource" uid="uid://by8r8rlj156fo" path="res://assets/resources/translations/tags/low_maintenance_tag_name.tres" id="2_ii5a0"]
+
+[resource]
+script = ExtResource("1_wepym")
+id = &"low_maintenance"
+order_priority = 40
+display_name = ExtResource("2_ii5a0")
+description = ExtResource("1_13tkk")
+background_color = Color(0.45882353, 0.74509805, 0.80784315, 1)
+metadata/_custom_type_script = "uid://q6wl73snqd3t"

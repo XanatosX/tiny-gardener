@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Tag" format=3 uid="uid://6gjj73s4cdv0"]
+
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="1_edvau"]
+[ext_resource type="Resource" uid="uid://dtpa41tgp512n" path="res://assets/resources/translations/tags/risky_harvest_tag_description.tres" id="1_jw8uq"]
+[ext_resource type="Resource" uid="uid://cqvt3o4i7wa8c" path="res://assets/resources/translations/tags/risky_harvest_tag_name.tres" id="2_wwkek"]
+
+[resource]
+script = ExtResource("1_edvau")
+id = &"risky_harvest"
+order_priority = 70
+display_name = ExtResource("2_wwkek")
+description = ExtResource("1_jw8uq")
+background_color = Color(0.8392157, 0.24313726, 0.13333334, 1)
+font_color = Color(1, 1, 1, 1)
+metadata/_custom_type_script = "uid://q6wl73snqd3t"

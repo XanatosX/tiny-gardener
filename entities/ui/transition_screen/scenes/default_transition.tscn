@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://v3hjhweacq57"]
+
+[ext_resource type="Script" uid="uid://dej0ihdndrnmk" path="res://entities/ui/transition_screen/scripts/transition.gd" id="1_bv7mn"]
+[ext_resource type="Script" uid="uid://bpikwbgb8g58j" path="res://entities/shared/components/transitions/transition_alpha_component.gd" id="2_tjod6"]
+
+[node name="DefaultTransition" type="ColorRect" unique_id=1635988258]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0, 0, 0, 1)
+script = ExtResource("1_bv7mn")
+metadata/_custom_type_script = "uid://dej0ihdndrnmk"
+
+[node name="TransitionAlphaComponent" type="Node" parent="." unique_id=2060541993 node_paths=PackedStringArray("controlled_entity", "transition")]
+script = ExtResource("2_tjod6")
+controlled_entity = NodePath("..")
+transition = NodePath("..")
+metadata/_custom_type_script = "uid://bpikwbgb8g58j"

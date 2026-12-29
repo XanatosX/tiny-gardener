@@ -27,6 +27,7 @@ buses/default_bus_layout="uid://3c55v6y84opq"
 Console="*res://addons/gameconsole/console/console.gd"
 EventBus="*uid://b5jtvrruge0ln"
 LogService="*res://addons/log_service/service/singleton_log_service.gd"
+TransitionManager="*uid://bl48qocx6t6gj"
 ItemService="*uid://bso3u8ovg1f4r"
 SurfaceRegistry="*uid://bkask8p8wh6h1"
 AudioService="*uid://c2ou44428u13o"
@@ -60,7 +61,8 @@ folder_colors={
 "res://entities/": "orange",
 "res://entities/debug/": "yellow",
 "res://entities/game/": "green",
-"res://entities/shared/": "red"
+"res://entities/shared/": "red",
+"res://entities/ui/": "gray"
 }
 
 [gui]

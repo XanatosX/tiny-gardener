@@ -1,12 +1,12 @@
 class_name EntryPoint extends Node
 
-@export var game_scene: PackedScene
+@export_file("*.tscn", "*.scn") var game_scene_path: String = ""
 
 func _ready() -> void:
-	assert(game_scene != null, "Missing Game scene")
+	assert(game_scene_path != "", "Missing Game scene")
 	if not SaveGameService.load_into_store():
 		SaveGameService.create_new_save()
 	if SaveGameService.has_save():
-		get_tree().change_scene_to_packed.call_deferred(game_scene)
+		TransitionManager.change_scene_async(game_scene_path, TransitionManager.TransitionType.COVERED, 1.5)
 		return
 	push_error("No save was loaded or created!")

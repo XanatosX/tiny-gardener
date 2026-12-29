@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Tag" format=3 uid="uid://d10ury4rt2hmw"]
+
+[ext_resource type="Resource" uid="uid://dvhnrbtvkchwf" path="res://assets/resources/translations/tags/fast_growing_tag_description.tres" id="1_rlm17"]
+[ext_resource type="Resource" uid="uid://bbykiysjq3s1d" path="res://assets/resources/translations/tags/fast_growing_tag_name.tres" id="2_i0dmw"]
+[ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="2_rlm17"]
+
+[resource]
+script = ExtResource("2_rlm17")
+id = &"fast_growing"
+order_priority = 30
+display_name = ExtResource("2_i0dmw")
+description = ExtResource("1_rlm17")
+background_color = Color(0.25882354, 0.6901961, 0.18039216, 1)
+font_color = Color(0.92535293, 0.9253528, 0.9253529, 1)
+metadata/_custom_type_script = "uid://q6wl73snqd3t"

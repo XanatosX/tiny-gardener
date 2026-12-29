@@ -660,6 +660,14 @@ msgstr ""
 msgid "V_SYNC_MAILBOX_NAME"
 msgstr ""
 
+#: assets/resources/translations/tags/fast_growing_tag_description.tres
+msgid "TAG_FAST_GROWING_DESCRIPTION"
+msgstr ""
+
+#: assets/resources/translations/tags/fast_growing_tag_name.tres
+msgid "TAG_FAST_GROWING_NAME"
+msgstr ""
+
 #: assets/resources/translations/tags/legendary_tag_description.tres
 msgid "TAG_LEGENDARY_DESCRIPTION"
 msgstr ""
@@ -668,12 +676,44 @@ msgstr ""
 msgid "TAG_LEGENDARY_NAME"
 msgstr ""
 
+#: assets/resources/translations/tags/low_maintenance_tag_description.tres
+msgid "TAG_LOW_MAINTENANCE_DESCRIPTION"
+msgstr ""
+
+#: assets/resources/translations/tags/low_maintenance_tag_name.tres
+msgid "TAG_LOW_MAINTENANCE_NAME"
+msgstr ""
+
 #: assets/resources/translations/tags/rare_tag_description.tres
 msgid "TAG_RARE_DESCRIPTION"
 msgstr ""
 
 #: assets/resources/translations/tags/rare_tag_name.tres
 msgid "TAG_RARE_NAME"
+msgstr ""
+
+#: assets/resources/translations/tags/risky_harvest_tag_description.tres
+msgid "TAG_RISKY_HARVEST_DESCRIPTION"
+msgstr ""
+
+#: assets/resources/translations/tags/risky_harvest_tag_name.tres
+msgid "TAG_RISKY_HARVEST_NAME"
+msgstr ""
+
+#: assets/resources/translations/tags/slow_growing_tag_description.tres
+msgid "TAG_SLOW_GROWING_DESCRIPTION"
+msgstr ""
+
+#: assets/resources/translations/tags/slow_growing_tag_name.tres
+msgid "TAG_SLOW_GROWING_NAME"
+msgstr ""
+
+#: assets/resources/translations/tags/thirsty_tag_description.tres
+msgid "TAG_THIRSTY_DESCRIPTION"
+msgstr ""
+
+#: assets/resources/translations/tags/thirsty_tag_name.tres
+msgid "TAG_THIRSTY_NAME"
 msgstr ""
 
 #: assets/resources/translations/tags/trash_name.tres

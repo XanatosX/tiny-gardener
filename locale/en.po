@@ -857,6 +857,14 @@ msgstr "Enabled"
 msgid "V_SYNC_MAILBOX_NAME"
 msgstr "Mailbox"
 
+#: assets/resources/translations/tags/fast_growing_tag_description.tres
+msgid "TAG_FAST_GROWING_DESCRIPTION"
+msgstr "The plant grows much faster compared to others"
+
+#: assets/resources/translations/tags/fast_growing_tag_name.tres
+msgid "TAG_FAST_GROWING_NAME"
+msgstr "Fast Growing"
+
 #: assets/resources/translations/tags/legendary_tag_description.tres
 msgid "TAG_LEGENDARY_DESCRIPTION"
 msgstr "This is a legendary item, it might be that this is the only one of it's kind. Good find!"
@@ -865,6 +873,14 @@ msgstr "This is a legendary item, it might be that this is the only one of it's 
 msgid "TAG_LEGENDARY_NAME"
 msgstr "Legendary"
 
+#: assets/resources/translations/tags/low_maintenance_tag_description.tres
+msgid "TAG_LOW_MAINTENANCE_DESCRIPTION"
+msgstr "Plants with low maintenance have a high chance to grow full cycle without help, if the soil and water level was good at the start"
+
+#: assets/resources/translations/tags/low_maintenance_tag_name.tres
+msgid "TAG_LOW_MAINTENANCE_NAME"
+msgstr "Low Maintenance"
+
 #: assets/resources/translations/tags/rare_tag_description.tres
 msgid "TAG_RARE_DESCRIPTION"
 msgstr "You found a rare item, those are special as you won't get that often"
@@ -872,6 +888,30 @@ msgstr "You found a rare item, those are special as you won't get that often"
 #: assets/resources/translations/tags/rare_tag_name.tres
 msgid "TAG_RARE_NAME"
 msgstr "Rare"
+
+#: assets/resources/translations/tags/risky_harvest_tag_description.tres
+msgid "TAG_RISKY_HARVEST_DESCRIPTION"
+msgstr "Risky items might not receive any yield if harvested, you might end up losing money"
+
+#: assets/resources/translations/tags/risky_harvest_tag_name.tres
+msgid "TAG_RISKY_HARVEST_NAME"
+msgstr "Risky Harvest"
+
+#: assets/resources/translations/tags/slow_growing_tag_description.tres
+msgid "TAG_SLOW_GROWING_DESCRIPTION"
+msgstr "Those plants will grow slow, most of them do have a better yield"
+
+#: assets/resources/translations/tags/slow_growing_tag_name.tres
+msgid "TAG_SLOW_GROWING_NAME"
+msgstr "Slow Growing"
+
+#: assets/resources/translations/tags/thirsty_tag_description.tres
+msgid "TAG_THIRSTY_DESCRIPTION"
+msgstr "Items which are thirsty will use more water to grow"
+
+#: assets/resources/translations/tags/thirsty_tag_name.tres
+msgid "TAG_THIRSTY_NAME"
+msgstr "Thirsty"
 
 #: assets/resources/translations/tags/trash_name.tres
 msgid "TAG_TRASH_NAME"

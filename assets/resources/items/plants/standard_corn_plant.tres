@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" uid="uid://btcjy5ijlkscm" path="res://assets/atlas/plants/corn_plant.tres" id="8_sija2"]
 [ext_resource type="Resource" uid="uid://bg7gwqe86iw7h" path="res://assets/resources/items/yield_configurations/ladybug_drop_configuration.tres" id="9_x3vit"]
 [ext_resource type="Script" uid="uid://q6wl73snqd3t" path="res://entities/shared/custom_resources/tag/tag.gd" id="15_pxasa"]
+[ext_resource type="Resource" uid="uid://d10ury4rt2hmw" path="res://assets/resources/tags/properties/fast_growing.tres" id="16_ogwb1"]
+[ext_resource type="Resource" uid="uid://t7ugc5u03an" path="res://assets/resources/tags/properties/low_maintenance.tres" id="17_msfj7"]
 
 [resource]
 script = ExtResource("7_ljutb")
@@ -35,6 +37,7 @@ display_name = ExtResource("2_lxggf")
 description = ExtResource("1_7hvy2")
 icon = ExtResource("3_shglf")
 quality = 2
+tags = Array[ExtResource("15_pxasa")]([ExtResource("16_ogwb1"), ExtResource("17_msfj7")])
 can_sell = false
 price = 5.0
 metadata/_custom_type_script = "uid://bsevesu0cw5ru"

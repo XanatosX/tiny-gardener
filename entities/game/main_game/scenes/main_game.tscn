@@ -35,9 +35,13 @@
 [ext_resource type="PackedScene" uid="uid://6q34li27de3v" path="res://entities/game/teleport_transition_ui/scene/teleport_transition_ui.tscn" id="25_04il6"]
 [ext_resource type="Script" uid="uid://dlu0cqjuvjg3r" path="res://entities/game/pixellated_container/scripts/pixellated_container.gd" id="25_8i55x"]
 [ext_resource type="Script" uid="uid://c6ud20j1ifcr" path="res://entities/game/ui_handbook/scripts/dynamic_entry_provider/dynamic_handbook_entry.gd" id="25_exry8"]
+[ext_resource type="Script" uid="uid://bgvelvcsiicsu" path="res://entities/game/ui_handbook/scripts/search/providers/handbook_search_provider.gd" id="25_n7y3k"]
 [ext_resource type="Script" uid="uid://bekomcxkybnnr" path="res://entities/game/systems/scripts/nutrition_restore_system.gd" id="26_8vpvy"]
+[ext_resource type="Script" uid="uid://76g80bx6ok6v" path="res://entities/game/ui_handbook/scripts/search/providers/name_search_provider.gd" id="26_iidkx"]
 [ext_resource type="PackedScene" uid="uid://c7pofbfclwxcd" path="res://entities/game/ui_handbook/scenes/ui_handbook_item.tscn" id="26_j4mty"]
+[ext_resource type="Script" uid="uid://7xmix8uly7av" path="res://entities/game/ui_handbook/scripts/search/providers/tag_text_search.gd" id="26_sm2ob"]
 [ext_resource type="Script" uid="uid://x3v0qf3nnr33" path="res://entities/game/systems/scripts/upgrade_system.gd" id="26_ued1p"]
+[ext_resource type="Script" uid="uid://h5nyondig7kt" path="res://entities/game/ui_handbook/scripts/search/providers/content_search_provider.gd" id="27_iidkx"]
 [ext_resource type="Script" uid="uid://b6w8pkrcgpghe" path="res://entities/game/ui_handbook/scripts/dynamic_entry_provider/dynamic_item_handbook_provider.gd" id="27_n7y3k"]
 [ext_resource type="Resource" uid="uid://bnevgqlnh5ymo" path="res://assets/resources/upgrade/category/auto_nutrition_stat_modification_category.tres" id="27_opoek"]
 [ext_resource type="Resource" uid="uid://bnqh502thqffi" path="res://assets/resources/upgrade/category/nutrition_stat_modification_category.tres" id="28_8tuvm"]
@@ -90,6 +94,18 @@
 [ext_resource type="Script" uid="uid://nd0cgwox3ilr" path="res://entities/shared/components/day_night/local_light_component.gd" id="80_oqqo2"]
 [ext_resource type="Script" uid="uid://cypjbj46dbky5" path="res://entities/shared/components/state_toggle_component.gd" id="81_np5fp"]
 [ext_resource type="PackedScene" uid="uid://kq0rlfej7syx" path="res://entities/game/ui_plant_display/scenes/plant_display.tscn" id="90_j4mty"]
+
+[sub_resource type="Resource" id="Resource_sm2ob"]
+script = ExtResource("26_sm2ob")
+metadata/_custom_type_script = "uid://7xmix8uly7av"
+
+[sub_resource type="Resource" id="Resource_n33kq"]
+script = ExtResource("26_iidkx")
+metadata/_custom_type_script = "uid://76g80bx6ok6v"
+
+[sub_resource type="Resource" id="Resource_qkmsx"]
+script = ExtResource("27_iidkx")
+metadata/_custom_type_script = "uid://h5nyondig7kt"
 
 [sub_resource type="Resource" id="Resource_bsf2r"]
 script = ExtResource("27_n7y3k")
@@ -213,6 +229,7 @@ metadata/_custom_type_script = "uid://b2m0riohmnsed"
 
 [node name="HandbookSystem" type="Node" parent="Systems" unique_id=438046250]
 script = ExtResource("23_p0u3h")
+search_providers = Array[ExtResource("25_n7y3k")]([SubResource("Resource_sm2ob"), SubResource("Resource_n33kq"), SubResource("Resource_qkmsx")])
 dynamic_entry_provider = Array[ExtResource("25_exry8")]([SubResource("Resource_bsf2r")])
 metadata/_custom_type_script = "uid://d4frpaer68gh1"
 
@@ -1306,6 +1323,7 @@ size_flags_vertical = 4
 [connection signal="close_ui" from="Menus/ShopUi" to="PixellatedLevelContainer/SubViewport/World/Player" method="enable_movement"]
 [connection signal="sell_items" from="Menus/ShopUi" to="Systems/ShopSystem" method="sell_item"]
 [connection signal="show_ui" from="Menus/ShopUi" to="PixellatedLevelContainer/SubViewport/World/Player" method="disable_movement"]
+[connection signal="data_has_changed" from="Menus/UiHandbook" to="Menus/UiHandbook/HandbookContainer/Content/Split/VBoxContainer/HandbookEntries" method="data_has_changed"]
 [connection signal="dialog_started" from="Menus/UiSpeakBubble" to="PixellatedLevelContainer/SubViewport/World/Player" method="disable_movement"]
 [connection signal="hidden" from="Menus/Ui3dObjectInspectScreen" to="PixellatedLevelContainer/SubViewport/World/Player" method="enable_movement"]
 [connection signal="inspect_requested" from="Menus/Ui3dObjectInspectScreen" to="PixellatedLevelContainer/SubViewport/World/Player" method="disable_movement"]

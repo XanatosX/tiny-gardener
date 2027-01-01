@@ -144,6 +144,14 @@ msgstr "Ready in"
 msgid "CLOSE"
 msgstr "Close"
 
+#: entities/game/ui_handbook/scenes/ui_handbook_search.tscn
+msgid "SEARCH_HANDBOOK"
+msgstr "Search"
+
+#: entities/game/ui_handbook/scenes/ui_handbook_search.tscn
+msgid "SEARCH HANDBOOK_LINE_PLACEHOLDER"
+msgstr "Enter text to start searching"
+
 #: assets/resources/handbook_entry_text/inspect/handbook_entry_inspect.tres
 msgid "HANDBOOK_ENTRY_INSPECT"
 msgstr ""

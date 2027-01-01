@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b336cd4vy0uf0"]
+
+[ext_resource type="Script" uid="uid://bvmksbv2ypprd" path="res://entities/game/ui_handbook/scripts/search/ui_handbook_search.gd" id="1_cddkd"]
+[ext_resource type="Script" uid="uid://hp5rxgdbd284" path="res://entities/shared/special_objects/auto_send_line_edit/search_input_line_edit.gd" id="1_pg8hy"]
+
+[node name="UiHandbookSearch" type="MarginContainer" unique_id=966696827 node_paths=PackedStringArray("input_line")]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 70.0
+grow_horizontal = 2
+script = ExtResource("1_cddkd")
+input_line = NodePath("FoldableContainer/SearchInputLineEdit")
+metadata/_custom_type_script = "uid://bvmksbv2ypprd"
+
+[node name="FoldableContainer" type="FoldableContainer" parent="." unique_id=180834217]
+layout_mode = 2
+folded = true
+title = "SEARCH_HANDBOOK"
+
+[node name="SearchInputLineEdit" type="LineEdit" parent="FoldableContainer" unique_id=1355195584]
+visible = false
+layout_mode = 2
+size_flags_vertical = 0
+placeholder_text = "SEARCH HANDBOOK_LINE_PLACEHOLDER"
+script = ExtResource("1_pg8hy")
+wait_time_before_send = 0.4
+metadata/_custom_type_script = "uid://hp5rxgdbd284"

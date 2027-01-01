@@ -67,3 +67,9 @@ func set_unlock_bridge(bridge: UnlockBridge) -> void:
 
 func cleanup() -> void:
 	return
+
+@abstract
+func get_searchable_content_text() -> String 
+
+@abstract
+func get_searchable_tags() -> Array[Tag]

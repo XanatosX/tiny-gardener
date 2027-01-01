@@ -2,6 +2,7 @@ class_name UiHandbook extends MarginContainer
 
 signal open_entry(key: String)
 signal data_has_changed()
+signal search_requested(request: HandbookSearchRequest)
 
 @export var handbook_system: HandbookSystem
 @export var unlock_bridge: UnlockBridge
@@ -27,3 +28,8 @@ func get_unlock_bridge() -> UnlockBridge:
 
 func get_handbook_system() -> HandbookSystem:
 	return handbook_system
+
+func search_entry(request: HandbookSearchRequest) -> void:
+	if request == null:
+		return
+	search_requested.emit(request)

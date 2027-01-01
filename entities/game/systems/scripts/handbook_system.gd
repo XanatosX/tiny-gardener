@@ -5,6 +5,10 @@ const base_path: String = "res://assets/resources/handbook"
 signal show_handbook()
 signal open_handbook_page(key: String)
 
+@export_group("Searching")
+## The order of the providers, if one providers is matching, every one following will be ignored
+@export var search_providers: Array[HandbookSearchProvider]
+
 @export_group("Scanning")
 @export var scan_depth: int = 2
 
@@ -120,3 +124,38 @@ func open_handbook_entry_by_key(key: String) -> void:
 	if not _is_entry_valid(_entries_by_keys[key]):
 		return
 	open_handbook_page.emit(key)
+
+func _get_flat_entries() -> Array[HandbookEntry]:
+	var return_data: Array[HandbookEntry] = []
+	for entries: Array in _entries.values():
+		var entries_data: Array[HandbookEntry] = []
+		entries_data.assign(entries)
+		return_data.append_array(entries_data)
+	return return_data.duplicate()
+
+
+func get_search_result(request: HandbookSearchRequest) -> Dictionary[HandbookEntry.Group, Array]:
+	var return_data: Dictionary[HandbookEntry.Group, Array] = {}
+	if request == null or search_providers.is_empty():
+		return return_data
+	var valid_providers: Array[HandbookSearchProvider] = []
+	for search_provider: HandbookSearchProvider in search_providers:
+		if search_provider.get_type() == request.get_type():
+			valid_providers.append(search_provider)
+
+	for entry: HandbookEntry in _get_flat_entries():
+		if not _is_entry_valid(entry):
+			continue
+		var valid: bool = false
+		for provider: HandbookSearchProvider in valid_providers:
+			if provider.matches(entry, request):
+				valid = true
+				break
+		if not valid:
+			continue
+		if return_data.has(entry.group):
+			return_data[entry.group].append(entry)
+			continue
+		return_data.set(entry.group, [entry])
+					
+	return return_data

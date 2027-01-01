@@ -1,5 +1,9 @@
 class_name HandbookEntries extends Tree
 
+const TYPE_META: String = "type"
+const GROUP_TYPE: String = "group"
+const ENTRY_TYPE: String = "entry"
+
 @export var handbook_ui: UiHandbook
 
 @export_group("Visual and Translation")
@@ -40,6 +44,7 @@ func _ready() -> void:
 	_tree_root.set_selectable(0, false)
 	_tree_root.set_text(0, handbook_translation.get_text())
 	_build_handbook()
+	handbook_ui.search_requested.connect(_search_entry)
 
 func _rebuild_if_required() -> void:
 	if not _handbook_rebuild_required:
@@ -47,9 +52,8 @@ func _rebuild_if_required() -> void:
 	_handbook_rebuild_required = false
 	_build_handbook()
 
-func _build_handbook() -> void:
+func _build_with_specific_dataset(data: Dictionary[HandbookEntry.Group, Array]) -> void:
 	_clean_entries()
-	var data: Dictionary[HandbookEntry.Group, Array] = _handbook_system.get_all_valid_entries()
 	_build_groups(data.keys())
 	for group: HandbookEntry.Group in data.keys():
 		if not _group_dictionary.has(group):
@@ -58,10 +62,14 @@ func _build_handbook() -> void:
 	if _last_viewed_entry != null:
 		select_specific_entry_by_key(_last_viewed_entry.get_identifier().key)
 
+func _build_handbook() -> void:
+	_build_with_specific_dataset(_handbook_system.get_all_valid_entries())
+
 func _build_groups(groups: Array[HandbookEntry.Group]) -> void:
 	groups.sort()
 	for key: HandbookEntry.Group in groups:
 		var group: TreeItem = create_item(_tree_root)
+		group.set_meta(TYPE_META, GROUP_TYPE)
 		var text: String = HandbookEntry.Group.find_key(key)
 		if translations.has(key):
 			text = translations[key].get_text()
@@ -98,6 +106,7 @@ func _add_items_to_group(root: TreeItem, items: Array) -> void:
 	for item: Variant in items:
 		if item is HandbookEntry:
 			var entry: TreeItem = create_item(root)
+			entry.set_meta(TYPE_META, ENTRY_TYPE)
 			if item.has_identifier():
 				_selection_lookup.set(item.get_identifier().key, entry)
 			entry.set_text(0, item.get_display_name())
@@ -178,3 +187,20 @@ func _visibility_has_changed() -> void:
 	if not visible:
 		return
 	_rebuild_if_required()
+
+func _walk_tree_items(action: Callable, root: TreeItem = _tree_root, type_filter: String = ENTRY_TYPE) -> void:
+	if action == null or not action.is_valid():
+		return
+	for item: TreeItem in root.get_children():
+		if item.has_meta(TYPE_META) and item.get_meta(TYPE_META) == type_filter:
+			_walk_tree_items(action, item, type_filter)
+			action.call(item)
+
+func _search_entry(search_request: HandbookSearchRequest) -> void:
+	if search_request == null:
+		return
+	if search_request.get_text() == "":
+		_build_handbook()
+		return
+	var data: Dictionary[HandbookEntry.Group, Array] = _handbook_system.get_search_result(search_request)
+	_build_with_specific_dataset(data)

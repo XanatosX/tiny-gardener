@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://b6u7hfrnrjuxw" path="res://entities/game/ui_handbook/scripts/handbook_entries.gd" id="1_15jmf"]
 [ext_resource type="Script" uid="uid://dmdtw3kn5ap7q" path="res://entities/game/ui_handbook/scripts/handbook.gd" id="1_lpl6t"]
-[ext_resource type="Script" uid="uid://c6ud20j1ifcr" path="res://entities/game/ui_handbook/scripts/dynamic_entry_provider/dynamic_handbook_entry.gd" id="2_fjis5"]
 [ext_resource type="Shortcut" uid="uid://ovus7gnb525j" path="res://assets/button_shortcuts/close_shortkey.tres" id="2_i0umm"]
 [ext_resource type="Script" uid="uid://bngqval8eaups" path="res://entities/shared/special_objects/frosted_glass_control_panel/frosted_glass_control_panel.gd" id="2_n33kq"]
 [ext_resource type="Resource" uid="uid://cgty7bqxn8fkr" path="res://assets/resources/translations/handbook/handbook.tres" id="2_pbgr7"]
@@ -10,8 +9,7 @@
 [ext_resource type="Script" uid="uid://bfvieosuddh6k" path="res://addons/resource_translation_plugin/resources/translation_resource.gd" id="2_r6tv0"]
 [ext_resource type="Resource" uid="uid://4yy4h6becgpk" path="res://assets/resources/translations/handbook/movement.tres" id="3_lavt0"]
 [ext_resource type="Resource" uid="uid://0dx1e2on2pkj" path="res://assets/resources/translations/handbook/upgrades_group.tres" id="4_l6xx0"]
-[ext_resource type="Script" uid="uid://b6w8pkrcgpghe" path="res://entities/game/ui_handbook/scripts/dynamic_entry_provider/dynamic_item_handbook_provider.gd" id="4_lpl6t"]
-[ext_resource type="PackedScene" uid="uid://c7pofbfclwxcd" path="res://entities/game/ui_handbook/scenes/ui_handbook_item.tscn" id="5_i0umm"]
+[ext_resource type="PackedScene" uid="uid://b336cd4vy0uf0" path="res://entities/game/ui_handbook/scenes/ui_handbook_search.tscn" id="5_irq23"]
 [ext_resource type="Resource" uid="uid://b1faiqir2v35i" path="res://assets/resources/translations/handbook/item_group.tres" id="5_l6xx0"]
 [ext_resource type="Resource" uid="uid://cngxlkofvribd" path="res://assets/resources/translations/handbook/game_mechanics.tres" id="10_1dn17"]
 [ext_resource type="Resource" uid="uid://bwnga3w2yn7w4" path="res://assets/resources/translations/handbook/fertilizer_group.tres" id="12_rnxse"]
@@ -21,11 +19,6 @@
 [ext_resource type="Texture2D" uid="uid://0bkyfxdm577g" path="res://assets/atlas/actions/planting_icon.tres" id="17_cgicq"]
 [ext_resource type="Texture2D" uid="uid://d2dufwqc0056g" path="res://assets/atlas/icons/fertilizer_icon.tres" id="18_kdse6"]
 [ext_resource type="Resource" uid="uid://qp38gy8hj4v7" path="res://assets/resources/translations/handbook/collectables_group.tres" id="18_oyds2"]
-
-[sub_resource type="Resource" id="Resource_bsf2r"]
-script = ExtResource("4_lpl6t")
-scene_template = ExtResource("5_i0umm")
-metadata/_custom_type_script = "uid://b6w8pkrcgpghe"
 
 [node name="UiHandbook" type="MarginContainer" unique_id=420934734]
 anchors_preset = 15
@@ -53,22 +46,29 @@ layout_mode = 2
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 8
+size_flags_vertical = 0
 shortcut = ExtResource("2_i0umm")
 text = "X"
+
+[node name="Headline" type="HBoxContainer" parent="HandbookContainer/Content" unique_id=405217070]
+layout_mode = 2
 
 [node name="Split" type="HBoxContainer" parent="HandbookContainer/Content" unique_id=1569751107]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="HandbookEntries" type="Tree" parent="HandbookContainer/Content/Split" unique_id=2069725701 node_paths=PackedStringArray("handbook_ui")]
+[node name="VBoxContainer" type="VBoxContainer" parent="HandbookContainer/Content/Split" unique_id=215387447]
+layout_mode = 2
+
+[node name="HandbookEntries" type="Tree" parent="HandbookContainer/Content/Split/VBoxContainer" unique_id=2069725701 node_paths=PackedStringArray("handbook_ui")]
 custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
+size_flags_vertical = 3
 column_titles_visible = true
 scroll_horizontal_enabled = false
 scroll_vertical_enabled = false
 script = ExtResource("1_15jmf")
-handbook_ui = NodePath("../../../..")
-dynamic_entry_provider = Array[ExtResource("2_fjis5")]([SubResource("Resource_bsf2r")])
+handbook_ui = NodePath("../../../../..")
 handbook_translation = ExtResource("2_pbgr7")
 translations = Dictionary[int, ExtResource("2_r6tv0")]({
 0: ExtResource("3_lavt0"),
@@ -87,6 +87,10 @@ group_icons = Dictionary[int, Texture2D]({
 })
 metadata/_custom_type_script = "uid://b6u7hfrnrjuxw"
 
+[node name="UiHandbookSearch" parent="HandbookContainer/Content/Split/VBoxContainer" unique_id=783221028 instance=ExtResource("5_irq23")]
+layout_mode = 2
+size_flags_horizontal = 3
+
 [node name="VSeparator" type="VSeparator" parent="HandbookContainer/Content/Split" unique_id=927261916]
 layout_mode = 2
 
@@ -95,6 +99,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[connection signal="data_has_changed" from="." to="HandbookContainer/Content/Split/HandbookEntries" method="data_has_changed"]
-[connection signal="open_entry" from="." to="HandbookContainer/Content/Split/HandbookEntries" method="select_specific_entry_by_key"]
+[connection signal="data_has_changed" from="." to="HandbookContainer/Content/Split/VBoxContainer/HandbookEntries" method="data_has_changed"]
+[connection signal="open_entry" from="." to="HandbookContainer/Content/Split/VBoxContainer/HandbookEntries" method="select_specific_entry_by_key"]
 [connection signal="pressed" from="HandbookContainer/Content/Close" to="." method="hide"]
+[connection signal="search_request" from="HandbookContainer/Content/Split/VBoxContainer/UiHandbookSearch" to="." method="search_entry"]

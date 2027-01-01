@@ -7,6 +7,7 @@
 # res://entities/game/ui_debug/scenes/debug_ui.tscn
 # res://entities/game/ui_3d_object_inspect/scenes/UI3DObjectInspectScreen.tscn
 # res://entities/game/ui_plant_display/scenes/plant_display.tscn
+# res://entities/game/ui_handbook/scenes/ui_handbook_search.tscn
 #
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
@@ -120,6 +121,14 @@ msgstr ""
 
 #: entities/game/ui_plant_display/scenes/plant_display.tscn
 msgid "CLOSE"
+msgstr ""
+
+#: entities/game/ui_handbook/scenes/ui_handbook_search.tscn
+msgid "SEARCH_HANDBOOK"
+msgstr ""
+
+#: entities/game/ui_handbook/scenes/ui_handbook_search.tscn
+msgid "SEARCH HANDBOOK_LINE_PLACEHOLDER"
 msgstr ""
 
 #: assets/resources/handbook_entry_text/inspect/handbook_entry_inspect.tres

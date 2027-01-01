@@ -42,4 +42,5 @@ group = 1
 display_name = ExtResource("2_63pvh")
 description = ExtResource("1_d02e4")
 scene_template = ExtResource("6_63pvh")
+unlock_condition = SubResource("Resource_i0rg3")
 metadata/_custom_type_script = "uid://dtab4ex7bechl"

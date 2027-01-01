@@ -2,6 +2,19 @@ class_name DynamicItemHandbookProvider extends DynamicHandbookEntry
 
 @export var scene_template: PackedScene
 
+class ItemHandbookUnlockCondition extends UnlockCondition:
+	var _item_ref: WeakRef
+
+	func _init(item: Item) -> void:
+		_item_ref = weakref(item)
+
+	func is_known(systems: Systems) -> bool:
+		if _item_ref.get_ref() == null:
+			return false
+		var game_data_system: GameDataSystem = systems.get_system_by_type(GameDataSystem)
+
+		return game_data_system.item_is_known(_item_ref.get_ref())
+
 func get_dynamic_entries() -> Dictionary[HandbookEntry.Group, Array]:
 	var return_data: Dictionary[HandbookEntry.Group, Array] = {}
 	var items: Array[Item] = ItemService.get_all_items()
@@ -14,6 +27,7 @@ func get_dynamic_entries() -> Dictionary[HandbookEntry.Group, Array]:
 		entry.icon = item.icon
 		entry.group = _get_group_of_item(item)
 		entry.item_reference = weakref(item)
+		entry.unlock_condition = ItemHandbookUnlockCondition.new(item)
 
 		entry.scene_template = scene_template
 		if return_data.has(entry.group):

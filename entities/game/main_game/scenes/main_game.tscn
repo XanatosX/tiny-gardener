@@ -34,8 +34,11 @@
 [ext_resource type="Script" uid="uid://b8t08wgj6s754" path="res://entities/game/systems/scripts/inspect_system.gd" id="25_4crfq"]
 [ext_resource type="PackedScene" uid="uid://6q34li27de3v" path="res://entities/game/teleport_transition_ui/scene/teleport_transition_ui.tscn" id="25_04il6"]
 [ext_resource type="Script" uid="uid://dlu0cqjuvjg3r" path="res://entities/game/pixellated_container/scripts/pixellated_container.gd" id="25_8i55x"]
+[ext_resource type="Script" uid="uid://c6ud20j1ifcr" path="res://entities/game/ui_handbook/scripts/dynamic_entry_provider/dynamic_handbook_entry.gd" id="25_exry8"]
 [ext_resource type="Script" uid="uid://bekomcxkybnnr" path="res://entities/game/systems/scripts/nutrition_restore_system.gd" id="26_8vpvy"]
+[ext_resource type="PackedScene" uid="uid://c7pofbfclwxcd" path="res://entities/game/ui_handbook/scenes/ui_handbook_item.tscn" id="26_j4mty"]
 [ext_resource type="Script" uid="uid://x3v0qf3nnr33" path="res://entities/game/systems/scripts/upgrade_system.gd" id="26_ued1p"]
+[ext_resource type="Script" uid="uid://b6w8pkrcgpghe" path="res://entities/game/ui_handbook/scripts/dynamic_entry_provider/dynamic_item_handbook_provider.gd" id="27_n7y3k"]
 [ext_resource type="Resource" uid="uid://bnevgqlnh5ymo" path="res://assets/resources/upgrade/category/auto_nutrition_stat_modification_category.tres" id="27_opoek"]
 [ext_resource type="Resource" uid="uid://bnqh502thqffi" path="res://assets/resources/upgrade/category/nutrition_stat_modification_category.tres" id="28_8tuvm"]
 [ext_resource type="PackedScene" uid="uid://bbo7phjy2tcuc" path="res://assets/objects/streets/city_street_europe_flat_walkway/city_street_europe_flat_walkway.gltf" id="28_e73wn"]
@@ -87,6 +90,11 @@
 [ext_resource type="Script" uid="uid://nd0cgwox3ilr" path="res://entities/shared/components/day_night/local_light_component.gd" id="80_oqqo2"]
 [ext_resource type="Script" uid="uid://cypjbj46dbky5" path="res://entities/shared/components/state_toggle_component.gd" id="81_np5fp"]
 [ext_resource type="PackedScene" uid="uid://kq0rlfej7syx" path="res://entities/game/ui_plant_display/scenes/plant_display.tscn" id="90_j4mty"]
+
+[sub_resource type="Resource" id="Resource_bsf2r"]
+script = ExtResource("27_n7y3k")
+scene_template = ExtResource("26_j4mty")
+metadata/_custom_type_script = "uid://b6w8pkrcgpghe"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8rpam"]
 size = Vector3(49.86133, 1, 30.000427)
@@ -205,6 +213,7 @@ metadata/_custom_type_script = "uid://b2m0riohmnsed"
 
 [node name="HandbookSystem" type="Node" parent="Systems" unique_id=438046250]
 script = ExtResource("23_p0u3h")
+dynamic_entry_provider = Array[ExtResource("25_exry8")]([SubResource("Resource_bsf2r")])
 metadata/_custom_type_script = "uid://d4frpaer68gh1"
 
 [node name="InspectSystem" type="Node" parent="Systems" unique_id=2058962369]
@@ -1230,8 +1239,9 @@ offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="UiHandbook" parent="Menus" unique_id=420934734 node_paths=PackedStringArray("unlock_bridge") instance=ExtResource("40_fseqt")]
+[node name="UiHandbook" parent="Menus" unique_id=420934734 node_paths=PackedStringArray("handbook_system", "unlock_bridge") instance=ExtResource("40_fseqt")]
 visible = false
+handbook_system = NodePath("../../Systems/HandbookSystem")
 unlock_bridge = NodePath("../../UnlockBridge")
 
 [node name="UiSpeakBubble" parent="Menus" unique_id=617009652 instance=ExtResource("35_m01cm")]

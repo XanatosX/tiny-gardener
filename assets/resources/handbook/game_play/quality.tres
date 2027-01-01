@@ -44,4 +44,5 @@ display_name = ExtResource("2_ss3ja")
 description = ExtResource("1_40jj8")
 scene_template = ExtResource("6_uqoky")
 order_number = 200
+unlock_condition = SubResource("Resource_gesuv")
 metadata/_custom_type_script = "uid://dtab4ex7bechl"

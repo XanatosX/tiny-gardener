@@ -1,4 +1,5 @@
 @abstract
 class_name UnlockCondition extends Resource
 
-@abstract func is_unlocked(bridge: UnlockBridge) -> bool
+@abstract
+func is_known(systems: Systems) -> bool

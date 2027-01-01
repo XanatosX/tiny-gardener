@@ -3,9 +3,11 @@ class_name UiHandbook extends MarginContainer
 signal open_entry(key: String)
 signal data_has_changed()
 
+@export var handbook_system: HandbookSystem
 @export var unlock_bridge: UnlockBridge
 
 func _ready() -> void:
+	assert(handbook_system != null, "Missing handbook service")
 	visible = false
 	
 func _process(_delta: float) -> void:
@@ -22,3 +24,6 @@ func data_changed() -> void:
 
 func get_unlock_bridge() -> UnlockBridge:
 	return unlock_bridge
+
+func get_handbook_system() -> HandbookSystem:
+	return handbook_system

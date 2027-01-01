@@ -1,19 +1,9 @@
 class_name HandbookEntries extends Tree
 
-const base_path: String = "res://assets/resources/handbook"
-
-signal entries_validated()
-
 @export var handbook_ui: UiHandbook
 
-@export_group("Scanning")
-@export var scan_depth: int = 2
-@export var max_entry_icon_size: int = 32
-
-@export_group("Dynamic Providers")
-@export var dynamic_entry_provider: Array[DynamicHandbookEntry]
-
 @export_group("Visual and Translation")
+@export var max_entry_icon_size: int = 32
 @export var handbook_translation: TextTranslation
 @export var translations: Dictionary[HandbookEntry.Group, TextTranslation] = {}
 @export var group_icons: Dictionary[HandbookEntry.Group, Texture2D] = {}
@@ -27,22 +17,18 @@ signal entries_validated()
 @onready var target: Control = $"%Target"
 
 var _tree_root: TreeItem
-var _systems: Systems:
-	get():
-		if _systems == null:
-			_systems = $"/root/MainGame/%Systems"
-		return _systems
-
-var _entries: Dictionary[HandbookEntry.Group, Array]:
-	get():
-		if _entries.size() == 0:
-			var _dynamic: Dictionary[HandbookEntry.Group, Array] = _load_dynamic_entries()
-			_entries = _load_entries(base_path)
-			_entries.merge(_dynamic)
-		return _entries
 
 var _selection_lookup: Dictionary[String, TreeItem] = {}
-var _validate_handbook_required: bool = false
+var _handbook_rebuild_required: bool = false
+
+var _handbook_system: HandbookSystem:
+	get():
+		return handbook_ui.get_handbook_system()
+
+var _group_dictionary: Dictionary[HandbookEntry.Group, TreeItem]
+var _template_lookup: Dictionary[HandbookEntry, HandbookTemplate]
+
+var _last_viewed_entry: HandbookEntry
 	
 func _ready() -> void:
 	assert(target != null, "Missing target node!")
@@ -53,9 +39,28 @@ func _ready() -> void:
 	_tree_root = create_item()
 	_tree_root.set_selectable(0, false)
 	_tree_root.set_text(0, handbook_translation.get_text())
-	var keys: Array[HandbookEntry.Group] = _entries.keys()
-	keys.sort()
-	for key: HandbookEntry.Group in keys:
+	_build_handbook()
+
+func _rebuild_if_required() -> void:
+	if not _handbook_rebuild_required:
+		return
+	_handbook_rebuild_required = false
+	_build_handbook()
+
+func _build_handbook() -> void:
+	_clean_entries()
+	var data: Dictionary[HandbookEntry.Group, Array] = _handbook_system.get_all_valid_entries()
+	_build_groups(data.keys())
+	for group: HandbookEntry.Group in data.keys():
+		if not _group_dictionary.has(group):
+			continue
+		_add_items_to_group(_group_dictionary[group], data[group])
+	if _last_viewed_entry != null:
+		select_specific_entry_by_key(_last_viewed_entry.get_identifier().key)
+
+func _build_groups(groups: Array[HandbookEntry.Group]) -> void:
+	groups.sort()
+	for key: HandbookEntry.Group in groups:
 		var group: TreeItem = create_item(_tree_root)
 		var text: String = HandbookEntry.Group.find_key(key)
 		if translations.has(key):
@@ -66,20 +71,23 @@ func _ready() -> void:
 
 		group.set_text(0, text)
 		group.set_selectable(0, false)
-		_add_items_to_group(group, _entries[key])
-		
-	_collapse_all()
-	_rebuild_tree()
+		group.collapsed = true
+		_group_dictionary.set(key, group)
+
+func _clean_entries() -> void:
+	for representation: HandbookTemplate in _template_lookup.values():
+		representation.queue_free()
+	_template_lookup.clear()
+	for child: TreeItem in _tree_root.get_children():
+		_tree_root.remove_child(child)
+	_group_dictionary.clear()
+	_selection_lookup.clear()
 
 func _exit_tree() -> void:
-	_selection_lookup.clear()
-	for key: HandbookEntry.Group in _entries:
-		for entry: Variant in _entries[key]:
-			if entry is HandbookEntry:
-				entry.cleanup()
+	_clean_entries()
 
 func _add_items_to_group(root: TreeItem, items: Array) -> void:
-	if root == null:
+	if root == null or items.is_empty():
 		return
 	if items.any(func(item: Variant) -> bool: 
 					if item is HandbookEntry:
@@ -96,8 +104,6 @@ func _add_items_to_group(root: TreeItem, items: Array) -> void:
 			entry.set_accept_children(false)
 			entry.set_metadata(0, item)
 			entry.set_tooltip_text(0, item.get_description())
-			if not item.is_unlocked():
-				entry.visible = false
 			if not item.get_icon() == null:
 				entry.set_icon_max_width(0, max_entry_icon_size)
 				entry.set_icon(0, item.get_icon())
@@ -112,62 +118,38 @@ func _sort_handbook_entries(a: Variant, b: Variant) -> bool:
 		return a_entry.get_display_name() < b_entry.get_display_name()
 	return a_entry.order_number < b_entry.order_number
 
-
 func _entry_selected() -> void:
 	var entry: TreeItem = get_selected()
 	var data: Variant = entry.get_metadata(0)
 	if data is HandbookEntry:
+		_last_viewed_entry = data
+		var control: HandbookTemplate = _get_handbook_entry_representation(data)
+		if control == null or control.get_parent() == target:
+			return
+		
 		for child: Node in target.get_children():
 			target.remove_child.call_deferred(child)
-			
-		var control: HandbookTemplate = data.get_entry_data()
-		if not control == null:
-			target.add_child(control)
-			if not control.open_handbook_entry.is_connected(select_specific_entry_by_key):
-				control.open_handbook_entry.connect(select_specific_entry_by_key)
 
-func _load_dynamic_entries() -> Dictionary[HandbookEntry.Group, Array]:
-	var return_entries: Dictionary[HandbookEntry.Group, Array] = {}
-	for dynamic_entry: DynamicHandbookEntry in dynamic_entry_provider:
-		return_entries.merge(dynamic_entry.get_dynamic_entries())
+		target.add_child(control)
+		if not control.open_handbook_entry.is_connected(select_specific_entry_by_key):
+			control.open_handbook_entry.connect(select_specific_entry_by_key)
 
-	for group_key: HandbookEntry.Group in return_entries.keys():
-		for entry: HandbookEntry in return_entries.get(group_key):
-			entry.set_unlock_bridge(handbook_ui.get_unlock_bridge())
-	return return_entries
-
-func _load_entries(root: String, level: int = 0) -> Dictionary[HandbookEntry.Group, Array]:
-	if level > scan_depth:
-		return {}
-	var return_data: Dictionary[HandbookEntry.Group, Array] = {}
-	for file: String in ResourceLoader.list_directory(root):
-		if not file.ends_with("tres"):
-			continue
-		var path: String = "%s/%s" % [root, file]
-		
-		var data: Resource = load(path)
-		if data == null:
-			LogService.warning(self, "Failed to handbook entry with path %s" % path)
-			continue
-		if data is HandbookEntry:
-			data.set_unlock_bridge(handbook_ui.get_unlock_bridge())
-			if return_data.has(data.get_group()):
-				return_data[data.get_group()].append(data)
-				continue
-			return_data.set(data.get_group(), [data])
+func _get_handbook_entry_representation(entry: HandbookEntry) -> HandbookTemplate:
+	if _template_lookup.has(entry):
+		return _template_lookup.get(entry)
 	
-	for directory: String in DirAccess.get_directories_at(root):
-		var loaded_data: Dictionary[HandbookEntry.Group, Array] = _load_entries("%s/%s" % [root,  directory], level + 1)
-		return_data.merge(loaded_data)
-
-	return return_data
+	var template: HandbookTemplate = entry.scene_template.instantiate()
+	if template == null:
+		return null
+	template.set_data(entry)
+	_template_lookup.set(entry, template)
+	return _template_lookup.get(entry)
 
 func select_specific_entry(entry: HandbookEntryIdentifier) -> void:
 	select_specific_entry_by_key(entry.key)
 
 func select_specific_entry_by_key(key: String) -> void:
-	if _validate_handbook_required:
-		await entries_validated
+	_rebuild_if_required()
 	if _selection_lookup.has(key):
 		_collapse_all()
 		var selection: TreeItem = _selection_lookup[key]
@@ -190,34 +172,9 @@ func _expand_upward(leaf: TreeItem) -> void:
 	_expand_upward(leaf.get_parent())
 
 func data_has_changed() -> void:
-	_validate_handbook_required = true
+	_handbook_rebuild_required = true
 
 func _visibility_has_changed() -> void:
-	if not visible or not _validate_handbook_required:
+	if not visible:
 		return
-	_validate_handbook_required = false
-	_rebuild_tree()
-	entries_validated.emit()
-
-func _rebuild_tree() -> void:
-	_revalidate_all_entries(_tree_root)
-	_hide_empty_groups(_tree_root)
-
-func _revalidate_all_entries(root: TreeItem) -> void:
-	for item: TreeItem in root.get_children():
-		var entry: Variant = item.get_metadata(0)
-		if entry is HandbookEntry:
-			if entry == null:
-				continue
-			item.visible = entry.is_unlocked()
-		_revalidate_all_entries(item)
-
-func _hide_empty_groups(root: TreeItem) -> void:
-	if root.get_child_count() == 0:
-		return
-
-	root.visible = false
-	if root.get_children().any(func(child: TreeItem) -> bool: return child.visible):
-		root.visible = true
-	for child: TreeItem in root.get_children():
-		_hide_empty_groups(child)
+	_rebuild_if_required()

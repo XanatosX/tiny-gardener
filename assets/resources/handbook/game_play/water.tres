@@ -28,4 +28,5 @@ display_name = ExtResource("2_5eu6y")
 description = ExtResource("1_n5x5y")
 scene_template = ExtResource("7_7kap8")
 order_number = 100
+unlock_condition = SubResource("Resource_a41jf")
 metadata/_custom_type_script = "uid://dtab4ex7bechl"

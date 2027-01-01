@@ -48,4 +48,5 @@ display_name = ExtResource("2_jtvbo")
 description = ExtResource("1_hlpkd")
 scene_template = ExtResource("4_hlpkd")
 order_number = 300
+unlock_condition = SubResource("Resource_0oqqk")
 metadata/_custom_type_script = "uid://dtab4ex7bechl"

@@ -1,6 +1,7 @@
 @abstract
 class_name HandbookEntry extends Resource
 
+## @Todo: Replace with resource?
 enum Group
 {
 	MOVEMENT,
@@ -20,14 +21,9 @@ enum Group
 @export var description: TextTranslation
 @export var scene_template: PackedScene
 @export var order_number: int = 0
+@export var unlock_condition: UnlockCondition
 
 var _unlock_bridge: UnlockBridge = null
-
-var _template: HandbookTemplate = null:
-	get():
-		if _template == null:
-			_template = scene_template.instantiate()
-		return _template
 
 var _display_name_overwrite: String
 var _description_overwrite: String
@@ -64,20 +60,10 @@ func get_description() -> String:
 		return ""
 	return description.get_text()
 
-func is_unlocked() -> bool:
-	return scene_template != null
-
-func _get_template_instance() -> HandbookTemplate:
-	return _template
-
-@abstract
-func get_entry_data() -> HandbookTemplate
-
 func set_unlock_bridge(bridge: UnlockBridge) -> void:
 	if _unlock_bridge != null:
 		return
 	_unlock_bridge = bridge
 
 func cleanup() -> void:
-	if _template != null:
-		_template.queue_free()
+	return
